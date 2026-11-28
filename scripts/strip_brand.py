@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -896,6 +897,19 @@ def _attach_existing_clean(record: dict, out_dir: Path, art: str, photo_id: str)
     return True
 
 
+def _store_clean_image(image: np.ndarray, out_dir: Path, art: str, photo_id: str, record: dict) -> None:
+    full_name = f"{photo_id}.jpg"
+    thumb_name = f"{photo_id}_t.jpg"
+    full_path = out_dir / art / full_name
+    write_jpeg(full_path, image, 92)
+    write_jpeg(out_dir / art / thumb_name, thumbnail(image), 84)
+    blob = full_path.read_bytes()
+    record["output"] = _public_path(art, full_name)
+    record["sha256"] = sha256_bytes(blob)
+    record["size_bytes"] = len(blob)
+    record["thumb"] = _public_path(art, thumb_name)
+
+
 def process_task(task: dict) -> dict:
     """Обработать один кадр. Вызывается и из пула процессов."""
     os.environ["OMP_THREAD_LIMIT"] = "1"
@@ -914,10 +928,12 @@ def process_task(task: dict) -> dict:
         "photo_id": photo_id,
         "tag": source.get("tag") or ("cover" if position == 1 else "interior"),
         "source_url": source.get("url"),
+        "source_path": task.get("source_path") or "",
         "source_sha256": source.get("sha256") or "",
     }
     try:
-        path = download(source["url"], cache)
+        local = task.get("source_path") or ""
+        path = Path(local) if local and Path(local).is_file() else download(source["url"], cache)
         if detect_only:
             image = read_image(path)
             words = ocr_words(image)
@@ -954,6 +970,8 @@ def process_task(task: dict) -> dict:
             record["sha256"] = sha256_bytes(blob)
             record["size_bytes"] = len(blob)
             record["thumb"] = _public_path(art, thumb_name)
+        elif task.get("publish"):
+            _store_clean_image(read_image(path), out_dir, art, photo_id, record)
         elif task.get("prior_status") == "removed" and _attach_existing_clean(record, out_dir, art, photo_id):
             pass
         else:
@@ -1038,7 +1056,7 @@ def write_report(path: Path, payload: dict) -> None:
     if order:
         lines.append("")
         lines.append(
-            f"Порядок потока B против каталога дилера: моделей {order.get('models', 0)}, "
+            f"Порядок потока B против каталога дилера: в этом проходе моделей {order.get('checked_now', order.get('models', 0))}, "
             f"расхождений {order.get('mismatches', 0)}."
         )
     lines.extend(
@@ -1086,7 +1104,8 @@ def save_examples(records: list[dict], cache: Path, dest: Path, arts: list[str])
         def take(rec: dict) -> None:
             if rec["position"] in seen:
                 return
-            if not rec.get("source_url"):
+            has_local = bool(rec.get("source_path")) and Path(rec["source_path"]).is_file()
+            if not rec.get("source_url") and not has_local:
                 return
             if not rec.get("output") or str(rec.get("output")).startswith("http"):
                 return
@@ -1102,9 +1121,13 @@ def save_examples(records: list[dict], cache: Path, dest: Path, arts: list[str])
         for rec in group[:2]:
             take(rec)
         for rec in picked[:6]:
-            if not rec.get("source_url"):
+            local_source = rec.get("source_path") or ""
+            if local_source and Path(local_source).is_file():
+                src = read_image(Path(local_source))
+            elif rec.get("source_url"):
+                src = read_image(download(rec["source_url"], cache))
+            else:
                 continue
-            src = read_image(download(rec["source_url"], cache))
             rel = rec.get("output")
             if rel and not str(rel).startswith("http"):
                 after = read_image(ROOT / rel)
@@ -1137,6 +1160,190 @@ def save_examples(records: list[dict], cache: Path, dest: Path, arts: list[str])
     return saved
 
 
+def merge_report(
+    previous: dict, fresh: list[dict], wanted: set[str]
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """Оставить в общем отчёте кадры других артикулов."""
+    kept = [image for image in previous.get("images") or [] if image.get("art") not in wanted]
+    images = kept + fresh
+    images.sort(key=lambda rec: (rec["art"], rec["position"]))
+    missed = [rec for rec in previous.get("previously_missed") or [] if rec.get("art") not in wanted]
+    unsure = [rec for rec in previous.get("still_uncertain") or [] if rec.get("art") not in wanted]
+    return images, missed, unsure
+
+
+def order_like_dealer(photos: list[dict], dealer_ids: list[str]) -> list[dict]:
+    """Кадры с id из каталога дилера идут в его порядке, остальные остаются в конце."""
+    rank = {str(photo_id): index for index, photo_id in enumerate(dealer_ids)}
+    decorated = []
+    for index, photo in enumerate(photos):
+        photo_id = str(photo.get("photo_id") or "")
+        if photo_id in rank:
+            decorated.append((0, rank[photo_id], index, photo))
+        else:
+            decorated.append((1, index, 0, photo))
+    decorated.sort()
+    return [item[3] for item in decorated]
+
+
+def safe_photo_id(value: object, fallback: int) -> str:
+    text = str(value or "").strip()
+    if re.fullmatch(r"[A-Za-z0-9_-]{1,40}", text):
+        return text
+    return f"{fallback:02d}"
+
+
+def _stem_from_url(url: str) -> str:
+    name = url.split("?", 1)[0].rstrip("/").split("/")[-1]
+    return name.replace("_t.jpg", "").replace(".jpg", "")
+
+
+def inbox_manifest(art: str) -> dict | None:
+    path = ROOT / "inbox" / art / "manifest.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data if isinstance(data, dict) else None
+
+
+def _local_under_root(rel: str) -> Path | None:
+    if not rel:
+        return None
+    candidate = (ROOT / rel.split("?", 1)[0].lstrip("./")).resolve()
+    if not candidate.is_relative_to(ROOT.resolve()) or not candidate.is_file():
+        return None
+    return candidate
+
+
+def ensure_model(catalog: dict, art: str, manifest: dict | None) -> dict:
+    for model in catalog.get("models") or []:
+        if model.get("art") == art:
+            return model
+    manifest = manifest or {}
+    model = {
+        "art": art,
+        "name": manifest.get("name") or art,
+        "format": manifest.get("format") or "",
+        "surface": manifest.get("surface") or "",
+        "packing": manifest.get("packing") or "",
+        "pallet": manifest.get("pallet") or "",
+        "is_new": True,
+        "branded_photos": [],
+        "clean_photos": [],
+    }
+    catalog.setdefault("models", []).append(model)
+    return model
+
+
+def _make_task(
+    art: str,
+    name: str,
+    index: int,
+    photo_id: str,
+    source: dict,
+    source_path: str,
+    publish: bool,
+    args: argparse.Namespace,
+    prior: dict[tuple[str, int], str],
+) -> dict:
+    return {
+        "art": art,
+        "name": name,
+        "position": index,
+        "photo_id": photo_id,
+        "source": source,
+        "source_path": source_path,
+        "publish": publish,
+        "out_dir": str(args.out_dir),
+        "cache": str(args.cache),
+        "detect_only": args.detect_only,
+        "prior_status": prior.get((art, index)),
+    }
+
+
+def _items_from_manifest(manifest: dict) -> list[dict]:
+    items = []
+    for raw in manifest.get("photos") or []:
+        if not isinstance(raw, dict):
+            continue
+        url = str(raw.get("url") or "")
+        rel = str(raw.get("file") or "")
+        if not rel and (url.startswith("clean/") or url.startswith("./clean/")):
+            rel = url
+        local = _local_under_root(rel)
+        https = url if url.startswith("https://") else ""
+        if not https and not local:
+            continue
+        items.append(
+            {
+                "photo_id": safe_photo_id(
+                    raw.get("photo_id") or _stem_from_url(https or rel),
+                    len(items) + 1,
+                ),
+                "url": https,
+                "local": str(local) if local else "",
+                "tag": str(raw.get("tag") or ""),
+            }
+        )
+    return items
+
+
+def tasks_for_model(
+    model: dict,
+    dealer: dict[str, dict],
+    args: argparse.Namespace,
+    prior: dict[tuple[str, int], str],
+) -> tuple[list[dict], list[str], bool]:
+    """Вернуть задачи, порядок id и признак «это повтор раздела Без логотипа»."""
+    art = model["art"]
+    manifest = inbox_manifest(art)
+    tile = dealer.get(art) or {}
+    dealer_ids = [str(photo) for photo in (tile.get("photos") or [])]
+    name = model.get("name") or (manifest or {}).get("name") or tile.get("name") or ""
+    if manifest:
+        items = order_like_dealer(_items_from_manifest(manifest), dealer_ids)
+        tasks = []
+        ids = []
+        seen_ids: set[str] = set()
+        for index, item in enumerate(items, start=1):
+            photo_id = item["photo_id"]
+            if photo_id in seen_ids:
+                photo_id = safe_photo_id(f"{photo_id}-{index}", index)
+            seen_ids.add(photo_id)
+            ids.append(photo_id)
+            source = {
+                "url": item["url"],
+                "thumb_url": item["url"],
+                "tag": item["tag"] or ("cover" if index == 1 else "interior"),
+                "sha256": "",
+                "size_bytes": 0,
+            }
+            tasks.append(
+                _make_task(art, name, index, photo_id, source, item["local"], True, args, prior)
+            )
+        return tasks, ids, True
+    if not dealer_ids:
+        return [], [], False
+    branded_by_id = {}
+    for photo in model.get("branded_photos") or []:
+        stem = _stem_from_url(photo.get("url") or "")
+        if stem:
+            branded_by_id[stem] = photo
+    tasks = []
+    for index, photo_id in enumerate(dealer_ids, start=1):
+        known = branded_by_id.get(photo_id) or {}
+        url = DEALER_IMG.format(art=art, photo=photo_id)
+        source = {
+            "url": url,
+            "thumb_url": DEALER_IMG.format(art=art, photo=f"{photo_id}_t"),
+            "tag": known.get("tag") or ("cover" if index == 1 else "interior"),
+            "sha256": known.get("sha256") or "",
+            "size_bytes": known.get("size_bytes") or 0,
+        }
+        tasks.append(_make_task(art, name, index, photo_id, source, "", False, args, prior))
+    return tasks, dealer_ids, False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Стереть название Алмалы/Almaly с кадров потока A и собрать поток B")
     parser.add_argument("--catalog", type=Path, default=ROOT / "seed-catalog.json")
@@ -1155,9 +1362,12 @@ def main() -> int:
     parser.add_argument("--cache", type=Path, default=Path(tempfile.gettempdir()) / "almaly-brand-cache")
     args = parser.parse_args()
 
+    if args.arts and not re.fullmatch(r"[A-Za-z0-9, _\-]+", args.arts):
+        print("некорректный список артикулов", file=sys.stderr)
+        return 2
     catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
     dealer = load_dealer_tiles(args.cache)
-    wanted = {a.strip() for a in args.arts.split(",") if a.strip()}
+    wanted = {a.strip().upper() for a in args.arts.split(",") if a.strip()}
     prior: dict[tuple[str, int], str] = {}
     prior_path = args.prior or (ROOT / "reports" / "brand-round1-status.json")
     if not prior_path.exists():
@@ -1173,49 +1383,33 @@ def main() -> int:
                     continue
                 for position, status in positions.items():
                     prior[(art, int(position))] = status or ""
+    inbox_root = ROOT / "inbox"
+    if inbox_root.is_dir():
+        for child in inbox_root.iterdir():
+            if (child / "manifest.json").is_file() and (not wanted or child.name in wanted):
+                ensure_model(catalog, child.name, inbox_manifest(child.name))
     tasks = []
     order_plan: dict[str, list[str]] = {}
+    manifest_arts: set[str] = set()
     for model in catalog.get("models") or []:
         art = model["art"]
         if wanted and art not in wanted:
             continue
-        tile = dealer.get(art)
-        if tile is None:
-            print(f"нет артикула {art} в каталоге дилера", file=sys.stderr)
+        model_tasks, photo_ids, from_section = tasks_for_model(model, dealer, args, prior)
+        if from_section and not model_tasks and art in wanted:
+            print(f"{art}: в разделе «Без логотипа» нет кадров, которые можно прочитать", file=sys.stderr)
             return 1
-        photos = [str(photo) for photo in (tile.get("photos") or [])]
-        order_plan[art] = photos
-        branded_by_id = {}
-        for photo in model.get("branded_photos") or []:
-            url = photo.get("url") or ""
-            stem = url.rstrip("/").split("/")[-1].replace("_t.jpg", "").replace(".jpg", "")
-            if stem:
-                branded_by_id[stem] = photo
-        for index, photo_id in enumerate(photos, start=1):
-            known = branded_by_id.get(photo_id) or {}
-            url = DEALER_IMG.format(art=art, photo=photo_id)
-            source = {
-                "url": url,
-                "thumb_url": DEALER_IMG.format(art=art, photo=f"{photo_id}_t"),
-                "tag": known.get("tag") or ("cover" if index == 1 else "interior"),
-                "sha256": known.get("sha256") or "",
-                "size_bytes": known.get("size_bytes") or 0,
-            }
-            tasks.append(
-                {
-                    "art": art,
-                    "name": model.get("name") or tile.get("name") or "",
-                    "position": index,
-                    "photo_id": photo_id,
-                    "source": source,
-                    "out_dir": str(args.out_dir),
-                    "cache": str(args.cache),
-                    "detect_only": args.detect_only,
-                    "prior_status": prior.get((art, index)),
-                }
-            )
+        if not model_tasks and not photo_ids:
+            if art in wanted and art not in dealer and not inbox_manifest(art):
+                print(f"{art}: нет в каталоге дилера и нет кадров для повторной очистки", file=sys.stderr)
+                return 1
+            continue
+        if from_section:
+            manifest_arts.add(art)
+        order_plan[art] = photo_ids
+        tasks.extend(model_tasks)
     if not tasks and any(order_plan.values()):
-        print("Нет кадров в каталоге дилера", file=sys.stderr)
+        print("Нет кадров для очистки", file=sys.stderr)
         return 1
 
     started = time.time()
@@ -1263,7 +1457,9 @@ def main() -> int:
             art = model["art"]
             if wanted and art not in wanted:
                 continue
-            photos = order_plan.get(art, [])
+            if art not in order_plan:
+                continue
+            photos = order_plan[art]
             clean = []
             for index, photo_id in enumerate(photos, start=1):
                 rec = by_key.get((art, index))
@@ -1272,7 +1468,7 @@ def main() -> int:
                     continue
                 clean.append(build_clean_photo(rec, rec.get("source") or {}))
             if len(clean) != len(photos):
-                mismatches.append(f"{art}: в потоке B {len(clean)}, у дилера {len(photos)}")
+                mismatches.append(f"{art}: в потоке B {len(clean)} из {len(photos)}")
             model["clean_photos"] = clean
         if mismatches:
             print("Порядок потока B не совпал с каталогом дилера:", file=sys.stderr)
@@ -1287,9 +1483,15 @@ def main() -> int:
     else:
         mismatches = []
 
+    fresh_records = records
+    if wanted and args.report.exists():
+        previous_report = json.loads(args.report.read_text(encoding="utf-8"))
+        records, old_missed, old_unsure = merge_report(previous_report, fresh_records, wanted)
+        previously_missed = old_missed + previously_missed
+        still_uncertain = old_unsure + still_uncertain
     summary = summarize(records)
-    summary["detected_now"] = sum(1 for r in records if r.get("detected_status") == "removed")
-    summary["kept_previous"] = sum(1 for r in records if r.get("kept_previous"))
+    summary["detected_now"] = sum(1 for r in fresh_records if r.get("detected_status") == "removed")
+    summary["kept_previous"] = sum(1 for r in fresh_records if r.get("kept_previous"))
     summary["previously_missed"] = len(previously_missed)
     summary["still_uncertain"] = len(still_uncertain)
     summary["added_from_dealer"] = len(added)
@@ -1314,6 +1516,7 @@ def main() -> int:
         "still_uncertain": still_uncertain,
         "order_check": {
             "models": len(order_plan),
+            "checked_now": len(order_plan),
             "mismatches": len(mismatches),
             "dealer": "https://almaliceramicc.github.io/almaly-dealers/data.json",
         },
@@ -1327,10 +1530,19 @@ def main() -> int:
     print(f"Отчёт: {args.report} ({time.time() - started:.0f} с)", flush=True)
 
     if not args.detect_only:
-        example_arts = [a.strip() for a in args.examples.split(",") if a.strip()]
-        saved = save_examples(records, args.cache, ROOT / "reports" / "examples", example_arts)
-        for path in saved:
-            print(f"пример: {path.relative_to(ROOT)}", flush=True)
+        try:
+            example_arts = [a.strip() for a in args.examples.split(",") if a.strip()]
+            if wanted:
+                example_arts = [art for art in example_arts if art in wanted] or sorted(wanted)
+            saved = save_examples(fresh_records, args.cache, ROOT / "reports" / "examples", example_arts)
+            for path in saved:
+                print(f"пример: {path.relative_to(ROOT)}", flush=True)
+        except Exception as exc:  # noqa: BLE001 — отчёт уже записан, примеры не должны отменять очистку
+            print(f"Примеры до/после не собраны: {exc}", file=sys.stderr)
+        for art in manifest_arts:
+            folder = ROOT / "inbox" / art
+            if folder.exists():
+                shutil.rmtree(folder)
     return 0
 
 

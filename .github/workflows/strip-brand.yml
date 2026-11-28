@@ -1,12 +1,25 @@
 name: Поток B — стереть название бренда
 
-# Берёт кадры потока A из seed-catalog.json, находит «Алмалы» / Almaly
-# и записывает очищенные кадры потока B в clean/ плюс отчёт reports/.
 # Повторный запуск на тех же исходниках безопасен: коммит с меткой
 # [brand-clean] не запускает workflow ещё раз.
+# Кнопка «Повторно убрать название» вызывает workflow_dispatch
+# и передаёт один артикул, чтобы прогон не шёл по всему каталогу.
+
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Очистка бренда {0} {1}', inputs.arts || 'все', inputs.request_id) || 'Поток B — стереть название бренда' }}
 
 on:
   workflow_dispatch:
+    inputs:
+      arts:
+        description: Артикулы через запятую. Пусто — все модели.
+        required: false
+        default: ""
+        type: string
+      request_id:
+        description: Идентификатор кнопки в браузере
+        required: false
+        default: ""
+        type: string
   push:
     branches: [gh-pages]
     paths:
@@ -19,7 +32,7 @@ permissions:
 
 jobs:
   strip-brand:
-    if: ${{ !contains(github.event.head_commit.message, '[brand-clean]') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[brand-clean]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -39,13 +52,18 @@ jobs:
         run: python scripts/test_strip_brand.py
 
       - name: Очистить поток B
-        run: python scripts/strip_brand.py --workers 4
+        env:
+          BRAND_ARTS: ${{ inputs.arts }}
+        run: python scripts/strip_brand.py --workers 4 --arts "$BRAND_ARTS"
 
       - name: Закоммитить очищенные кадры
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clean reports seed-catalog.json
+          if [ -d inbox ] || git ls-files -- inbox | grep -q .; then
+            git add -A -- inbox
+          fi
           if git diff --cached --quiet; then
             echo "Изменений нет"
             exit 0

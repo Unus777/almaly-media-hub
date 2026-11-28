@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:53:37Z",
+  "generated_at": "2026-11-28T22:50:06Z",
   "pipeline": "tesseract rus+eng, весь кадр, контраст и инверсия, порядок data.json дилера",
   "summary": {
     "images": 629,
@@ -9,13 +9,13 @@
     "errors": 0,
     "needs_review": 6,
     "models": 74,
-    "detected_now": 404,
+    "detected_now": 8,
     "kept_previous": 0,
     "previously_missed": 17,
     "still_uncertain": 0,
-    "added_from_dealer": 4
+    "added_from_dealer": 0
   },
-  "summary_ru": "Моделей: 74. Кадров по каталогу дилера: 629. В потоке B без названия бренда: 404. Из них заново найдено и стёрто в этом проходе: 404, оставлен прошлый очищенный кадр: 0. Надписи не было: 225. Ранее пропущены и теперь стёрты: 17. Новые кадры каталога дилера: 4. Всё ещё неуверенно и не стёрто: 0. Нужна ручная проверка: 6. Ошибок скачивания/OCR: 0.",
+  "summary_ru": "Моделей: 74. Кадров по каталогу дилера: 629. В потоке B без названия бренда: 404. Из них заново найдено и стёрто в этом проходе: 8, оставлен прошлый очищенный кадр: 0. Надписи не было: 225. Ранее пропущены и теперь стёрты: 17. Новые кадры каталога дилера: 0. Всё ещё неуверенно и не стёрто: 0. Нужна ручная проверка: 6. Ошибок скачивания/OCR: 0.",
   "previously_missed": [
     {
       "art": "VHF600818",
@@ -598,7 +598,8 @@
   ],
   "still_uncertain": [],
   "order_check": {
-    "models": 91,
+    "models": 1,
+    "checked_now": 1,
     "mismatches": 0,
     "dealer": "https://almaliceramicc.github.io/almaly-dealers/data.json"
   },
@@ -5507,7 +5508,8 @@
       "photo_id": "01",
       "tag": "cover",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHF600849/01.jpg",
-      "source_sha256": "e24fd51cd8005e5a88baed7731a49967738349f46d31434a6f4b4e811b2970f2",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ",
@@ -5545,7 +5547,8 @@
       "photo_id": "02",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHF600849/02.jpg",
-      "source_sha256": "2ca5238b27a04ec13a8714eed7e4a28fef7ef6d2f7391702deb4a1d07544a3d1",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ КЕРАМИК",
@@ -5583,7 +5586,8 @@
       "photo_id": "03",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHF600849/03.jpg",
-      "source_sha256": "93f5cf8eb81be8e0d1f0f6f864b366b8e8e3db59832c43df80144f69b1f491f4",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ",
@@ -5621,7 +5625,8 @@
       "photo_id": "04",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHF600849/04.jpg",
-      "source_sha256": "4b8bf859737a2f68553acb13db68b43587e14e1e52aa227179bd44f6ac482629",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ КЕРАМИК",
@@ -5659,7 +5664,8 @@
       "photo_id": "05",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHF600849/05.jpg",
-      "source_sha256": "4ee845f0d54baa6afc3556b256ba6800ac8ecac8bb5f848e3edb02fb3d7d03db",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ КЕРАМИК",
@@ -5697,7 +5703,8 @@
       "photo_id": "06",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHF600849/06.jpg",
-      "source_sha256": "60f84502ca6a4cff2b9f7db0e6d9b8e7173c75779ee34f78c518f02dbeb7a03c",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ",
@@ -5735,7 +5742,8 @@
       "photo_id": "07",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHF600849/07.jpg",
-      "source_sha256": "c336fbf8ee333e091f64278774278a58f81adf3dc1ce829eb71f9b3232660c4b",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ КЕРАМИК",
@@ -5773,7 +5781,8 @@
       "photo_id": "08",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHF600849/08.jpg",
-      "source_sha256": "0745476259afd3f5604788442b2eb4ed0e0940442bbfdc80f297ecbda46217d0",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ КЕРАМИК",

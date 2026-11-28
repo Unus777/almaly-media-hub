@@ -68,6 +68,7 @@
         Authorization: `Bearer ${key}`,
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
+        "Cache-Control": "no-cache",
         ...(options && options.body ? { "Content-Type": "application/json" } : {}),
       },
       body: options && options.body ? JSON.stringify(options.body) : undefined,
@@ -154,7 +155,7 @@ function stemOf(value) {
     return dataUrl.split(",")[1] || "";
   }
 
-  async function commitManifest(art, model, photos, takenFrom) {
+  async function buildManifest(art, model, photos, takenFrom) {
     const db = await openDb();
     const manifestPhotos = [];
     const uploads = [];
@@ -183,24 +184,34 @@ function stemOf(value) {
       }
     }
     if (!manifestPhotos.length) throw new Error("Не нашёл адресов кадров, которые можно очистить.");
-    const manifest = {
-      art,
-      name: model.name || art,
-      format: model.format || "",
-      surface: model.surface || "",
-      packing: model.packing || "",
-      pallet: model.pallet || "",
-      source: takenFrom,
-      photos: manifestPhotos,
+    return {
+      manifest: {
+        art,
+        name: model.name || art,
+        format: model.format || "",
+        surface: model.surface || "",
+        packing: model.packing || "",
+        pallet: model.pallet || "",
+        source: takenFrom,
+        photos: manifestPhotos,
+      },
+      uploads,
     };
-    uploads.push({
-      path: `inbox/${art}/manifest.json`,
-      content: btoa(unescape(encodeURIComponent(JSON.stringify(manifest)))),
-    });
+  }
 
-    const ref = await gh(`/git/ref/heads/${BRANCH}`);
-    const parent = ref.object.sha;
-    const commit = await gh(`/git/commits/${parent}`);
+  function movedBranch(error) {
+    return /not a fast forward|fast-forward|update is not/i.test(String(error && error.message));
+  }
+
+  function readableError(error) {
+    const text = error instanceof Error ? error.message : "Не удалось запустить очистку.";
+    if (movedBranch(error)) {
+      return "Ветка сайта обновилась во время отправки. Дождитесь окончания очистки в Actions и нажмите ещё раз.";
+    }
+    return text;
+  }
+
+  async function pushNewFrames(art, uploads) {
     const treeItems = [];
     for (const file of uploads) {
       const blob = await gh("/git/blobs", {
@@ -209,31 +220,45 @@ function stemOf(value) {
       });
       treeItems.push({ path: file.path, mode: "100644", type: "blob", sha: blob.sha });
     }
-    const tree = await gh("/git/trees", {
-      method: "POST",
-      body: { base_tree: commit.tree.sha, tree: treeItems },
-    });
-    const next = await gh("/git/commits", {
-      method: "POST",
-      body: {
-        message: `Кадры на повторную очистку ${art}`,
-        tree: tree.sha,
-        parents: [parent],
-      },
-    });
-    try {
-      await gh(`/git/refs/heads/${BRANCH}`, { method: "PATCH", body: { sha: next.sha } });
-    } catch (error) {
-      throw new Error(
-        `${error.message} Если сайт прямо сейчас обновляет Action, подождите минуту и нажмите кнопку ещё раз.`
-      );
+    for (let attempt = 1; attempt <= 5; attempt += 1) {
+      const ref = await gh(`/git/ref/heads/${BRANCH}`);
+      const parent = ref.object.sha;
+      const commit = await gh(`/git/commits/${parent}`);
+      const tree = await gh("/git/trees", {
+        method: "POST",
+        body: { base_tree: commit.tree.sha, tree: treeItems },
+      });
+      const next = await gh("/git/commits", {
+        method: "POST",
+        body: {
+          message: `Кадры на повторную очистку ${art}`,
+          tree: tree.sha,
+          parents: [parent],
+        },
+      });
+      try {
+        await gh(`/git/refs/heads/${BRANCH}`, { method: "PATCH", body: { sha: next.sha } });
+        return;
+      } catch (error) {
+        if (!movedBranch(error) || attempt === 5) break;
+        state.message = `Ветка сайта обновилась, отправляю новые кадры ещё раз (${attempt}/5).`;
+        saveState();
+        paint();
+        await sleep(700 * attempt);
+      }
     }
+    throw new Error(
+      "Не удалось отправить новые кадры: ветка сайта всё время обновлялась. Дождитесь окончания очистки в Actions и нажмите ещё раз."
+    );
   }
 
-  async function dispatch(arts, requestId) {
+  async function dispatch(arts, requestId, manifest) {
     await gh(`/actions/workflows/${WORKFLOW}/dispatches`, {
       method: "POST",
-      body: { ref: BRANCH, inputs: { arts, request_id: requestId } },
+      body: {
+        ref: BRANCH,
+        inputs: { arts, request_id: requestId, manifest: manifest || "" },
+      },
     });
   }
 
@@ -298,11 +323,12 @@ function stemOf(value) {
 
   async function resultSha(run) {
     const commits = await gh(`/commits?sha=${BRANCH}&per_page=10`);
-    const hit = (commits || []).find(
-      (commit) =>
-        String(commit.commit && commit.commit.message || "").includes("[brand-clean]") &&
-        (commit.parents || []).some((parent) => parent.sha === run.head_sha)
-    );
+    const started = run.run_started_at || run.created_at || "";
+    const hit = (commits || []).find((commit) => {
+      const message = String((commit.commit && commit.commit.message) || "");
+      const date = String((commit.commit && commit.commit.committer && commit.commit.committer.date) || "");
+      return message.includes("[brand-clean]") && (!started || date >= started);
+    });
     return (hit && hit.sha) || run.head_sha;
   }
 
@@ -340,11 +366,13 @@ function stemOf(value) {
       button.disabled = busy;
       button.style.opacity = busy ? "0.7" : "1";
       const idle = button.dataset.scope === "all" ? "Пересканировать все" : "Повторно убрать название";
-      button.textContent = mine && state.phase !== "idle" ? phaseLabel() : idle;
+      const active = state.phase === "uploading" || state.phase === "queued" || state.phase === "running" || state.phase === "done";
+      button.textContent = mine && active ? phaseLabel() : idle;
     });
     document.querySelectorAll("[data-brand-clean-status]").forEach((node) => {
       const mine = node.dataset.scope === "all" ? state.all : node.dataset.art === state.art && !state.all;
       node.textContent = mine ? state.message || "" : "";
+      node.style.color = mine && state.phase === "error" ? "#b91c1c" : "#57534e";
     });
   }
 
@@ -372,7 +400,9 @@ function stemOf(value) {
         return;
       } else {
         state.phase = run.status === "queued" || run.status === "waiting" || run.status === "pending" ? "queued" : "running";
-        state.message = state.phase === "queued" ? "В очереди GitHub Actions." : "Идёт очистка названия. Это несколько минут на одну модель.";
+        state.message = state.phase === "queued"
+          ? "В очереди. Сейчас идёт другая очистка — эта начнётся после неё и не затрёт её кадры."
+          : "Идёт очистка названия. Одна модель занимает несколько минут.";
       }
       saveState();
       paint();
@@ -397,23 +427,39 @@ function stemOf(value) {
     saveState();
     paint();
     try {
+      let manifestJson = "";
       if (!all) {
         const { model, photos, takenFrom } = await photosForArt(art);
         if (takenFrom === "branded") {
           state.message = "В «Без логотипа» пусто. Беру кадры из «С логотипом».";
           paint();
         }
-        await commitManifest(art, model, photos, takenFrom);
+        const built = await buildManifest(art, model, photos, takenFrom);
+        if (built.uploads.length) {
+          state.message = "Отправляю новые кадры, которых ещё нет на сайте.";
+          saveState();
+          paint();
+          const manifestFile = `inbox/${art}/manifest.json`;
+          built.uploads.push({
+            path: manifestFile,
+            content: btoa(unescape(encodeURIComponent(JSON.stringify(built.manifest)))),
+          });
+          await pushNewFrames(art, built.uploads);
+        } else {
+          manifestJson = JSON.stringify(built.manifest);
+          state.message = "Список кадров уходит вместе с запуском, отдельный коммит не нужен.";
+          paint();
+        }
       }
       state.phase = "queued";
-      state.message = "Запуск отправлен.";
+      state.message = "Запуск в очереди. Если очистка уже идёт, эта подождёт её.";
       saveState();
       paint();
-      await dispatch(all ? "" : art, state.requestId);
+      await dispatch(all ? "" : art, state.requestId, manifestJson);
       await watch();
     } catch (error) {
       state.phase = "error";
-      state.message = error instanceof Error ? error.message : "Не удалось запустить очистку.";
+      state.message = readableError(error);
       saveState();
       paint();
     }
@@ -425,7 +471,7 @@ function stemOf(value) {
       "Репозиторий только Unus777/almaly-media-hub. Права: Contents — Read and write, Actions — Read and write.",
       "Вставьте ключ в «GitHub ключ» в шапке или в форму ниже. Он остаётся в localStorage этого браузера и в сайт не вшивается. Классический токен тоже подходит, если у него есть права repo и workflow.",
       "Кнопка ещё раз проходит кадры раздела «Без логотипа» и стирает Алмалы / Almaly. Если раздел пуст, берутся кадры «С логотипом».",
-      "Статус: в очереди, идёт очистка, готово. После готовности кадры раздела обновляются сами.",
+      "Статус: в очереди, идёт очистка, готово. Если уже идёт другая очистка, новая ждёт её и не затирает кадры. После готовности раздел обновляется сам.",
       "«Пересканировать все» в шапке проходит весь каталог и занимает заметно дольше.",
     ].join(" ");
   }
@@ -564,7 +610,7 @@ function stemOf(value) {
     state.phase = "queued";
     watch().catch((error) => {
       state.phase = "error";
-      state.message = error instanceof Error ? error.message : "Очистка прервалась.";
+      state.message = readableError(error);
       saveState();
       paint();
     });

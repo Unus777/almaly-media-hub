@@ -4,6 +4,9 @@ name: Поток B — стереть название бренда
 # [brand-clean] не запускает workflow ещё раз.
 # Кнопка «Повторно убрать название» вызывает workflow_dispatch
 # и передаёт один артикул, чтобы прогон не шёл по всему каталогу.
+#
+# Полный прогон и прогон одной модели стоят в одной очереди:
+# иначе они одновременно перепишут seed-catalog.json.
 
 run-name: ${{ github.event_name == 'workflow_dispatch' && format('Очистка бренда {0} {1}', inputs.arts || 'все', inputs.request_id) || 'Поток B — стереть название бренда' }}
 
@@ -20,12 +23,21 @@ on:
         required: false
         default: ""
         type: string
+      manifest:
+        description: JSON кадров одной модели. Пусто — брать каталог.
+        required: false
+        default: ""
+        type: string
   push:
     branches: [gh-pages]
     paths:
       - seed-catalog.json
       - scripts/strip_brand.py
       - scripts/requirements.txt
+
+concurrency:
+  group: brand-clean
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -37,6 +49,9 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: gh-pages
 
       - uses: actions/setup-python@v5
         with:
@@ -51,22 +66,18 @@ jobs:
       - name: Проверка сопоставления
         run: python scripts/test_strip_brand.py
 
+      - name: Список кадров с кнопки
+        env:
+          BRAND_ARTS: ${{ inputs.arts }}
+          BRAND_MANIFEST: ${{ inputs.manifest }}
+        run: python scripts/stage_button_manifest.py
+
       - name: Очистить поток B
         env:
           BRAND_ARTS: ${{ inputs.arts }}
         run: python scripts/strip_brand.py --workers 4 --arts "$BRAND_ARTS"
 
       - name: Закоммитить очищенные кадры
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add clean reports seed-catalog.json
-          if [ -d inbox ] || git ls-files -- inbox | grep -q .; then
-            git add -A -- inbox
-          fi
-          if git diff --cached --quiet; then
-            echo "Изменений нет"
-            exit 0
-          fi
-          git commit -m "Обновить поток B: стереть Алмалы/Almaly [brand-clean]"
-          git push
+        env:
+          BRAND_ARTS: ${{ inputs.arts }}
+        run: bash scripts/push_brand_clean.sh

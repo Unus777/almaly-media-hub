@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:11:37Z",
+  "generated_at": "2026-11-28T21:53:37Z",
   "pipeline": "tesseract rus+eng, весь кадр, контраст и инверсия, порядок data.json дилера",
   "summary": {
     "images": 629,
@@ -30,9 +30,9 @@
           "text": "АЛМАЛЫ-",
           "score": 100.0,
           "conf": 91.0,
-          "x": 293,
+          "x": 290,
           "y": 1454,
-          "w": 435,
+          "w": 439,
           "h": 28
         }
       ],
@@ -60,8 +60,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600818/05.jpg",
-      "sha256": "41aea8befbef69919c0ef802f8c4ceb88c18101d71e288b64026e65117d530cb",
-      "size_bytes": 268709,
+      "sha256": "2f5cd1c08cef7ff87ae35a52a711ab5a5c60ecea6af661eeb5a3e2eec6729923",
+      "size_bytes": 268734,
       "thumb": "clean/VHF600818/05_t.jpg",
       "previous_status": "uncertain"
     },
@@ -78,18 +78,18 @@
           "text": "МАЛЫ-КЕРАМИ",
           "score": 92.0,
           "conf": 86.0,
-          "x": 358,
+          "x": 427,
           "y": 1369,
-          "w": 473,
+          "w": 404,
           "h": 17
         },
         {
           "text": "ллмАлы",
           "score": 90.0,
           "conf": 28.0,
-          "x": 354,
+          "x": 352,
           "y": 1339,
-          "w": 162,
+          "w": 480,
           "h": 77
         }
       ],
@@ -98,8 +98,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612803/07.jpg",
-      "sha256": "5e54cfa2d05887f8a926ac8394ed3ad68b00b71eb89b713d224f8019422ded3e",
-      "size_bytes": 286269,
+      "sha256": "4062ae1a9359ef0610c43d73590863bd3172ff2318431f26c5a927b2780fa0eb",
+      "size_bytes": 289459,
       "thumb": "clean/VHF612803/07_t.jpg",
       "previous_status": "no_brand"
     },
@@ -118,17 +118,27 @@
           "conf": 81.0,
           "x": 310,
           "y": 1365,
-          "w": 461,
+          "w": 182,
           "h": 26
         }
       ],
-      "unsure": [],
+      "unsure": [
+        {
+          "text": "MASH АЛЫ-КЕРАМИК",
+          "score": 84.6,
+          "conf": 72.0,
+          "x": 382,
+          "y": 1367,
+          "w": 389,
+          "h": 17
+        }
+      ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600006/06.jpg",
-      "sha256": "35a6cfd038a2dad0b20cb94736649a21fdfb160029d757923f51b58f0dbb6422",
-      "size_bytes": 320990,
+      "sha256": "c3d8225e975719fa3e9564b9b3c16c9624a6bac68ceeb43ee6616d905b1a2c30",
+      "size_bytes": 321304,
       "thumb": "clean/VHJ600006/06_t.jpg",
       "previous_status": "no_brand"
     },
@@ -147,17 +157,27 @@
           "conf": 81.0,
           "x": 310,
           "y": 1365,
-          "w": 461,
+          "w": 182,
           "h": 26
         }
       ],
-      "unsure": [],
+      "unsure": [
+        {
+          "text": "MASH АЛЫ-КЕРАМИК",
+          "score": 84.6,
+          "conf": 72.0,
+          "x": 382,
+          "y": 1367,
+          "w": 389,
+          "h": 17
+        }
+      ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600006/07.jpg",
-      "sha256": "35a6cfd038a2dad0b20cb94736649a21fdfb160029d757923f51b58f0dbb6422",
-      "size_bytes": 320990,
+      "sha256": "c3d8225e975719fa3e9564b9b3c16c9624a6bac68ceeb43ee6616d905b1a2c30",
+      "size_bytes": 321304,
       "thumb": "clean/VHJ600006/07_t.jpg",
       "previous_status": "no_brand"
     },
@@ -214,8 +234,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600806/03.jpg",
-      "sha256": "a66080af73839cf869d02712273fadcc505784c462107acd520dd23d7421bafc",
-      "size_bytes": 266579,
+      "sha256": "c61827f77e5461ad5298eaa936e3e5632044c0b20d4336c03766dba4c449f341",
+      "size_bytes": 266736,
       "thumb": "clean/VHP600806/03_t.jpg",
       "previous_status": "uncertain"
     },
@@ -243,8 +263,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612037/07.jpg",
-      "sha256": "4470bed26b6a9c6f6e2c514b13a3226e92f9e85816fa0519b3f3bfe8627f329b",
-      "size_bytes": 256234,
+      "sha256": "60fd2357eb263a2a262fd6074345eff72dc0fd2aca9aa709cb7dc3a60841b0ea",
+      "size_bytes": 256554,
       "thumb": "clean/VHP612037/07_t.jpg",
       "previous_status": "no_brand"
     },
@@ -261,9 +281,9 @@
           "text": "ЛМАЛЫ",
           "score": 90.0,
           "conf": 88.0,
-          "x": 373,
+          "x": 371,
           "y": 1403,
-          "w": 458,
+          "w": 460,
           "h": 15
         }
       ],
@@ -300,8 +320,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHP612808/01.jpg",
-      "sha256": "44cdd6932e03bb7ad045325930d0a5af0f71c92358dc8d572786275fe4b684ab",
-      "size_bytes": 95575,
+      "sha256": "d863550815c112fe30221884ececcd1047d1e23a184264288fc6ca73f195e966",
+      "size_bytes": 96150,
       "thumb": "clean/VHP612808/01_t.jpg",
       "previous_status": "no_brand"
     },
@@ -329,8 +349,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612808/05.jpg",
-      "sha256": "f1fe2479930eda39e0bfefb1f4248c761f2fc475d7e38ab3dac579b47d32f50a",
-      "size_bytes": 242761,
+      "sha256": "492b168c398288063baf12ffc0db5bcba2f86769da0ade93ac104667f39cfc79",
+      "size_bytes": 242959,
       "thumb": "clean/VHP612808/05_t.jpg",
       "previous_status": "uncertain"
     },
@@ -347,18 +367,18 @@
           "text": "МАЛЫ-КЕРАМИК",
           "score": 92.0,
           "conf": 88.0,
-          "x": 347,
+          "x": 328,
           "y": 1361,
-          "w": 472,
+          "w": 491,
           "h": 17
         },
         {
           "text": "^лмалы",
           "score": 90.0,
           "conf": 35.0,
-          "x": 343,
+          "x": 347,
           "y": 1339,
-          "w": 476,
+          "w": 473,
           "h": 64
         }
       ],
@@ -367,8 +387,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/02.jpg",
-      "sha256": "582a824276ecd0c5802a0346011139418d34198df8ff06ada6ddc6fedc6d3c81",
-      "size_bytes": 239294,
+      "sha256": "e4bb91c7ce52c378d6a944d919392b098aa1a21ebeb65a44b760c57f2807c35f",
+      "size_bytes": 242052,
       "thumb": "clean/VHP612887/02_t.jpg",
       "previous_status": "no_brand"
     },
@@ -385,9 +405,9 @@
           "text": "МАЛЫ-КЕРАМИК",
           "score": 92.0,
           "conf": 80.0,
-          "x": 350,
+          "x": 419,
           "y": 1396,
-          "w": 460,
+          "w": 391,
           "h": 16
         }
       ],
@@ -396,8 +416,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/05.jpg",
-      "sha256": "3afea5038a8dc81f928714190be36e0e1e4f01372f9319cebbb4abf65bfe79ac",
-      "size_bytes": 184378,
+      "sha256": "d9909f2f5575fc082a8f7752ec4db6fc2ebff1ad30d90120abb4a42521135d56",
+      "size_bytes": 185423,
       "thumb": "clean/VHP612887/05_t.jpg",
       "previous_status": "no_brand"
     },
@@ -414,9 +434,9 @@
           "text": "АЛМА ллмллы-к",
           "score": 90.0,
           "conf": 32.0,
-          "x": 332,
+          "x": 331,
           "y": 1360,
-          "w": 521,
+          "w": 523,
           "h": 15
         }
       ],
@@ -425,8 +445,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHR612002/06.jpg",
-      "sha256": "4f90e182e3fa32db1013b47a5663affb805c56105a4187fa40d9adcfe6931242",
-      "size_bytes": 278051,
+      "sha256": "ae6a27389afaf23f6d68880ab1a943d74e35f7fe0a58f73a35c268888482444e",
+      "size_bytes": 278246,
       "thumb": "clean/VHR612002/06_t.jpg",
       "previous_status": "no_brand"
     },
@@ -454,8 +474,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612002/07.jpg",
-      "sha256": "16c9da156749491956887d85afd7bdb8cffbc2f00382c54855870266801fa140",
-      "size_bytes": 247948,
+      "sha256": "1c3cc0403abc56fe13d9c7034f6af766aeee52cbb844eec257dddbfe9e2ee114",
+      "size_bytes": 248253,
       "thumb": "clean/VHR612002/07_t.jpg",
       "previous_status": "no_brand"
     },
@@ -472,9 +492,9 @@
           "text": "МАЛЫ МАЛЫ КЕРАМИ",
           "score": 92.0,
           "conf": 62.0,
-          "x": 337,
+          "x": 329,
           "y": 1366,
-          "w": 517,
+          "w": 525,
           "h": 15
         }
       ],
@@ -483,8 +503,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612002/08.jpg",
-      "sha256": "3d691b02664569770a252c502a1ca2199c49fea220560e88038fb8bdd5058fa6",
-      "size_bytes": 237364,
+      "sha256": "059add007755343a2a8ec742daaec82d5c96200aab25aa55f519b244adc0ddfb",
+      "size_bytes": 237593,
       "thumb": "clean/VHR612002/08_t.jpg",
       "previous_status": "no_brand"
     },
@@ -512,8 +532,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHR612004/04.jpg",
-      "sha256": "8b65d709e5be3dc53d2b2de1ce7fbfcd7d33929be9200c3036e9347828a993ac",
-      "size_bytes": 202543,
+      "sha256": "2427ca758f42d8432360e3308cd6b7bd25284b6476c9df0322e637a099ebb9f2",
+      "size_bytes": 203046,
       "thumb": "clean/VHR612004/04_t.jpg",
       "previous_status": "no_brand"
     },
@@ -541,8 +561,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612004/05.jpg",
-      "sha256": "c44c21725c13abf3a63100595fd6893562599e45edf959452e8ffbde603b85be",
-      "size_bytes": 252341,
+      "sha256": "cf2389f3a8f8a7f12e589d84f5f7edad382c6c54f845dddbacc8836e4fe398c6",
+      "size_bytes": 252645,
       "thumb": "clean/VHR612004/05_t.jpg",
       "previous_status": "no_brand"
     },
@@ -561,7 +581,7 @@
           "conf": 34.0,
           "x": 343,
           "y": 1372,
-          "w": 208,
+          "w": 496,
           "h": 15
         }
       ],
@@ -570,8 +590,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHR612004/08.jpg",
-      "sha256": "9de90015f8ecb274c02bc138d9d1df525eaceec38374411870936bfe30341179",
-      "size_bytes": 236612,
+      "sha256": "265431e739cf4dc98b50cf4428be02d985fc87e413fdda95d2c1966da002e0cc",
+      "size_bytes": 235517,
       "thumb": "clean/VHR612004/08_t.jpg",
       "previous_status": "no_brand"
     }
@@ -810,8 +830,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600007/08.jpg",
-      "sha256": "cf3eb1c621badb025bd6a39ea429212ee8e1305c3eb3c6857b1c5ad9a4ec77cf",
-      "size_bytes": 399876,
+      "sha256": "ae2445055322d06d3707b84db54c8e2119399dd59b2130586d3e0ad19744b3eb",
+      "size_bytes": 399862,
       "thumb": "clean/VHF600007/08_t.jpg",
       "previous_status": "removed"
     },
@@ -839,8 +859,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600080/01.jpg",
-      "sha256": "49abc08023d7a3e8d9422a59dd0c14dd88775b668d1c9a690e283c0ea9ef6b7a",
-      "size_bytes": 532571,
+      "sha256": "c95fd83eb718e797d1decf4dd5089fa39f3127d6a47a47b35c5b4a390fd2643c",
+      "size_bytes": 532453,
       "thumb": "clean/VHF600080/01_t.jpg",
       "previous_status": "removed"
     },
@@ -896,8 +916,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600080/02.jpg",
-      "sha256": "e812c757c742f70c41b44d66174a65ba6ac5967e421574f8f14d6467ed55e13e",
-      "size_bytes": 511644,
+      "sha256": "fe5cabf27f4aed168a7dab7c493bc712b23768f353d4f148060bf033239fdb3d",
+      "size_bytes": 511725,
       "thumb": "clean/VHF600080/02_t.jpg",
       "previous_status": "removed"
     },
@@ -916,7 +936,7 @@
           "conf": 55.0,
           "x": 458,
           "y": 42,
-          "w": 336,
+          "w": 335,
           "h": 18
         }
       ],
@@ -925,8 +945,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600080/03.jpg",
-      "sha256": "209f647991cb291a6150d97cfeae6a1b766ca2d8457ccb7f5bc7fc21968a3657",
-      "size_bytes": 468767,
+      "sha256": "bdd2375326bd89d2faf5e11f3f11c7acdd456729fea284536972a4f705b4d1f9",
+      "size_bytes": 468840,
       "thumb": "clean/VHF600080/03_t.jpg",
       "previous_status": "removed"
     },
@@ -1083,8 +1103,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600085C/01.jpg",
-      "sha256": "74f0e06c21779a0cb2bba912b836dbcf746fa2f3eacd4e7721661b89b4768845",
-      "size_bytes": 288790,
+      "sha256": "184c6b78771221f4d64613e4e977007fbb77bdcea19f2b01cf04de49efffb920",
+      "size_bytes": 288931,
       "thumb": "clean/VHF600085C/01_t.jpg",
       "previous_status": "removed"
     },
@@ -1121,8 +1141,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600085C/02.jpg",
-      "sha256": "e587a2c2839eeaca34e3eed874b29529338a72cbce594deb02152a924674f157",
-      "size_bytes": 242627,
+      "sha256": "f08a7c79a127aed683ab9521441355296dfc91ad1cbe5e5571271b3c67fd6b9f",
+      "size_bytes": 242606,
       "thumb": "clean/VHF600085C/02_t.jpg",
       "previous_status": "removed"
     },
@@ -1159,8 +1179,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600085C/03.jpg",
-      "sha256": "1ad653fb48f6c9c6f5e429af22b0471e9483f9e8b683e94a25c199448a4ece66",
-      "size_bytes": 241313,
+      "sha256": "f0dfd196985f66badeb677146fc2bb8fd7c0ffad1340f6536a68ce72c73856e3",
+      "size_bytes": 241613,
       "thumb": "clean/VHF600085C/03_t.jpg",
       "previous_status": "removed"
     },
@@ -1179,7 +1199,7 @@
           "conf": 90.0,
           "x": 56,
           "y": 29,
-          "w": 239,
+          "w": 240,
           "h": 13
         }
       ],
@@ -1188,8 +1208,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600085C/04.jpg",
-      "sha256": "4e604c8b58c75f2556f279c92748bef62834cdb68f1cc49c15387846d6fd7be7",
-      "size_bytes": 234889,
+      "sha256": "90b96da15b4e925d98b9ca862b29ffb2a0d7891d4e2082f2fbfc7cfadc3e0af7",
+      "size_bytes": 234823,
       "thumb": "clean/VHF600085C/04_t.jpg",
       "previous_status": "removed"
     },
@@ -1208,16 +1228,16 @@
           "conf": 92.0,
           "x": 59,
           "y": 33,
-          "w": 101,
+          "w": 243,
           "h": 14
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 406,
+          "x": 410,
           "y": 1344,
-          "w": 279,
+          "w": 264,
           "h": 18
         }
       ],
@@ -1226,8 +1246,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600085C/05.jpg",
-      "sha256": "1449d309d6751324571b9503cc3595fcb7214a528c41a4d0e719038e1e80888f",
-      "size_bytes": 280417,
+      "sha256": "06bf9633e89d18f18ab7c7bd6cbd24f84f27723bfb240d8dde7210eef0274644",
+      "size_bytes": 280247,
       "thumb": "clean/VHF600085C/05_t.jpg",
       "previous_status": "removed"
     },
@@ -1253,9 +1273,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 87.0,
-          "x": 391,
+          "x": 403,
           "y": 1352,
-          "w": 302,
+          "w": 278,
           "h": 19
         }
       ],
@@ -1264,8 +1284,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600085C/06.jpg",
-      "sha256": "916b9ff5976438ae389289d7d5b3f886eaa9fe4bd534e8d84304fa0409f1b70c",
-      "size_bytes": 278939,
+      "sha256": "5215c0cc8be81de5d6673c782d934bf1fc4ffa3351c48610f4bf91bafcfd5718",
+      "size_bytes": 279022,
       "thumb": "clean/VHF600085C/06_t.jpg",
       "previous_status": "removed"
     },
@@ -1291,9 +1311,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 86.0,
-          "x": 390,
+          "x": 403,
           "y": 1338,
-          "w": 303,
+          "w": 278,
           "h": 19
         }
       ],
@@ -1302,8 +1322,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600085C/07.jpg",
-      "sha256": "1d0c50bde02411211a2ee281a7e824908e6e856a769ccc94e44b2a874c8ee9ea",
-      "size_bytes": 267578,
+      "sha256": "4db49d0e07bf2416316604afac584e921e2f0fa772ef2552306bb59c8386eb28",
+      "size_bytes": 267438,
       "thumb": "clean/VHF600085C/07_t.jpg",
       "previous_status": "removed"
     },
@@ -1329,9 +1349,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 90.0,
-          "x": 393,
+          "x": 406,
           "y": 1339,
-          "w": 300,
+          "w": 277,
           "h": 19
         }
       ],
@@ -1368,8 +1388,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600085C/08.jpg",
-      "sha256": "2bddbdac564ff5783ce7bc88a68db9444c5789123788c7c38002c43b36fb3d0b",
-      "size_bytes": 280654,
+      "sha256": "e6677c024b9c5cf7e8e5279c165a3493aadedc999e785ad3767b0ffabb47e81a",
+      "size_bytes": 281721,
       "thumb": "clean/VHF600085C/08_t.jpg",
       "previous_status": "removed"
     },
@@ -1392,12 +1412,12 @@
           "h": 13
         },
         {
-          "text": "АЛМАЛЫ КЕРАМИК",
+          "text": "АЛМАЛЫ",
           "score": 100.0,
-          "conf": 92.0,
-          "x": 387,
+          "conf": 91.0,
+          "x": 393,
           "y": 1311,
-          "w": 310,
+          "w": 300,
           "h": 19
         }
       ],
@@ -1406,8 +1426,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600096/01.jpg",
-      "sha256": "3d61f815c488566f59fb65018d3f3ad8097f8e5d05953127b1e36c9e53a5cfad",
-      "size_bytes": 295586,
+      "sha256": "443f14f169a5bdb010684df4b4be451838b149277f2732243f2d5eae7604a0c7",
+      "size_bytes": 295690,
       "thumb": "clean/VHF600096/01_t.jpg",
       "previous_status": "removed"
     },
@@ -1424,18 +1444,18 @@
           "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
           "conf": 91.0,
-          "x": 76,
+          "x": 75,
           "y": 34,
-          "w": 235,
+          "w": 236,
           "h": 13
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
-          "conf": 85.0,
+          "conf": 89.0,
           "x": 399,
           "y": 1327,
-          "w": 286,
+          "w": 287,
           "h": 18
         }
       ],
@@ -1444,8 +1464,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600096/02.jpg",
-      "sha256": "855e1b81b151bf4d1fc18e5ab1701d2a097190cced079ae55d81aad3e17716e5",
-      "size_bytes": 303377,
+      "sha256": "1e43aba2f3dae374a79412de89b30b2e213c1ebc356f6e9ba03bccbb545353bf",
+      "size_bytes": 303480,
       "thumb": "clean/VHF600096/02_t.jpg",
       "previous_status": "removed"
     },
@@ -1462,7 +1482,7 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 90.0,
-          "x": 75,
+          "x": 74,
           "y": 34,
           "w": 237,
           "h": 13
@@ -1471,9 +1491,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 387,
+          "x": 400,
           "y": 1330,
-          "w": 306,
+          "w": 293,
           "h": 18
         }
       ],
@@ -1482,8 +1502,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600096/03.jpg",
-      "sha256": "543a3d5b03f6ec3b7daf398eaf1beb1eeeacda73611a7cdb09651759ba6c3ad6",
-      "size_bytes": 318190,
+      "sha256": "d34718d92027e96e5a3d9247426189cc942d7b4d48325fd997371d006f6ce0d2",
+      "size_bytes": 318211,
       "thumb": "clean/VHF600096/03_t.jpg",
       "previous_status": "removed"
     },
@@ -1509,9 +1529,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 90.0,
-          "x": 409,
+          "x": 417,
           "y": 1318,
-          "w": 270,
+          "w": 252,
           "h": 16
         }
       ],
@@ -1547,9 +1567,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 89.0,
-          "x": 415,
+          "x": 420,
           "y": 1326,
-          "w": 261,
+          "w": 249,
           "h": 16
         }
       ],
@@ -1596,8 +1616,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600096/06.jpg",
-      "sha256": "8a1a5561ff6cca586458a1714e09185686e3e89af2033b37dc452aba35f18e14",
-      "size_bytes": 358737,
+      "sha256": "0240ae14a8f6d098e35cb75a0448598a388c6ff9d6da5fa1dbf3360164c02e0b",
+      "size_bytes": 358826,
       "thumb": "clean/VHF600096/06_t.jpg",
       "previous_status": "removed"
     },
@@ -1634,8 +1654,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600096/07.jpg",
-      "sha256": "fc03fe9ca600eb96624cf526323aa03acf2393d1d09c4898fae773fbd8bedc96",
-      "size_bytes": 306206,
+      "sha256": "856bb2f3ce4c4bcd2560ae308addc43b1420825970eaff1b1c58f5dd59266a08",
+      "size_bytes": 306180,
       "thumb": "clean/VHF600096/07_t.jpg",
       "previous_status": "removed"
     },
@@ -1652,9 +1672,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 68,
+          "x": 67,
           "y": 36,
-          "w": 247,
+          "w": 106,
           "h": 16
         },
         {
@@ -1691,8 +1711,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600096/08.jpg",
-      "sha256": "836ac626bcc38fdaa279e63576687b80a2695aac0fc9d047e97754f49e30fb49",
-      "size_bytes": 377503,
+      "sha256": "9c3392ac02586cdc4e331784eabbad114d645b9499366e588152cc44b001977a",
+      "size_bytes": 377563,
       "thumb": "clean/VHF600096/08_t.jpg",
       "previous_status": "removed"
     },
@@ -1748,9 +1768,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 121,
+          "x": 122,
           "y": 82,
-          "w": 282,
+          "w": 281,
           "h": 15
         }
       ],
@@ -1759,8 +1779,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600188/02.jpg",
-      "sha256": "a17a86e7569f7625b658f57ef12d3df1c9607dc0e23bca28add5f2b4261e9f90",
-      "size_bytes": 248992,
+      "sha256": "ed05142133935c2962822752b54e36160b534ad8669f4aff89df7e11b108fbcf",
+      "size_bytes": 249078,
       "thumb": "clean/VHF600188/02_t.jpg",
       "previous_status": "removed"
     },
@@ -1798,8 +1818,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600188/03.jpg",
-      "sha256": "5e8ceb2b4683d361f27811e7e8550724c9afdfd683e454014118aad4e62437ab",
-      "size_bytes": 237505,
+      "sha256": "a139e3d5a0627da2cd40e06213db59ee8c8340d279aa09dbbe219a11f8bc928d",
+      "size_bytes": 237507,
       "thumb": "clean/VHF600188/03_t.jpg",
       "previous_status": "removed"
     },
@@ -1872,30 +1892,21 @@
       ],
       "unsure": [
         {
-          "text": "ту ВАННАЯ АЛМАЛЫ",
+          "text": "Ye ТГ ту АЛМАЛЫ",
           "score": 100.0,
-          "conf": 49.0,
-          "x": 117,
-          "y": 79,
-          "w": 164,
-          "h": 159
-        },
-        {
-          "text": "ВАННАЯ АЛМАЛЫ",
-          "score": 100.0,
-          "conf": 91.0,
-          "x": 117,
-          "y": 79,
-          "w": 164,
-          "h": 159
+          "conf": 24.0,
+          "x": 0,
+          "y": 0,
+          "w": 242,
+          "h": 160
         }
       ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600188/05.jpg",
-      "sha256": "5a6378d68e8c286ef302e303e5609ce87248b2e9664a863deb8b0c9f513899c1",
-      "size_bytes": 306667,
+      "sha256": "00c680efebc8ae4e43ce8bcf5eae17fa959bc95d1e0b1ae621c9753b844c7607",
+      "size_bytes": 306669,
       "thumb": "clean/VHF600188/05_t.jpg",
       "previous_status": "removed"
     },
@@ -2028,8 +2039,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600188/08.jpg",
-      "sha256": "5ee5e7700d0770e6a2a2503ca67d72ed7f5aea03979c077b58b8ad8f93d1303b",
-      "size_bytes": 316502,
+      "sha256": "445d883d94303359b211c548650121e025245ae00465574fc4ddfe65e5592e04",
+      "size_bytes": 316768,
       "thumb": "clean/VHF600188/08_t.jpg",
       "previous_status": "removed"
     },
@@ -2046,9 +2057,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 92.0,
-          "x": 377,
+          "x": 403,
           "y": 1346,
-          "w": 318,
+          "w": 280,
           "h": 19
         }
       ],
@@ -2057,8 +2068,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600224/01.jpg",
-      "sha256": "15e3813905f4d9bffb0c761f9d0b9794bf6a05067280f88809de4f88eafaa28f",
-      "size_bytes": 269361,
+      "sha256": "d5ae64fa573a2a1dd38bbf095c86b5e24a63ba3c8f4b8116a292953445d1ce79",
+      "size_bytes": 269438,
       "thumb": "clean/VHF600224/01_t.jpg",
       "previous_status": "removed"
     },
@@ -2086,7 +2097,7 @@
           "conf": 91.0,
           "x": 678,
           "y": 1330,
-          "w": 260,
+          "w": 259,
           "h": 16
         }
       ],
@@ -2095,8 +2106,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600224/02.jpg",
-      "sha256": "1f6404249985422aba7a0b02840d3d1f934a02ffa6b113b737bf616ef2f81a2d",
-      "size_bytes": 258010,
+      "sha256": "b74e761f2088750676deaa4883af5bdee21c9973500550902bcacff024882a63",
+      "size_bytes": 258161,
       "thumb": "clean/VHF600224/02_t.jpg",
       "previous_status": "removed"
     },
@@ -2133,8 +2144,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600224/03.jpg",
-      "sha256": "22e412ba0c3ba6ae5d2319306870d4bdeff25b74343d7fa03e06faaf3c901dcb",
-      "size_bytes": 267802,
+      "sha256": "f9cce2c522ad0de1225727c6757950666f67476cf9fff93de5cdca66297705a6",
+      "size_bytes": 268030,
       "thumb": "clean/VHF600224/03_t.jpg",
       "previous_status": "removed"
     },
@@ -2160,9 +2171,9 @@
           "text": "ANIM АЛМ АЛМАЛЫ",
           "score": 100.0,
           "conf": 57.0,
-          "x": 396,
+          "x": 399,
           "y": 1354,
-          "w": 294,
+          "w": 288,
           "h": 18
         }
       ],
@@ -2191,16 +2202,16 @@
           "conf": 33.0,
           "x": 64,
           "y": 32,
-          "w": 217,
+          "w": 271,
           "h": 15
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 394,
+          "x": 400,
           "y": 1344,
-          "w": 298,
+          "w": 286,
           "h": 17
         }
       ],
@@ -2209,8 +2220,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600224/05.jpg",
-      "sha256": "5c952997f76e3371bb4bd2f1b2e96b9ed222e57cf67389c9d4d29e933581a972",
-      "size_bytes": 307972,
+      "sha256": "2c54b3887faae17871628ec03b4254cdefd320617af6d20a3433af79257f9d1c",
+      "size_bytes": 307954,
       "thumb": "clean/VHF600224/05_t.jpg",
       "previous_status": "removed"
     },
@@ -2236,9 +2247,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 392,
+          "x": 398,
           "y": 1332,
-          "w": 300,
+          "w": 287,
           "h": 18
         }
       ],
@@ -2247,8 +2258,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600224/06.jpg",
-      "sha256": "e3067c9b677e7417f3564e11b62c3bdea8b7c6786ef3a3cd5181452b892dae28",
-      "size_bytes": 311492,
+      "sha256": "eb923842343cdedcb5c158f6edbf1ac25b08071bb23aac2f5fb35918c7cf6e0a",
+      "size_bytes": 311531,
       "thumb": "clean/VHF600224/06_t.jpg",
       "previous_status": "removed"
     },
@@ -2274,9 +2285,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 79.0,
-          "x": 690,
+          "x": 692,
           "y": 1331,
-          "w": 341,
+          "w": 263,
           "h": 17
         }
       ],
@@ -2285,8 +2296,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600224/07.jpg",
-      "sha256": "fe81b59f175f9c8befc8af05fa0341a08ed04d478b84f1eab2bca3d4385655e0",
-      "size_bytes": 289417,
+      "sha256": "120dd12055c0f49a6e45a4e5a8efc5253e95ba66e43fced3370c2cee25ee6ab2",
+      "size_bytes": 289876,
       "thumb": "clean/VHF600224/07_t.jpg",
       "previous_status": "removed"
     },
@@ -2312,9 +2323,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 91.0,
-          "x": 401,
+          "x": 406,
           "y": 1338,
-          "w": 288,
+          "w": 279,
           "h": 18
         }
       ],
@@ -2323,8 +2334,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600224/08.jpg",
-      "sha256": "64548dde9a91e10f32ede2fa688398c0ff907514f1cbbbb9eba5a133d7542184",
-      "size_bytes": 323476,
+      "sha256": "8d7dac7fd34f33e38cc53026ec16291cddec583dbb352e6f56efede82166b112",
+      "size_bytes": 323689,
       "thumb": "clean/VHF600224/08_t.jpg",
       "previous_status": "removed"
     },
@@ -2583,9 +2594,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 47,
+          "x": 66,
           "y": 34,
-          "w": 274,
+          "w": 255,
           "h": 14
         },
         {
@@ -2594,7 +2605,7 @@
           "conf": 86.0,
           "x": 406,
           "y": 1341,
-          "w": 285,
+          "w": 274,
           "h": 17
         }
       ],
@@ -2603,8 +2614,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600228/01.jpg",
-      "sha256": "8216b5d371e17d53dbb0c5e462a885ae0ecfa53c540acef11b12207371366746",
-      "size_bytes": 270346,
+      "sha256": "7e4eebe4429555fac84d2ccc17211018e006833554fd5224ea57ae42c13612b5",
+      "size_bytes": 270518,
       "thumb": "clean/VHF600228/01_t.jpg",
       "previous_status": "removed"
     },
@@ -2630,9 +2641,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 382,
+          "x": 394,
           "y": 1345,
-          "w": 319,
+          "w": 295,
           "h": 18
         }
       ],
@@ -2651,8 +2662,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600228/02.jpg",
-      "sha256": "053851109abd80826ccbaae72919eab098f1223849e8db77294ea36e72b1d630",
-      "size_bytes": 252924,
+      "sha256": "5278f76d02376d40fe0553b62dde0360c23e0b643f5f8f83da2ccc1c3deb6ed0",
+      "size_bytes": 253088,
       "thumb": "clean/VHF600228/02_t.jpg",
       "previous_status": "removed"
     },
@@ -2678,9 +2689,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 387,
+          "x": 399,
           "y": 1345,
-          "w": 310,
+          "w": 286,
           "h": 17
         }
       ],
@@ -2689,8 +2700,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600228/03.jpg",
-      "sha256": "84fe0bc67d81390e52544c97d6118bf830bf0ad210d71b2faa62d96a8e675f41",
-      "size_bytes": 225598,
+      "sha256": "4175ac158b11c37c88074e5cbd20e641715653b2e6a39e0f123a659d0ef6e0a0",
+      "size_bytes": 225636,
       "thumb": "clean/VHF600228/03_t.jpg",
       "previous_status": "removed"
     },
@@ -2709,16 +2720,16 @@
           "conf": 91.0,
           "x": 61,
           "y": 33,
-          "w": 250,
+          "w": 249,
           "h": 12
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 387,
+          "x": 398,
           "y": 1338,
-          "w": 298,
+          "w": 287,
           "h": 18
         }
       ],
@@ -2727,8 +2738,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600228/04.jpg",
-      "sha256": "99c0efe41ade19e8846645b8cf6c1dce206bc885fc31864b0ddcd4ea2691ab12",
-      "size_bytes": 229428,
+      "sha256": "544dbd21250417b9055de9d123372384a570205c099b08e79d02bb70cdcf75b0",
+      "size_bytes": 229477,
       "thumb": "clean/VHF600228/04_t.jpg",
       "previous_status": "removed"
     },
@@ -2745,9 +2756,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 389,
+          "x": 403,
           "y": 1340,
-          "w": 295,
+          "w": 280,
           "h": 17
         }
       ],
@@ -2756,8 +2767,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600228/05.jpg",
-      "sha256": "ccaacf4552788aa8eca9de2e599ba39c91cbd3340427a29637f6b01b2e2ffd76",
-      "size_bytes": 284901,
+      "sha256": "fc691c32b9c076170d704f2fd9f162c229124862591d5acc69c1bd7c3c398935",
+      "size_bytes": 284911,
       "thumb": "clean/VHF600228/05_t.jpg",
       "previous_status": "removed"
     },
@@ -2783,9 +2794,9 @@
           "text": "АЛМАЛЫ AMAZANL!",
           "score": 100.0,
           "conf": 70.0,
-          "x": 405,
+          "x": 404,
           "y": 1342,
-          "w": 277,
+          "w": 278,
           "h": 17
         }
       ],
@@ -2794,8 +2805,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600228/06.jpg",
-      "sha256": "a6fa2ffff0a8275f0a8536e7fe18dbaac2a77cf187eab9d56e471ba7189f36e8",
-      "size_bytes": 320601,
+      "sha256": "0ed82bb2d1b51c3b2ab7cb8166ec4cafe6eba8278434e9035e7300e106f0641b",
+      "size_bytes": 320619,
       "thumb": "clean/VHF600228/06_t.jpg",
       "previous_status": "removed"
     },
@@ -2821,9 +2832,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 382,
+          "x": 396,
           "y": 1345,
-          "w": 305,
+          "w": 290,
           "h": 18
         }
       ],
@@ -2832,8 +2843,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600228/07.jpg",
-      "sha256": "47fed9ee1a8004840d197b808480c9758324c9dbe1b6899ce43f601e57382844",
-      "size_bytes": 282887,
+      "sha256": "2d2bde8d4fb4054bf6630602ba2d870525cd07e21585a8e68ebf31a95e8f5f30",
+      "size_bytes": 283082,
       "thumb": "clean/VHF600228/07_t.jpg",
       "previous_status": "removed"
     },
@@ -2861,7 +2872,7 @@
           "conf": 91.0,
           "x": 400,
           "y": 1345,
-          "w": 299,
+          "w": 286,
           "h": 17
         }
       ],
@@ -2870,8 +2881,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600228/08.jpg",
-      "sha256": "b15adfd04d1386a902748070a91db3d0edbf084de54828f67993a28b8be55f48",
-      "size_bytes": 253643,
+      "sha256": "7b63a26f9b1d2a3f70fd7328f7c7d2ab5ccdaa954ccf0a0858a9de111643a9c1",
+      "size_bytes": 253284,
       "thumb": "clean/VHF600228/08_t.jpg",
       "previous_status": "removed"
     },
@@ -3015,8 +3026,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600229/05.jpg",
-      "sha256": "ed14cc0f6f50d80fb2cae49543e7aed488309aae408b8d37b3e0451eeea6b4e2",
-      "size_bytes": 491467,
+      "sha256": "8cfb82555a8513d31e6de7afa38e39667d5bb5ee666623a69fc8a84e318f1ed8",
+      "size_bytes": 491586,
       "thumb": "clean/VHF600229/05_t.jpg",
       "previous_status": "removed"
     },
@@ -3044,8 +3055,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600229/06.jpg",
-      "sha256": "b2905a640e8ff490765751f30ef9048680fab301edaae77e5a400ce4d09d7ffc",
-      "size_bytes": 430781,
+      "sha256": "a371c25f94e2d3cc69735e697c9c63efd55fd4e7e479ecd8699a1f40f1722410",
+      "size_bytes": 430869,
       "thumb": "clean/VHF600229/06_t.jpg",
       "previous_status": "removed"
     },
@@ -3062,9 +3073,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 90.0,
-          "x": 326,
+          "x": 325,
           "y": 1355,
-          "w": 405,
+          "w": 406,
           "h": 28
         }
       ],
@@ -3091,19 +3102,29 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 83.0,
-          "x": 331,
+          "x": 350,
           "y": 1346,
-          "w": 385,
+          "w": 366,
           "h": 34
         }
       ],
-      "unsure": [],
+      "unsure": [
+        {
+          "text": "МАЛЫ-КЕРАМИК ita МАЛ Ы-КЕРАМИК",
+          "score": 92.0,
+          "conf": 46.0,
+          "x": 400,
+          "y": 1304,
+          "w": 316,
+          "h": 90
+        }
+      ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600229/08.jpg",
-      "sha256": "dc29af9a706c4d6b89cdd888a057224203effa9fe5ef8e8873652680d715c102",
-      "size_bytes": 451453,
+      "sha256": "39e0953a4a1288c757dd2db0e14f94eb7a8568b1b38a3cda4c7f3324495f7723",
+      "size_bytes": 451678,
       "thumb": "clean/VHF600229/08_t.jpg",
       "previous_status": "removed"
     },
@@ -3228,8 +3249,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600249/03.jpg",
-      "sha256": "9f9d805c0256926b8760e0901ab46a1734aaa7826d37dfc7504f9c9a02a3fa29",
-      "size_bytes": 397223,
+      "sha256": "0cec4d0a0835f82e2cdd6bd7576418f178f9b6b410a31c87ce0086231e8b2652",
+      "size_bytes": 396743,
       "thumb": "clean/VHF600249/03_t.jpg",
       "previous_status": "removed"
     },
@@ -3243,13 +3264,13 @@
       "source_sha256": "631c68375501d6ba5a82bea518239a1ff348e3a97bf1e2a9e21a2c06045b8496",
       "hits": [
         {
-          "text": "ЛМАЛЫ-КЕРАМИК",
-          "score": 92.3,
-          "conf": 90.0,
-          "x": 376,
+          "text": "АЛМА. АЛМА. ЛМАЛЫ",
+          "score": 100.0,
+          "conf": 32.0,
+          "x": 384,
           "y": 1351,
-          "w": 324,
-          "h": 19
+          "w": 133,
+          "h": 17
         }
       ],
       "unsure": [
@@ -3267,8 +3288,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600249/04.jpg",
-      "sha256": "fec67f393fa6a2d117a26592d1c4c2e6bab6e6fcce33459bebe10456ee1101d9",
-      "size_bytes": 398454,
+      "sha256": "fc4f85d92704cd16ba475b04a0d935f18397dc4a9855e51cacb53c7ac80491b3",
+      "size_bytes": 399313,
       "thumb": "clean/VHF600249/04_t.jpg",
       "previous_status": "removed"
     },
@@ -3333,9 +3354,9 @@
           "text": "АЛМАЛЫ-КЕРАМ'ИК",
           "score": 100.0,
           "conf": 40.0,
-          "x": 382,
+          "x": 273,
           "y": 1367,
-          "w": 320,
+          "w": 429,
           "h": 16
         }
       ],
@@ -3348,14 +3369,23 @@
           "y": 1199,
           "w": 297,
           "h": 184
+        },
+        {
+          "text": "ЛМАЛЫ-КЕРАМИК gu ЕЕ",
+          "score": 84.6,
+          "conf": 22.0,
+          "x": 405,
+          "y": 1199,
+          "w": 364,
+          "h": 184
         }
       ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600249/06.jpg",
-      "sha256": "9f2fa6aa509e4850fda89820ed43ca79006487940f401d943ea1771a0400211b",
-      "size_bytes": 388362,
+      "sha256": "cfcb6100633fff34d4b8234a9fc1c8d0493731318379fa7c31b102223fc01b35",
+      "size_bytes": 388113,
       "thumb": "clean/VHF600249/06_t.jpg",
       "previous_status": "removed"
     },
@@ -3400,7 +3430,7 @@
         {
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
-          "conf": 87.0,
+          "conf": 88.0,
           "x": 391,
           "y": 1373,
           "w": 303,
@@ -3460,8 +3490,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600252/02.jpg",
-      "sha256": "9e61599c0049ee82f59fa892e3b1803ea49feeac52722367a2df1d3a3d918e56",
-      "size_bytes": 259578,
+      "sha256": "3dff406392b668c1888404a9d7673910e3676c723e22e97eb58664a43e98578a",
+      "size_bytes": 259782,
       "thumb": "clean/VHF600252/02_t.jpg",
       "previous_status": "removed"
     },
@@ -3478,9 +3508,9 @@
           "text": "ALMALY CERAMIC",
           "score": 100.0,
           "conf": 92.0,
-          "x": 43,
+          "x": 44,
           "y": 54,
-          "w": 337,
+          "w": 336,
           "h": 14
         }
       ],
@@ -3489,8 +3519,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600252/03.jpg",
-      "sha256": "a23d899343bd87f3adda08ce98f730fa900345f903db5e26f84e2d031b17f304",
-      "size_bytes": 281557,
+      "sha256": "a4af2222950ee481f7f818f1ce146ace63b47ffd376c085644575a5e349a7305",
+      "size_bytes": 281654,
       "thumb": "clean/VHF600252/03_t.jpg",
       "previous_status": "removed"
     },
@@ -3595,8 +3625,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600252/06.jpg",
-      "sha256": "9f3e1e392702ee2044eb2510e77c50e6bf013a8f7c51e0815619e53a6790137a",
-      "size_bytes": 282675,
+      "sha256": "79e47197ca67d2422b377865c3cdc00e354feb77c8d66ea956aea4f3047678b8",
+      "size_bytes": 282693,
       "thumb": "clean/VHF600252/06_t.jpg",
       "previous_status": "removed"
     },
@@ -3634,8 +3664,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600252/07.jpg",
-      "sha256": "2c4f8ae4746be445b94cba840b29b9497bda11c65a6b3d4522f25a5d3002a477",
-      "size_bytes": 329030,
+      "sha256": "7f390eef4b7a668bda876c0032e497579b3426971d7e7d857410ee6d68ac4565",
+      "size_bytes": 329202,
       "thumb": "clean/VHF600252/07_t.jpg",
       "previous_status": "removed"
     },
@@ -3683,7 +3713,7 @@
           "conf": 91.0,
           "x": 40,
           "y": 46,
-          "w": 366,
+          "w": 362,
           "h": 13
         }
       ],
@@ -3692,8 +3722,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600252/09.jpg",
-      "sha256": "68d901d86b445daba567f76a0eb970854844a0a44d69d7a10d642abb8f863c75",
-      "size_bytes": 268884,
+      "sha256": "8586310fabd08b53065476348bd4b8ee08344371a74a57e5f672685790fade9e",
+      "size_bytes": 268863,
       "thumb": "clean/VHF600252/09_t.jpg",
       "previous_status": "removed"
     },
@@ -3750,8 +3780,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600252/11.jpg",
-      "sha256": "cf98b823e10b4e035c7c4b1602f6df68e8c76ebca66c37cd3e5f8392d2e2b169",
-      "size_bytes": 270942,
+      "sha256": "e5d503b8ca9d48f0f9e908bdc68bf7797c13ed19dea68901568333222ac97928",
+      "size_bytes": 270953,
       "thumb": "clean/VHF600252/11_t.jpg",
       "previous_status": "removed"
     },
@@ -3985,10 +4015,10 @@
         {
           "text": "АЛМАЛЫ де ese де",
           "score": 100.0,
-          "conf": 31.0,
-          "x": 313,
+          "conf": 32.0,
+          "x": 402,
           "y": 1327,
-          "w": 459,
+          "w": 284,
           "h": 17
         }
       ],
@@ -3997,8 +4027,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600501/01.jpg",
-      "sha256": "af8173c9e63331033094dc603cb890a4241f05e160b01584090e83c5116d44a5",
-      "size_bytes": 235586,
+      "sha256": "8034b42117c6299cfe679489144cad788b797769acabf3f6b3263fff154ae9eb",
+      "size_bytes": 236171,
       "thumb": "clean/VHF600501/01_t.jpg",
       "previous_status": "removed"
     },
@@ -4024,9 +4054,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 401,
+          "x": 404,
           "y": 1325,
-          "w": 368,
+          "w": 279,
           "h": 17
         }
       ],
@@ -4035,8 +4065,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600501/02.jpg",
-      "sha256": "2f7ced17aedde068a88e8b2dca1aa5c9bfd0ca5e6eeed61d8ff386351876da3b",
-      "size_bytes": 221761,
+      "sha256": "9a63042811e6e50559adfdfe06e2e82ea87a88453c284226780f3a1119ddd222",
+      "size_bytes": 222090,
       "thumb": "clean/VHF600501/02_t.jpg",
       "previous_status": "removed"
     },
@@ -4062,9 +4092,9 @@
           "text": "АЛМАЛЫ AIIM АЛМ",
           "score": 100.0,
           "conf": 81.0,
-          "x": 394,
+          "x": 405,
           "y": 1325,
-          "w": 297,
+          "w": 276,
           "h": 17
         }
       ],
@@ -4073,8 +4103,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600501/03.jpg",
-      "sha256": "4082e7ddde39246980640025febbedd57a6f339e80527ecc59136a3737542efa",
-      "size_bytes": 213296,
+      "sha256": "7a47174e7fc042acafb478afb1dd934c80af53a9bc71975ea59af9ecc7958103",
+      "size_bytes": 213743,
       "thumb": "clean/VHF600501/03_t.jpg",
       "previous_status": "removed"
     },
@@ -4099,10 +4129,10 @@
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
-          "conf": 90.0,
-          "x": 401,
+          "conf": 91.0,
+          "x": 412,
           "y": 1328,
-          "w": 284,
+          "w": 263,
           "h": 16
         }
       ],
@@ -4111,8 +4141,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600501/04.jpg",
-      "sha256": "bacfdee047eb22cf347d92a25348180e82cfaa448f80c86a4c8346170eb46fd4",
-      "size_bytes": 215206,
+      "sha256": "4068c87685ac88d78bc861d99eba84b39e02f08e4db0001140a97999feebf43e",
+      "size_bytes": 215237,
       "thumb": "clean/VHF600501/04_t.jpg",
       "previous_status": "removed"
     },
@@ -4129,9 +4159,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 91.0,
-          "x": 71,
+          "x": 57,
           "y": 34,
-          "w": 244,
+          "w": 258,
           "h": 13
         },
         {
@@ -4140,7 +4170,7 @@
           "conf": 79.0,
           "x": 409,
           "y": 1329,
-          "w": 281,
+          "w": 268,
           "h": 16
         }
       ],
@@ -4149,8 +4179,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600501/05.jpg",
-      "sha256": "355784ee2a9663b513faf8523d5b5c5fac3be2c0f9fde9dc876860c3dffd2fcd",
-      "size_bytes": 263802,
+      "sha256": "385bda42ddf52bd5326dbdc576dd6aa7eef0b3e9e391f7470dc7fc1a7553f73b",
+      "size_bytes": 263801,
       "thumb": "clean/VHF600501/05_t.jpg",
       "previous_status": "removed"
     },
@@ -4176,9 +4206,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 390,
+          "x": 402,
           "y": 1326,
-          "w": 302,
+          "w": 282,
           "h": 17
         }
       ],
@@ -4225,8 +4255,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600501/07.jpg",
-      "sha256": "cdec8930ace8cb57873efeb7a9c20bd92e1d208a7cfa77a43eaa81f7331cd954",
-      "size_bytes": 239518,
+      "sha256": "0755f96b6284d84109574e7646ca4850c66622656bf5b965bffa1c31388a885f",
+      "size_bytes": 239632,
       "thumb": "clean/VHF600501/07_t.jpg",
       "previous_status": "removed"
     },
@@ -4254,7 +4284,7 @@
           "conf": 22.0,
           "x": 404,
           "y": 1328,
-          "w": 286,
+          "w": 276,
           "h": 17
         }
       ],
@@ -4273,8 +4303,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600501/08.jpg",
-      "sha256": "33a7a564df05e58bc125cf15d9376260b978060a0568182d6c0d69ffeefc0bf2",
-      "size_bytes": 310366,
+      "sha256": "9225e516a959c72c6b544599e41f303e4ecb2bf30e7a3788eefb6cb104dac4da",
+      "size_bytes": 310552,
       "thumb": "clean/VHF600501/08_t.jpg",
       "previous_status": "removed"
     },
@@ -4291,18 +4321,18 @@
           "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
           "conf": 90.0,
-          "x": 64,
+          "x": 68,
           "y": 34,
-          "w": 254,
+          "w": 250,
           "h": 14
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 90.0,
-          "x": 390,
+          "x": 403,
           "y": 1329,
-          "w": 381,
+          "w": 279,
           "h": 17
         }
       ],
@@ -4311,8 +4341,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600503/01.jpg",
-      "sha256": "6cedfde3267d5ed50f6768796cb8fa4f66c9c1eeda6fa21c2c017c5f0ded4c6c",
-      "size_bytes": 332386,
+      "sha256": "f451a60664a04850eef6f85ddf45245bfe97a08a7031fc9343d9052f6b319eee",
+      "size_bytes": 332790,
       "thumb": "clean/VHF600503/01_t.jpg",
       "previous_status": "removed"
     },
@@ -4338,9 +4368,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 391,
+          "x": 404,
           "y": 1329,
-          "w": 303,
+          "w": 279,
           "h": 17
         }
       ],
@@ -4376,9 +4406,9 @@
           "text": "АЛМАЛЫ MaAANLI",
           "score": 100.0,
           "conf": 30.0,
-          "x": 390,
+          "x": 402,
           "y": 1341,
-          "w": 304,
+          "w": 280,
           "h": 17
         }
       ],
@@ -4442,18 +4472,18 @@
           "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
           "conf": 91.0,
-          "x": 64,
+          "x": 66,
           "y": 34,
-          "w": 252,
+          "w": 250,
           "h": 13
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 91.0,
-          "x": 381,
+          "x": 376,
           "y": 1329,
-          "w": 313,
+          "w": 307,
           "h": 17
         }
       ],
@@ -4462,8 +4492,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600503/04.jpg",
-      "sha256": "d36a1a7e927da9064731c86d5f933dc0db05dbe50089f5347caf87be2295aaae",
-      "size_bytes": 255504,
+      "sha256": "aeb473153a8f1d9170b3adeb2b8a54edf548f5dc8aea6e00ea7986470c6659d7",
+      "size_bytes": 255524,
       "thumb": "clean/VHF600503/04_t.jpg",
       "previous_status": "removed"
     },
@@ -4538,8 +4568,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600503/06.jpg",
-      "sha256": "dac78875622338e80a38cf7b54d09129c65d6073eb7328b522f357a6d55ee40a",
-      "size_bytes": 361092,
+      "sha256": "b3fa9bc2bfbd1bbd95d735d9378dda8b474f9c371f71c837805fb22d5002da62",
+      "size_bytes": 361086,
       "thumb": "clean/VHF600503/06_t.jpg",
       "previous_status": "removed"
     },
@@ -4603,9 +4633,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 400,
+          "x": 403,
           "y": 1325,
-          "w": 286,
+          "w": 278,
           "h": 17
         }
       ],
@@ -4633,8 +4663,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600503/08.jpg",
-      "sha256": "3621ee4f87805749b98246cd72473bcc959153822b70b1f9e351a8afb30ea5e6",
-      "size_bytes": 353192,
+      "sha256": "c51632d73bfacf3bac8e2f3d7d793874a82217697d0ba56601dab13be3731c9a",
+      "size_bytes": 353212,
       "thumb": "clean/VHF600503/08_t.jpg",
       "previous_status": "removed"
     },
@@ -4648,12 +4678,12 @@
       "source_sha256": "d01017735d4f412b8bbc3c242b597f3c3f2f51b4e85421d73721fc63c6b90bc6",
       "hits": [
         {
-          "text": "АЛМАЛЫ",
+          "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
           "conf": 89.0,
           "x": 91,
           "y": 32,
-          "w": 76,
+          "w": 216,
           "h": 14
         },
         {
@@ -4671,8 +4701,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600801/01.jpg",
-      "sha256": "daa99daa04fcfd3836d8afab9cc77f3c9682bcfef4bc131a9ea5932fa5959d36",
-      "size_bytes": 299644,
+      "sha256": "89cb8ca6d0cfa5a724fdfcb157ba00114059d8b5c0fe0f928aaf400961e57ffc",
+      "size_bytes": 299622,
       "thumb": "clean/VHF600801/01_t.jpg",
       "previous_status": "removed"
     },
@@ -4698,47 +4728,19 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 91.0,
-          "x": 389,
+          "x": 401,
           "y": 1343,
-          "w": 309,
+          "w": 289,
           "h": 16
         }
       ],
-      "unsure": [
-        {
-          "text": "БОЛЬШЕ, SS АЛМАЛЫ",
-          "score": 100.0,
-          "conf": 26.0,
-          "x": 389,
-          "y": 1269,
-          "w": 115,
-          "h": 120
-        },
-        {
-          "text": "SS АЛМАЛЫ",
-          "score": 100.0,
-          "conf": 26.0,
-          "x": 396,
-          "y": 1269,
-          "w": 108,
-          "h": 91
-        },
-        {
-          "text": "SS АЛМАЛЫ АЛМАЛЫ",
-          "score": 100.0,
-          "conf": 26.0,
-          "x": 396,
-          "y": 1269,
-          "w": 132,
-          "h": 91
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600801/02.jpg",
-      "sha256": "ba7449bf0acdb44ccc883ae3aec120125561c9b097e4f51f9c4de36d6f386f61",
-      "size_bytes": 317792,
+      "sha256": "6286f4fcd271a72ed7617126832fcba3741d0cb64c92308144e880c1a5cd68bf",
+      "size_bytes": 317863,
       "thumb": "clean/VHF600801/02_t.jpg",
       "previous_status": "removed"
     },
@@ -4764,9 +4766,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 90.0,
-          "x": 391,
+          "x": 403,
           "y": 1345,
-          "w": 302,
+          "w": 282,
           "h": 16
         }
       ],
@@ -4803,8 +4805,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600801/03.jpg",
-      "sha256": "3382d05995deeff60e5439565eeb22a71300f98f7fc35b959538dce54aad4212",
-      "size_bytes": 298285,
+      "sha256": "bc0449d3ef431c3cd6a093d68b12196e5f012bc21e3ae988869e3e321ad6397c",
+      "size_bytes": 298303,
       "thumb": "clean/VHF600801/03_t.jpg",
       "previous_status": "removed"
     },
@@ -4850,8 +4852,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600801/04.jpg",
-      "sha256": "7e84dbcdb50d9433c7fc6b3387f28eab8967f3c8c26c25dc66acf280c304c2f0",
-      "size_bytes": 245382,
+      "sha256": "ea119316f08adc294e4d739a0637ed31814118592cc52a98f4fa2ed811bc2ec0",
+      "size_bytes": 245919,
       "thumb": "clean/VHF600801/04_t.jpg",
       "previous_status": "removed"
     },
@@ -4865,21 +4867,21 @@
       "source_sha256": "db3690aa9b3b4302847705a82d285e16d13215612cefbbd0134e48e18dac24d9",
       "hits": [
         {
-          "text": "АЛМ АЛ! АЛ! АЛМАЛЫ",
+          "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
-          "conf": 64.0,
-          "x": 80,
-          "y": 39,
-          "w": 62,
+          "conf": 92.0,
+          "x": 88,
+          "y": 37,
+          "w": 217,
           "h": 13
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 72.0,
-          "x": 391,
+          "x": 401,
           "y": 1343,
-          "w": 303,
+          "w": 285,
           "h": 17
         }
       ],
@@ -4888,8 +4890,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600801/05.jpg",
-      "sha256": "0ca2dbf598c927b23678ee5bf1c87201597c328e1b4a7c8a449d280dfe9fef14",
-      "size_bytes": 320388,
+      "sha256": "17475a9620a8fbd084b72f7b7fc80015a72078708095b846fd19c34d16f1963e",
+      "size_bytes": 320521,
       "thumb": "clean/VHF600801/05_t.jpg",
       "previous_status": "removed"
     },
@@ -4972,9 +4974,9 @@
           "text": "АЛМАЛЫ`",
           "score": 100.0,
           "conf": 40.0,
-          "x": 391,
+          "x": 402,
           "y": 1328,
-          "w": 302,
+          "w": 282,
           "h": 16
         }
       ],
@@ -4983,8 +4985,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600801/07.jpg",
-      "sha256": "2a861911c7a4ea13c97e76611590e33c8743197a90260c483de0952d8f4371b4",
-      "size_bytes": 291169,
+      "sha256": "669f7c04e83c193075c72ab0b282e66708df5cb8f9c53a7a8326271d6e907c1f",
+      "size_bytes": 291048,
       "thumb": "clean/VHF600801/07_t.jpg",
       "previous_status": "removed"
     },
@@ -5003,7 +5005,7 @@
           "conf": 92.0,
           "x": 76,
           "y": 35,
-          "w": 232,
+          "w": 233,
           "h": 13
         },
         {
@@ -5040,8 +5042,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600801/08.jpg",
-      "sha256": "c3d7566e433775e59c3e8fe9be8c50b652d695d6196505efdac7f4a71f32d83b",
-      "size_bytes": 330630,
+      "sha256": "b405fc026e8fcfad0d484e415e1862ffdb67a7a7a504418237c8f55ea8bd021a",
+      "size_bytes": 330759,
       "thumb": "clean/VHF600801/08_t.jpg",
       "previous_status": "removed"
     },
@@ -5089,7 +5091,7 @@
           "conf": 92.0,
           "x": 358,
           "y": 1359,
-          "w": 362,
+          "w": 363,
           "h": 25
         }
       ],
@@ -5202,9 +5204,9 @@
           "text": "АЛМАЛЫ-",
           "score": 100.0,
           "conf": 91.0,
-          "x": 293,
+          "x": 290,
           "y": 1454,
-          "w": 435,
+          "w": 439,
           "h": 28
         }
       ],
@@ -5232,8 +5234,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600818/05.jpg",
-      "sha256": "41aea8befbef69919c0ef802f8c4ceb88c18101d71e288b64026e65117d530cb",
-      "size_bytes": 268709,
+      "sha256": "2f5cd1c08cef7ff87ae35a52a711ab5a5c60ecea6af661eeb5a3e2eec6729923",
+      "size_bytes": 268734,
       "thumb": "clean/VHF600818/05_t.jpg",
       "previous_status": "uncertain"
     },
@@ -5520,9 +5522,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 402,
+          "x": 403,
           "y": 1330,
-          "w": 368,
+          "w": 279,
           "h": 17
         }
       ],
@@ -5531,8 +5533,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600849/01.jpg",
-      "sha256": "509f57d2ca6c581105c9a7c60011208541b5e838233ec598f4b6f8471b060e86",
-      "size_bytes": 258137,
+      "sha256": "3f501614b6dec889f4eaf8b2fda11ff54fa724ad0386f1eb14406a93f1507a5c",
+      "size_bytes": 258637,
       "thumb": "clean/VHF600849/01_t.jpg",
       "previous_status": "removed"
     },
@@ -5558,9 +5560,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 86.0,
-          "x": 399,
+          "x": 403,
           "y": 1332,
-          "w": 287,
+          "w": 278,
           "h": 16
         }
       ],
@@ -5569,8 +5571,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600849/02.jpg",
-      "sha256": "f4ec5af2b1e15ea4fecbd027fe4bf57099f23069c55c9c3388bdd81db35cd12a",
-      "size_bytes": 262421,
+      "sha256": "9d9b73ce945f7b8b7d23258b3fe13feff7f6ad9497128974dcd256941c08c4a4",
+      "size_bytes": 262584,
       "thumb": "clean/VHF600849/02_t.jpg",
       "previous_status": "removed"
     },
@@ -5587,18 +5589,18 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 51,
+          "x": 71,
           "y": 33,
-          "w": 263,
+          "w": 243,
           "h": 14
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 87.0,
-          "x": 385,
+          "x": 401,
           "y": 1332,
-          "w": 318,
+          "w": 283,
           "h": 17
         }
       ],
@@ -5607,8 +5609,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600849/03.jpg",
-      "sha256": "36dd6b08793060447f2840faf97119457aa149928b4bd273074dd8bfd7e2495b",
-      "size_bytes": 245994,
+      "sha256": "476689658f3530562409d31ebf42450d1837f1b242644a5f220dd11619c5e456",
+      "size_bytes": 245932,
       "thumb": "clean/VHF600849/03_t.jpg",
       "previous_status": "removed"
     },
@@ -5625,9 +5627,9 @@
           "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
           "conf": 92.0,
-          "x": 66,
+          "x": 68,
           "y": 33,
-          "w": 247,
+          "w": 245,
           "h": 14
         },
         {
@@ -5645,8 +5647,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600849/04.jpg",
-      "sha256": "e8f28871817ab6f8a790e0bf80954c0dd86294485e915a4585d805141be331e3",
-      "size_bytes": 251947,
+      "sha256": "41cd4359fd912b93b0454eeb9ee6cf77bba85e4639fa197202621a673f1d7b3b",
+      "size_bytes": 251982,
       "thumb": "clean/VHF600849/04_t.jpg",
       "previous_status": "removed"
     },
@@ -5710,9 +5712,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 399,
+          "x": 403,
           "y": 1329,
-          "w": 287,
+          "w": 278,
           "h": 16
         }
       ],
@@ -5739,18 +5741,18 @@
           "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
           "conf": 91.0,
-          "x": 70,
+          "x": 69,
           "y": 32,
-          "w": 245,
+          "w": 246,
           "h": 14
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 385,
+          "x": 403,
           "y": 1329,
-          "w": 388,
+          "w": 277,
           "h": 17
         }
       ],
@@ -5759,8 +5761,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600849/07.jpg",
-      "sha256": "74e41365f7518d4bd0f8be365e825e31475ec41b4cfc37feda49ea5cc14ae231",
-      "size_bytes": 272372,
+      "sha256": "240b2cd50aad50bf8bec1976572747243095bdaa27dbccb02b10c08b4b66c31a",
+      "size_bytes": 272839,
       "thumb": "clean/VHF600849/07_t.jpg",
       "previous_status": "removed"
     },
@@ -5786,9 +5788,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 81.0,
-          "x": 399,
+          "x": 404,
           "y": 1329,
-          "w": 288,
+          "w": 277,
           "h": 17
         }
       ],
@@ -5797,8 +5799,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600849/08.jpg",
-      "sha256": "604bdba226beabc91da9f1d991278d7a80b151fee298ddf33a412ec7d20323f8",
-      "size_bytes": 306731,
+      "sha256": "c9ed286ad74d07143b469741d5938b9de52ac5425684a1b5481f2cebae39512e",
+      "size_bytes": 306733,
       "thumb": "clean/VHF600849/08_t.jpg",
       "previous_status": "removed"
     },
@@ -5853,9 +5855,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 91.0,
-          "x": 390,
+          "x": 403,
           "y": 1348,
-          "w": 292,
+          "w": 279,
           "h": 16
         },
         {
@@ -5873,8 +5875,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600850/02.jpg",
-      "sha256": "cd4e15ce6dcfd087719727c3c19af05414e1da274f972d5e5f3f1c8c3e37221c",
-      "size_bytes": 305201,
+      "sha256": "f7e4a4dfbf1ac757bbafc64f6389751c5a49f877531b871ca83a9d848a391fc7",
+      "size_bytes": 305102,
       "thumb": "clean/VHF600850/02_t.jpg",
       "previous_status": "removed"
     },
@@ -5900,9 +5902,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 378,
+          "x": 403,
           "y": 1339,
-          "w": 393,
+          "w": 279,
           "h": 16
         }
       ],
@@ -5911,8 +5913,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600850/03.jpg",
-      "sha256": "636b757408bc4c3204adbbd10b355cc19b7f768aa14f0c20e9bfbefb5fabb34c",
-      "size_bytes": 288951,
+      "sha256": "482c7f7e261faf354f4409768322e6127677f411f623378e8a27fa2954992b54",
+      "size_bytes": 289229,
       "thumb": "clean/VHF600850/03_t.jpg",
       "previous_status": "removed"
     },
@@ -5940,7 +5942,7 @@
           "conf": 91.0,
           "x": 409,
           "y": 1342,
-          "w": 266,
+          "w": 112,
           "h": 15
         }
       ],
@@ -5949,8 +5951,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600850/04.jpg",
-      "sha256": "8b5ccabb57c9ec6c6f071945367998cab364cd32cbe6fb3b37d5a11570a3e2c4",
-      "size_bytes": 302937,
+      "sha256": "66e3da9e16b2f053ab6cce6a3a8911d358bfd26e9000e45e2860c183384fe115",
+      "size_bytes": 302837,
       "thumb": "clean/VHF600850/04_t.jpg",
       "previous_status": "removed"
     },
@@ -5976,9 +5978,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 401,
+          "x": 408,
           "y": 1353,
-          "w": 365,
+          "w": 233,
           "h": 16
         }
       ],
@@ -5987,8 +5989,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600850/05.jpg",
-      "sha256": "adc551f20375bf9f025a9e77a4a7385bf7c70c893a50ad676c399dc805cd9c24",
-      "size_bytes": 344807,
+      "sha256": "1626852d3f92c0385e4432bee85f8f3b329d4c30244a82debf1943065af0f905",
+      "size_bytes": 345244,
       "thumb": "clean/VHF600850/05_t.jpg",
       "previous_status": "removed"
     },
@@ -6014,9 +6016,9 @@
           "text": "АЛМАЛЫ AIIM АЛМ",
           "score": 100.0,
           "conf": 75.0,
-          "x": 321,
+          "x": 409,
           "y": 1347,
-          "w": 357,
+          "w": 269,
           "h": 16
         }
       ],
@@ -6025,8 +6027,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600850/06.jpg",
-      "sha256": "2ecd2231a13c708e72a12643fef494ab7d071833f2c3624bcf7f5cea8595ca49",
-      "size_bytes": 341360,
+      "sha256": "3d6828edf94045afe8098e439dfa4747888bb46aa9c2eb551cb719b574c99653",
+      "size_bytes": 341916,
       "thumb": "clean/VHF600850/06_t.jpg",
       "previous_status": "removed"
     },
@@ -6043,18 +6045,18 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 65,
+          "x": 66,
           "y": 33,
-          "w": 246,
+          "w": 244,
           "h": 14
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 90.0,
-          "x": 391,
+          "x": 402,
           "y": 1348,
-          "w": 292,
+          "w": 281,
           "h": 16
         },
         {
@@ -6072,8 +6074,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600850/07.jpg",
-      "sha256": "33aad18c3c59f43b75e7671b10faf5fa7e6213b87c4a3568ddd62d4b83191c46",
-      "size_bytes": 320083,
+      "sha256": "81edfe9a6754f660c93b8e54a65ecdb39f2bef28965a88c45da62cbc8885e21e",
+      "size_bytes": 320185,
       "thumb": "clean/VHF600850/07_t.jpg",
       "previous_status": "removed"
     },
@@ -6092,16 +6094,16 @@
           "conf": 92.0,
           "x": 72,
           "y": 34,
-          "w": 247,
+          "w": 245,
           "h": 13
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 92.0,
-          "x": 395,
+          "x": 406,
           "y": 1344,
-          "w": 293,
+          "w": 273,
           "h": 16
         }
       ],
@@ -6110,8 +6112,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF600850/08.jpg",
-      "sha256": "ce8aaad135d209512a845e0885e1bdfa91b571dd239faf97956e2e38872d4b85",
-      "size_bytes": 310397,
+      "sha256": "8bc5db4b7e63118927852fe4719c9e36082e195e18b52b9d1e429a3c2243529d",
+      "size_bytes": 310381,
       "thumb": "clean/VHF600850/08_t.jpg",
       "previous_status": "removed"
     },
@@ -6453,7 +6455,7 @@
           "h": 12
         },
         {
-          "text": "АЛМАЛЫ",
+          "text": "АЛМАЛЫ -КЕРАМИК",
           "score": 100.0,
           "conf": 92.0,
           "x": 91,
@@ -6476,8 +6478,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612105/02.jpg",
-      "sha256": "537723d187be9c5e5ab49c3e731c81d15d1b5b546c32a2433e37fa4099f4dc16",
-      "size_bytes": 273775,
+      "sha256": "3c83cae4f0684c76ae870e6811510edcb3086bfa33f5dd9bd0d7fc880aab5037",
+      "size_bytes": 272912,
       "thumb": "clean/VHF612105/02_t.jpg",
       "previous_status": "removed"
     },
@@ -6505,7 +6507,7 @@
           "conf": 92.0,
           "x": 80,
           "y": 34,
-          "w": 195,
+          "w": 230,
           "h": 12
         }
       ],
@@ -6514,8 +6516,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612105/03.jpg",
-      "sha256": "ad13d8dd72e81a42eb1f5d613b662eaef5f1d9b62772f195fc0cdbfde234aab1",
-      "size_bytes": 234554,
+      "sha256": "fbfd8e378a8a1d711507084ae4c2b7a8bffbf29b4b39d2a4b4185b39d3b86bfb",
+      "size_bytes": 234451,
       "thumb": "clean/VHF612105/03_t.jpg",
       "previous_status": "removed"
     },
@@ -6541,9 +6543,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 90.0,
-          "x": 413,
+          "x": 406,
           "y": 1344,
-          "w": 258,
+          "w": 266,
           "h": 13
         }
       ],
@@ -6552,8 +6554,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612105/04.jpg",
-      "sha256": "bb36138115815d06932b229b3d2ae0bc4516a09fb97dadde761b38a2907aa7ac",
-      "size_bytes": 241484,
+      "sha256": "9c3b6bc60b5a52b0ecf1e949405f9fedf8d84d913a18fc05ae2bac732385b407",
+      "size_bytes": 241499,
       "thumb": "clean/VHF612105/04_t.jpg",
       "previous_status": "removed"
     },
@@ -6590,8 +6592,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612105/05.jpg",
-      "sha256": "31815bb046ebef4f9d68e3d29ce330cfcdb0c3f1f9d244fdb61cc47a51769e2a",
-      "size_bytes": 261034,
+      "sha256": "82a9bcd0bed8908fee4c14cd4c2e7136b302a268b313bef7a15d1e2b5dc85d76",
+      "size_bytes": 261070,
       "thumb": "clean/VHF612105/05_t.jpg",
       "previous_status": "removed"
     },
@@ -6628,8 +6630,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612105/06.jpg",
-      "sha256": "55b390491b00509f56f2298da583509a8a85c8c98bae69b4865b014f957c5c5c",
-      "size_bytes": 284991,
+      "sha256": "e3c457ea941700d4b840d2eead83b21dc41293e0cc1622dda81a1b0808b8cb25",
+      "size_bytes": 284997,
       "thumb": "clean/VHF612105/06_t.jpg",
       "previous_status": "removed"
     },
@@ -6657,7 +6659,7 @@
           "conf": 65.0,
           "x": 414,
           "y": 1327,
-          "w": 237,
+          "w": 255,
           "h": 13
         }
       ],
@@ -6685,8 +6687,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612105/07.jpg",
-      "sha256": "65eb3312495c4f3ec8ff7dfb7e4987fcfbd166b77b707ef7ee09ba55974efd71",
-      "size_bytes": 253015,
+      "sha256": "e9ee33d8849aec3f8426a07b25b8cee0efca48b3a2bf1db0f4e15da1f237789b",
+      "size_bytes": 253149,
       "thumb": "clean/VHF612105/07_t.jpg",
       "previous_status": "removed"
     },
@@ -6709,95 +6711,22 @@
           "h": 12
         },
         {
-          "text": "ЛМАЛЫ",
-          "score": 90.0,
-          "conf": 92.0,
+          "text": "ЛМАЛЫ КЕРАМИК",
+          "score": 92.3,
+          "conf": 91.0,
           "x": 88,
           "y": 32,
           "w": 213,
           "h": 12
         }
       ],
-      "unsure": [
-        {
-          "text": "an АЛМАЛЫ",
-          "score": 100.0,
-          "conf": 77.0,
-          "x": 69,
-          "y": 20,
-          "w": 84,
-          "h": 99
-        },
-        {
-          "text": "АЛМАЛЫ ipa",
-          "score": 100.0,
-          "conf": 31.0,
-          "x": 72,
-          "y": 20,
-          "w": 81,
-          "h": 89
-        },
-        {
-          "text": "АЛМАЛЫ ipa Р!ЕЕлл",
-          "score": 100.0,
-          "conf": 31.0,
-          "x": 72,
-          "y": 20,
-          "w": 81,
-          "h": 126
-        },
-        {
-          "text": "Р!ЕЕлл Pi Pi ЛМАЛЫ",
-          "score": 90.0,
-          "conf": 50.0,
-          "x": 81,
-          "y": 32,
-          "w": 220,
-          "h": 115
-        },
-        {
-          "text": "Pi Pi ЛМАЛЫ",
-          "score": 90.0,
-          "conf": 50.0,
-          "x": 84,
-          "y": 32,
-          "w": 217,
-          "h": 115
-        },
-        {
-          "text": "Pi Pi ЛМАЛЫ ЛМАЛЫ",
-          "score": 90.0,
-          "conf": 50.0,
-          "x": 84,
-          "y": 32,
-          "w": 217,
-          "h": 115
-        },
-        {
-          "text": "Pi ЛМАЛЫ",
-          "score": 90.0,
-          "conf": 50.0,
-          "x": 84,
-          "y": 32,
-          "w": 217,
-          "h": 106
-        },
-        {
-          "text": "Pi ЛМАЛЫ ЛМАЛЫ",
-          "score": 90.0,
-          "conf": 50.0,
-          "x": 84,
-          "y": 32,
-          "w": 217,
-          "h": 106
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612105/08.jpg",
-      "sha256": "b7f006af909408e5ecd1c40a6f39d371503508473e07b15bf213810c5c44acd5",
-      "size_bytes": 305389,
+      "sha256": "fd34e6202cb9916503e885d6f3bff6821d9f9a04cb6f627170398df7ff36b476",
+      "size_bytes": 305453,
       "thumb": "clean/VHF612105/08_t.jpg",
       "previous_status": "removed"
     },
@@ -6825,8 +6754,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612114/01.jpg",
-      "sha256": "ba88688b3a6c9ad45968a2f82847571961e35c575d1c8e6c9006a2053ead0ab7",
-      "size_bytes": 328623,
+      "sha256": "bcb57a69de1f85354469159a2212f8efe4f627573addbed6a0aedfd630e17c52",
+      "size_bytes": 329094,
       "thumb": "clean/VHF612114/01_t.jpg",
       "previous_status": "removed"
     },
@@ -6854,8 +6783,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612114/02.jpg",
-      "sha256": "04a2491bf39801915787583102a7840d5d4f604ecabb96244caa39bc72dff70a",
-      "size_bytes": 329581,
+      "sha256": "49c8633f2265986918be2d8369ca395cca6e44ba72dba76419765b6b475af57b",
+      "size_bytes": 329764,
       "thumb": "clean/VHF612114/02_t.jpg",
       "previous_status": "removed"
     },
@@ -6883,8 +6812,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612114/03.jpg",
-      "sha256": "017d3745b9ffd11e3e1d8c84e04fc6c0bccadae0b1bd3401e55d9cef1a2b50d1",
-      "size_bytes": 314748,
+      "sha256": "adbe25b3f1d19f60ecd3329ec769484f89e70c1c99714452ad8e7ccf4056e7a6",
+      "size_bytes": 315058,
       "thumb": "clean/VHF612114/03_t.jpg",
       "previous_status": "removed"
     },
@@ -7192,8 +7121,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612133/01.jpg",
-      "sha256": "576061eea5193efa395bccb9b3a320c5547bc397b36afaf27048f29bfd60ecd4",
-      "size_bytes": 330353,
+      "sha256": "b98864826a14e66dfee626ff89b887925009f640d9654e6cabf18c8375fad0c1",
+      "size_bytes": 331297,
       "thumb": "clean/VHF612133/01_t.jpg",
       "previous_status": "removed"
     },
@@ -7221,8 +7150,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612133/02.jpg",
-      "sha256": "b45272b62dcc21b674cbc41a5e8b196caa799ab4c2b11080791446227cb8d2aa",
-      "size_bytes": 355311,
+      "sha256": "edc0115734b983d579e7de04a03603fe84eea5fc2df3686e9180d25fc35f02a4",
+      "size_bytes": 355331,
       "thumb": "clean/VHF612133/02_t.jpg",
       "previous_status": "removed"
     },
@@ -7250,8 +7179,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612133/03.jpg",
-      "sha256": "dd925b2f4604d2bb2d69956284de5a416c5369eb4588a0ae8c57a5f108399528",
-      "size_bytes": 350566,
+      "sha256": "ab5216dfdddb1192bb590354fc27dfed09f6a787273b9f874a462191b5384eb0",
+      "size_bytes": 350753,
       "thumb": "clean/VHF612133/03_t.jpg",
       "previous_status": "removed"
     },
@@ -7268,9 +7197,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 91.0,
-          "x": 156,
+          "x": 159,
           "y": 38,
-          "w": 271,
+          "w": 268,
           "h": 19
         }
       ],
@@ -7279,8 +7208,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612133/04.jpg",
-      "sha256": "7465f829f9a927d1d6d819532eb41c87cc62fdc759e3f0575603846e6bdd0a8f",
-      "size_bytes": 318131,
+      "sha256": "58bdfa3781cecaf2559cbf5dcfb09a45c09b8f2ce4ad2e7b370c62c8f4939c5c",
+      "size_bytes": 318490,
       "thumb": "clean/VHF612133/04_t.jpg",
       "previous_status": "removed"
     },
@@ -7557,9 +7486,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 92.0,
-          "x": 55,
+          "x": 54,
           "y": 59,
-          "w": 367,
+          "w": 368,
           "h": 24
         }
       ],
@@ -7626,8 +7555,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612135/03.jpg",
-      "sha256": "7f86c9051b2314228e397f190bc517f74937be2fa94d9efcab9f515d440be312",
-      "size_bytes": 365123,
+      "sha256": "597e7ffdefec31493d36c42b8bbe1420f4806ff65a52620b1a5f96d78ca0566b",
+      "size_bytes": 365155,
       "thumb": "clean/VHF612135/03_t.jpg",
       "previous_status": "removed"
     },
@@ -8034,8 +7963,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612503/01.jpg",
-      "sha256": "be3ba04110dab75b752e08e434d50f2dcdf2d63704297e85b8ce2dc8fe127014",
-      "size_bytes": 293695,
+      "sha256": "0c4438322cbd9d9a1902faf9db445545ae8f1a0c7f05d1c6a595f6545a145fa6",
+      "size_bytes": 293812,
       "thumb": "clean/VHF612503/01_t.jpg",
       "previous_status": "removed"
     },
@@ -8072,8 +8001,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612503/02.jpg",
-      "sha256": "c0b654812b59af620a88dbeebcaf7d3f27ab340de71dace730ff1172e406f0b2",
-      "size_bytes": 329929,
+      "sha256": "7988f4cffde7ba0a81525142fb95c8edac4aaf2c96d2249fd426d448fe480c19",
+      "size_bytes": 329943,
       "thumb": "clean/VHF612503/02_t.jpg",
       "previous_status": "removed"
     },
@@ -8090,9 +8019,9 @@
           "text": "ALMALY",
           "score": 100.0,
           "conf": 89.0,
-          "x": 786,
+          "x": 787,
           "y": 1376,
-          "w": 208,
+          "w": 210,
           "h": 11
         },
         {
@@ -8110,8 +8039,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612503/03.jpg",
-      "sha256": "a3930e9659eef7bda77b869ae043fdb77db05017c70fc41bc14d897d6de06dab",
-      "size_bytes": 293900,
+      "sha256": "7b7f2f17297f79544f4d88c9542dd866365570a53a257f6d7dfbfeeaac231996",
+      "size_bytes": 294005,
       "thumb": "clean/VHF612503/03_t.jpg",
       "previous_status": "removed"
     },
@@ -8168,7 +8097,7 @@
           "conf": 92.0,
           "x": 54,
           "y": 33,
-          "w": 202,
+          "w": 207,
           "h": 11
         },
         {
@@ -8177,7 +8106,7 @@
           "conf": 91.0,
           "x": 429,
           "y": 1372,
-          "w": 94,
+          "w": 230,
           "h": 11
         }
       ],
@@ -8186,8 +8115,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612503/05.jpg",
-      "sha256": "a11a230be0c9c7b0ebe095aa629bf4a42124c0068217a4dbd7a54714e493d5ff",
-      "size_bytes": 373357,
+      "sha256": "b4cad1f72a49d26774b62e0edc6de9f403d9a0688b8db3b50b6c69d0f2f8c86d",
+      "size_bytes": 373406,
       "thumb": "clean/VHF612503/05_t.jpg",
       "previous_status": "removed"
     },
@@ -8212,7 +8141,7 @@
         {
           "text": "ALMALY",
           "score": 100.0,
-          "conf": 37.0,
+          "conf": 36.0,
           "x": 414,
           "y": 1362,
           "w": 108,
@@ -8224,8 +8153,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612503/06.jpg",
-      "sha256": "a8651fafcea7b0b3f55ee1d4d875adacf84fc1b6503463cc83bc8ffa650e985b",
-      "size_bytes": 332661,
+      "sha256": "16270f6a6c56e0ec76760c15f453573b5753e4ca68d081f1765b9f7459e3ed67",
+      "size_bytes": 332507,
       "thumb": "clean/VHF612503/06_t.jpg",
       "previous_status": "removed"
     },
@@ -8250,10 +8179,10 @@
         {
           "text": "ALMALY",
           "score": 100.0,
-          "conf": 90.0,
+          "conf": 91.0,
           "x": 417,
           "y": 1349,
-          "w": 245,
+          "w": 225,
           "h": 12
         }
       ],
@@ -8262,8 +8191,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612503/07.jpg",
-      "sha256": "050203bd8c08959678b01681fd23ff13b71ea061b9916d73ba5cccb8371c03c6",
-      "size_bytes": 357126,
+      "sha256": "7b5944f71840d61b922db6d5c9db412ecc63714565f7990552166ee1010e4217",
+      "size_bytes": 357146,
       "thumb": "clean/VHF612503/07_t.jpg",
       "previous_status": "removed"
     },
@@ -8280,9 +8209,9 @@
           "text": "ALMALY",
           "score": 100.0,
           "conf": 91.0,
-          "x": 419,
+          "x": 420,
           "y": 1352,
-          "w": 102,
+          "w": 101,
           "h": 12
         },
         {
@@ -8291,7 +8220,7 @@
           "conf": 91.0,
           "x": 85,
           "y": 34,
-          "w": 84,
+          "w": 198,
           "h": 13
         }
       ],
@@ -8300,8 +8229,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612503/08.jpg",
-      "sha256": "793638a1e4032ae039d516a385870562f1c7265973ca965d2fc32e2c5b805abd",
-      "size_bytes": 356436,
+      "sha256": "48e39c9e50816ab8fb623ab669fb966f183446df6d60f1260cb239e4a904d472",
+      "size_bytes": 356409,
       "thumb": "clean/VHF612503/08_t.jpg",
       "previous_status": "removed"
     },
@@ -8375,11 +8304,20 @@
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
-          "conf": 84.0,
-          "x": 276,
+          "conf": 90.0,
+          "x": 278,
+          "y": 1390,
+          "w": 526,
+          "h": 31
+        },
+        {
+          "text": "АЛЫ АЛЫ bl- -КЕРАМИК",
+          "score": 92.0,
+          "conf": 53.0,
+          "x": 278,
           "y": 1392,
-          "w": 528,
-          "h": 26
+          "w": 526,
+          "h": 21
         }
       ],
       "unsure": [],
@@ -8581,7 +8519,7 @@
           "conf": 90.0,
           "x": 155,
           "y": 51,
-          "w": 454,
+          "w": 460,
           "h": 17
         }
       ],
@@ -8614,9 +8552,9 @@
           "h": 425
         },
         {
-          "text": "АЛ МАНИЯ Wa “Чая",
+          "text": "АЛ МАНИЯ Wa WA",
           "score": 90.0,
-          "conf": 23.0,
+          "conf": 58.0,
           "x": 0,
           "y": 425,
           "w": 165,
@@ -8627,8 +8565,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612802/01.jpg",
-      "sha256": "456eb87fda1d68c8f7e09dd31f9cbcfa6d6c83e1745aad8ae15ce79ff7618c74",
-      "size_bytes": 313628,
+      "sha256": "f860d1d9166054031a89f66067b10e5a61deb8ec3b87beb8aa4dfff22edf3161",
+      "size_bytes": 313606,
       "thumb": "clean/VHF612802/01_t.jpg",
       "previous_status": "removed"
     },
@@ -8675,8 +8613,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612802/02.jpg",
-      "sha256": "a8adb686b7dc96981540dfe2abf4020c66ce5801f32165f2d1720f5b79b2bfd3",
-      "size_bytes": 295193,
+      "sha256": "5a6eb9b698cce6478553464739f4e5ec2b83c26491580ef510e395125e7a9a39",
+      "size_bytes": 295675,
       "thumb": "clean/VHF612802/02_t.jpg",
       "previous_status": "removed"
     },
@@ -8695,7 +8633,7 @@
           "conf": 91.0,
           "x": 377,
           "y": 32,
-          "w": 411,
+          "w": 585,
           "h": 15
         }
       ],
@@ -8714,8 +8652,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612802/03.jpg",
-      "sha256": "a93403f75a3325037fbcd6b6140fd5756ae4b1ce3a921265dd932c94a04c614c",
-      "size_bytes": 270907,
+      "sha256": "e6408f58c26beb0406db75a2f8ba0e8ab04be18853094ff6ea7c2259dc3a8789",
+      "size_bytes": 270408,
       "thumb": "clean/VHF612802/03_t.jpg",
       "previous_status": "removed"
     },
@@ -8921,8 +8859,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612803/03.jpg",
-      "sha256": "e443bc1439417f144e0a6dba4b995096c641413fd873ff3eaeef67fad4b6bce5",
-      "size_bytes": 382948,
+      "sha256": "b1f4e3a5fc00176869a50f4a4aa9799d5d349abec75ae25dd522aa9bc4669802",
+      "size_bytes": 383310,
       "thumb": "clean/VHF612803/03_t.jpg",
       "previous_status": "removed"
     },
@@ -8939,9 +8877,9 @@
           "text": "ЛМАЛЫ-КЕРАМИК",
           "score": 92.3,
           "conf": 91.0,
-          "x": 371,
+          "x": 370,
           "y": 1368,
-          "w": 429,
+          "w": 430,
           "h": 16
         }
       ],
@@ -8950,8 +8888,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612803/04.jpg",
-      "sha256": "41aba785ae2d24d95ee27f47a2d48c4c4efa38775d3a615da012dab624bea11c",
-      "size_bytes": 340459,
+      "sha256": "e9fce063250595e5be11338a7b4fc8c1d19b5cd09dd36b34d651dc10f8e6d149",
+      "size_bytes": 340831,
       "thumb": "clean/VHF612803/04_t.jpg",
       "previous_status": "removed"
     },
@@ -8979,8 +8917,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612803/05.jpg",
-      "sha256": "0370c85a22cef6c93d2c78e0281094e5945e9cfcca80f0f08b114a1f9665a081",
-      "size_bytes": 363395,
+      "sha256": "643ea7288f49da8be4908363ce9f7dd3448eb26b2ef3c72e8d4da49e931695ab",
+      "size_bytes": 363074,
       "thumb": "clean/VHF612803/05_t.jpg",
       "previous_status": "removed"
     },
@@ -9008,8 +8946,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612803/06.jpg",
-      "sha256": "a066625224d904304d18a5b38b3b6ecf75f8ea20e8e029bde648dcdf60db8b46",
-      "size_bytes": 384720,
+      "sha256": "db0cd0446ee539914399499e48eae1fc008f5e445860ea99c9fe6b6116cd125b",
+      "size_bytes": 384916,
       "thumb": "clean/VHF612803/06_t.jpg",
       "previous_status": "removed"
     },
@@ -9026,18 +8964,18 @@
           "text": "МАЛЫ-КЕРАМИ",
           "score": 92.0,
           "conf": 86.0,
-          "x": 358,
+          "x": 427,
           "y": 1369,
-          "w": 473,
+          "w": 404,
           "h": 17
         },
         {
           "text": "ллмАлы",
           "score": 90.0,
           "conf": 28.0,
-          "x": 354,
+          "x": 352,
           "y": 1339,
-          "w": 162,
+          "w": 480,
           "h": 77
         }
       ],
@@ -9046,8 +8984,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612803/07.jpg",
-      "sha256": "5e54cfa2d05887f8a926ac8394ed3ad68b00b71eb89b713d224f8019422ded3e",
-      "size_bytes": 286269,
+      "sha256": "4062ae1a9359ef0610c43d73590863bd3172ff2318431f26c5a927b2780fa0eb",
+      "size_bytes": 289459,
       "thumb": "clean/VHF612803/07_t.jpg",
       "previous_status": "no_brand"
     },
@@ -9103,8 +9041,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612803/08.jpg",
-      "sha256": "16180fd3ba6377744ce399f05a91a54b6114cedbb86eb287b6157ee866fa61a6",
-      "size_bytes": 307890,
+      "sha256": "160a94e081d4c3e45743a1af4bd866cdb37d47f0e132b5c17391c3cdb672f5d6",
+      "size_bytes": 309784,
       "thumb": "clean/VHF612803/08_t.jpg",
       "previous_status": "removed"
     },
@@ -9216,8 +9154,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612816/02.jpg",
-      "sha256": "5ceb9878d4d7d56a31c85445c8b6a010cb9c7264b0f5606b1f72f2b09dbab7c6",
-      "size_bytes": 245394,
+      "sha256": "73114956e8c785f692aa22a94eb22a1d32d4f9a446ae0f283783b729d1dd3a30",
+      "size_bytes": 245505,
       "thumb": "clean/VHF612816/02_t.jpg",
       "previous_status": "removed"
     },
@@ -9240,23 +9178,13 @@
           "h": 24
         }
       ],
-      "unsure": [
-        {
-          "text": "ЛМАЛЫ-КЕРАМИК иж",
-          "score": 84.6,
-          "conf": 24.0,
-          "x": 400,
-          "y": 28,
-          "w": 320,
-          "h": 84
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612816/03.jpg",
-      "sha256": "daff076d1c4cfe0bd42c205f7a442e90842fc9609be92d227c409a08aae97098",
-      "size_bytes": 223943,
+      "sha256": "198c8bd2f41a5f992cf56f22d4dec176e726e20e955bed7b40a4069fd107bbe5",
+      "size_bytes": 224132,
       "thumb": "clean/VHF612816/03_t.jpg",
       "previous_status": "removed"
     },
@@ -9424,8 +9352,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612822/01.jpg",
-      "sha256": "d13f4f354f91252098b7066d616b1fda8570055f9d15959fb13b773d2503584f",
-      "size_bytes": 327919,
+      "sha256": "c02e4dac333422c774c7c39238cf0fa34c7057582e773fc9270b8222151723a9",
+      "size_bytes": 328357,
       "thumb": "clean/VHF612822/01_t.jpg",
       "previous_status": "removed"
     },
@@ -9453,8 +9381,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612822/02.jpg",
-      "sha256": "3b514d2de1fcfd1c7348747f6bd345dd5c0297c2ec7e7a843b06cf7ffb469c91",
-      "size_bytes": 296129,
+      "sha256": "6732e722ba44486f44c120968ec41fb2e09186f4aed3e19a752e1a2a4d3ce317",
+      "size_bytes": 296520,
       "thumb": "clean/VHF612822/02_t.jpg",
       "previous_status": "removed"
     },
@@ -9482,8 +9410,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612822/03.jpg",
-      "sha256": "812fcc70cfac8c243557a5d397b7f6a159cdd203198088e6b2cabd625ddbb720",
-      "size_bytes": 265019,
+      "sha256": "58792ae4b5f616307cf5f2046fbbffb9b567efa0cf9be2c84ebd74efbf51134b",
+      "size_bytes": 265364,
       "thumb": "clean/VHF612822/03_t.jpg",
       "previous_status": "removed"
     },
@@ -9622,7 +9550,7 @@
           "conf": 86.0,
           "x": 396,
           "y": 1348,
-          "w": 288,
+          "w": 289,
           "h": 13
         },
         {
@@ -9640,8 +9568,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612823/01.jpg",
-      "sha256": "3f203dcfaebd191051544abd3a8427afd237a2f0ddbc63f6d8667f8db9c338d5",
-      "size_bytes": 287302,
+      "sha256": "197b4f3c53e58de56ca1548fc9644ecfc7f6910c1fcae18133a7de586ab1ceb1",
+      "size_bytes": 287304,
       "thumb": "clean/VHF612823/01_t.jpg",
       "previous_status": "removed"
     },
@@ -9678,8 +9606,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612823/02.jpg",
-      "sha256": "a530aa830efd2015431e64bdd0bbca9993d2e46fd75ec2b97e564c0d54285c9e",
-      "size_bytes": 295489,
+      "sha256": "809e3d3327f19c75220da0b4dae183e6fbbcdc2d17a07f739e0e4dbcb8e6d219",
+      "size_bytes": 295627,
       "thumb": "clean/VHF612823/02_t.jpg",
       "previous_status": "removed"
     },
@@ -9707,7 +9635,7 @@
           "conf": 89.0,
           "x": 396,
           "y": 1348,
-          "w": 292,
+          "w": 224,
           "h": 13
         }
       ],
@@ -9716,8 +9644,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612823/03.jpg",
-      "sha256": "d1b3a1c1c2d664345802b1f7b4e4693cda335d7f79ba16d1cd8219405f5f4cac",
-      "size_bytes": 284036,
+      "sha256": "793335fce60ef32c58c6d33609e79c6357ac175190238196012f1d12f5602002",
+      "size_bytes": 284287,
       "thumb": "clean/VHF612823/03_t.jpg",
       "previous_status": "removed"
     },
@@ -9792,8 +9720,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612823/05.jpg",
-      "sha256": "3e73867ae9ed606445bbd0d97eb56789c77bc9f71ff71cf916d0f6e93714263e",
-      "size_bytes": 315527,
+      "sha256": "40814cff782063cd7bbf58b7b2688b829df9886a5b29bd8456d95e1f06179561",
+      "size_bytes": 315618,
       "thumb": "clean/VHF612823/05_t.jpg",
       "previous_status": "removed"
     },
@@ -9915,8 +9843,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612823/08.jpg",
-      "sha256": "7046b681c0186dc50ef84530242e5e17d285f042dd15eb9ef86057b82daa8084",
-      "size_bytes": 348424,
+      "sha256": "ede0bf3fda6ded8d7324763765b1cd683a20e29d59b6275534bb0e3d468eed76",
+      "size_bytes": 348460,
       "thumb": "clean/VHF612823/08_t.jpg",
       "previous_status": "removed"
     },
@@ -9933,9 +9861,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 85.0,
-          "x": 0,
+          "x": 55,
           "y": 136,
-          "w": 438,
+          "w": 315,
           "h": 21
         }
       ],
@@ -9944,8 +9872,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHF612857/01.jpg",
-      "sha256": "74478169c481cab4c058e450c71b117181f5499f0463172fbd137b495345e656",
-      "size_bytes": 402833,
+      "sha256": "97a06bf3118416a0c16cfe38e24334d53304ff71d32e7c59ff60534fe701c64d",
+      "size_bytes": 403268,
       "thumb": "clean/VHF612857/01_t.jpg",
       "previous_status": "removed"
     },
@@ -10113,8 +10041,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ600837/01.jpg",
-      "sha256": "e03d12ea4ad139a7e170032fb31e0f15c8f61741ca6a990f563607d7ed84116d",
-      "size_bytes": 310957,
+      "sha256": "dabd43b0a3d55d32a502d81ba41cfa2aaf6c09b7dc48217c880777228bbceea4",
+      "size_bytes": 310763,
       "thumb": "clean/VHFZ600837/01_t.jpg",
       "previous_status": "removed"
     },
@@ -10131,9 +10059,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 77.0,
-          "x": 374,
+          "x": 373,
           "y": 1360,
-          "w": 340,
+          "w": 360,
           "h": 19
         }
       ],
@@ -10142,8 +10070,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ600837/02.jpg",
-      "sha256": "7d451b5fd25e9715093bdd5e1e1f54194e52e2f69815874de9153053532c1bc4",
-      "size_bytes": 369789,
+      "sha256": "3ad2058b5222b151d7ff8e1acc33608f8bc1a87ee1a8b420b8b4ee47c85ee93e",
+      "size_bytes": 369678,
       "thumb": "clean/VHFZ600837/02_t.jpg",
       "previous_status": "removed"
     },
@@ -10171,7 +10099,7 @@
           "conf": 33.0,
           "x": 391,
           "y": 1318,
-          "w": 325,
+          "w": 123,
           "h": 52
         }
       ],
@@ -10190,8 +10118,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ600837/03.jpg",
-      "sha256": "b122a2310d70f2b88058d7b647b63e80f377bfd82339184995575bea0bd06955",
-      "size_bytes": 367533,
+      "sha256": "316f7228e0464824e51631fb1a9b43d93b178ea58f68ca877c15feb7079f20d8",
+      "size_bytes": 367817,
       "thumb": "clean/VHFZ600837/03_t.jpg",
       "previous_status": "removed"
     },
@@ -10293,21 +10221,21 @@
       ],
       "unsure": [
         {
-          "text": "ЛМАЛЫ-КЕРАМИК Хх",
+          "text": "ЛМАЛЫ-КЕРАМИК Fea",
           "score": 84.6,
-          "conf": 23.0,
+          "conf": 40.0,
           "x": 400,
-          "y": 1354,
+          "y": 1350,
           "w": 309,
-          "h": 68
+          "h": 33
         }
       ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ600837/06.jpg",
-      "sha256": "80b8a1d525842ebb776e5d9f1ba9bd5276cd620b1a9b6d27d874a2bf9234a9c7",
-      "size_bytes": 350015,
+      "sha256": "a0a9fb3f2b19b97ad51e75cdccacf7e12a64c5855fb642c20fea58b3bafe0932",
+      "size_bytes": 350035,
       "thumb": "clean/VHFZ600837/06_t.jpg",
       "previous_status": "removed"
     },
@@ -10345,8 +10273,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ600837/07.jpg",
-      "sha256": "fb7de0722fa82940601d3fe7c58acba864331e6854f9147615a8e07adc364941",
-      "size_bytes": 362623,
+      "sha256": "d1182e4b2bda23ef8e6a58c62cac79d1e8913f0c47137b2a89e30f1d8211adf7",
+      "size_bytes": 362664,
       "thumb": "clean/VHFZ600837/07_t.jpg",
       "previous_status": "removed"
     },
@@ -10451,8 +10379,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ612810/02.jpg",
-      "sha256": "4abe0c8c957f2ecebfdaab8456e8968bcca6ec1fb2a6b19fbeff112e9880f11b",
-      "size_bytes": 228487,
+      "sha256": "47097248f50d91184a4257431bb2a5625bbde1188ca9b57f6bac047798756194",
+      "size_bytes": 228644,
       "thumb": "clean/VHFZ612810/02_t.jpg",
       "previous_status": "removed"
     },
@@ -10489,8 +10417,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ612810/03.jpg",
-      "sha256": "45bf1932602ffc2c8056a5cbd35dab1226d73e927cf4b739679eef2e6af687d3",
-      "size_bytes": 229794,
+      "sha256": "3aecc07a283312c85be93420888e8dc0139c179670b1fa204762053118ed8e42",
+      "size_bytes": 229827,
       "thumb": "clean/VHFZ612810/03_t.jpg",
       "previous_status": "removed"
     },
@@ -10506,7 +10434,7 @@
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
-          "conf": 79.0,
+          "conf": 80.0,
           "x": 421,
           "y": 1364,
           "w": 249,
@@ -10547,7 +10475,7 @@
           "conf": 92.0,
           "x": 92,
           "y": 1376,
-          "w": 244,
+          "w": 245,
           "h": 10
         },
         {
@@ -10584,8 +10512,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ612810/05.jpg",
-      "sha256": "821a43bb6a30f3791af7492319220b98be9eabb7c7a819dbe3c0d2b39813a983",
-      "size_bytes": 250472,
+      "sha256": "1f33e74c4c65ac7ba10281ea3ba9bd68cddbdc22cf93978cf189df962275ab54",
+      "size_bytes": 251098,
       "thumb": "clean/VHFZ612810/05_t.jpg",
       "previous_status": "removed"
     },
@@ -10651,16 +10579,16 @@
           "conf": 91.0,
           "x": 99,
           "y": 37,
-          "w": 233,
+          "w": 234,
           "h": 10
         },
         {
           "text": "ЛМАЛЫ-КЕРАМИК",
           "score": 92.3,
           "conf": 92.0,
-          "x": 116,
+          "x": 90,
           "y": 1383,
-          "w": 227,
+          "w": 253,
           "h": 13
         }
       ],
@@ -10673,23 +10601,14 @@
           "y": 1350,
           "w": 226,
           "h": 46
-        },
-        {
-          "text": "ЛМАЛЫ-КЕРАМИК mA AN",
-          "score": 84.6,
-          "conf": 36.0,
-          "x": 116,
-          "y": 1350,
-          "w": 226,
-          "h": 46
         }
       ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ612810/07.jpg",
-      "sha256": "3787cab21ea28d8e5b18e6bb4eb3d5e081b500944af1c97a372a2ede5d0b186b",
-      "size_bytes": 281469,
+      "sha256": "5e08bc46c8a359136984a3926ef4818220a6ab6f3b50396002ebecc129adc617",
+      "size_bytes": 281350,
       "thumb": "clean/VHFZ612810/07_t.jpg",
       "previous_status": "removed"
     },
@@ -10763,8 +10682,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHFZ612810/08.jpg",
-      "sha256": "766b3491122f3cdc0d743ac436c6905c07374b035ee1c6a61a259efe662637a5",
-      "size_bytes": 269605,
+      "sha256": "a6f768fe327a075919806ee47af09ddf7ddcf95af656bc6cfb9d422c3a6c055e",
+      "size_bytes": 269569,
       "thumb": "clean/VHFZ612810/08_t.jpg",
       "previous_status": "removed"
     },
@@ -11001,9 +10920,9 @@
           "text": "ALMALI AT NG NAL",
           "score": 100.0,
           "conf": 32.0,
-          "x": 451,
+          "x": 452,
           "y": 1338,
-          "w": 179,
+          "w": 178,
           "h": 28
         }
       ],
@@ -11041,7 +10960,7 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600005/02.jpg",
-      "sha256": "b437ce3dad1fcd74e241f4a208ea24893c0fa014451998bd3278d28922900c85",
+      "sha256": "325974b5a407b7a21d476c949e14d58debeb8a6516925432ad30002b6986e446",
       "size_bytes": 290803,
       "thumb": "clean/VHJ600005/02_t.jpg",
       "previous_status": "removed"
@@ -11070,7 +10989,7 @@
           "conf": 80.0,
           "x": 465,
           "y": 1380,
-          "w": 159,
+          "w": 158,
           "h": 19
         }
       ],
@@ -11079,8 +10998,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600005/03.jpg",
-      "sha256": "cba85776fad3b9e927ed55c5f7629069e97d02f25e369de2c3ccd90731790c52",
-      "size_bytes": 324611,
+      "sha256": "d8ae79a5a669b441592c412c7cbfabe8a2bbd4ce1b3be1550dd659911ae37b6d",
+      "size_bytes": 324455,
       "thumb": "clean/VHJ600005/03_t.jpg",
       "previous_status": "removed"
     },
@@ -11156,8 +11075,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600005/05.jpg",
-      "sha256": "228ccb05dbd809d6db644fcfdae7e2a1d27c980d8c43d2c6256fd44610bc7f42",
-      "size_bytes": 328264,
+      "sha256": "73aabed946a0308aeb09dedb269ccb6a5b3642f1e65c8955f523f3d0e7ca40f4",
+      "size_bytes": 328337,
       "thumb": "clean/VHJ600005/05_t.jpg",
       "previous_status": "removed"
     },
@@ -11174,9 +11093,9 @@
           "text": ".LMALI",
           "score": 90.0,
           "conf": 51.0,
-          "x": 200,
+          "x": 183,
           "y": 1361,
-          "w": 161,
+          "w": 178,
           "h": 21
         }
       ],
@@ -11260,7 +11179,7 @@
           "conf": 36.0,
           "x": 187,
           "y": 1362,
-          "w": 163,
+          "w": 164,
           "h": 20
         }
       ],
@@ -11279,8 +11198,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600005/07.jpg",
-      "sha256": "8c8e18184b49ef6ccaf828e0470dd34952220cba9d98431b12f4d9b6d0f10db1",
-      "size_bytes": 356588,
+      "sha256": "beb93b105ba2ae04c2a9a91f2d18827f7f0d941df74b91748392f35ca27bb7bd",
+      "size_bytes": 356570,
       "thumb": "clean/VHJ600005/07_t.jpg",
       "previous_status": "removed"
     },
@@ -11297,9 +11216,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 88.0,
-          "x": 56,
+          "x": 55,
           "y": 29,
-          "w": 143,
+          "w": 144,
           "h": 10
         },
         {
@@ -11354,8 +11273,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600005/08.jpg",
-      "sha256": "f459acf411d18975382b5ee7ee0584cadbf939dfa4088f11f8a51ccd0e509fa9",
-      "size_bytes": 323296,
+      "sha256": "8b9aecda6455286967f796a0123284c1762c83c290f06531b55833cf5775f5e6",
+      "size_bytes": 323253,
       "thumb": "clean/VHJ600005/08_t.jpg",
       "previous_status": "removed"
     },
@@ -11527,7 +11446,7 @@
           "conf": 84.0,
           "x": 334,
           "y": 1353,
-          "w": 745,
+          "w": 413,
           "h": 27
         }
       ],
@@ -11536,8 +11455,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600006/05.jpg",
-      "sha256": "9f01b1c25076e014218d7cdd68cbd6eec8e29df37e7f48a41cea8f9f7649c31b",
-      "size_bytes": 315474,
+      "sha256": "9419e97bb4b28ecc3afffc1b27a86709555374ae73b59759d8e784b28ef8110a",
+      "size_bytes": 317464,
       "thumb": "clean/VHJ600006/05_t.jpg",
       "previous_status": "removed"
     },
@@ -11556,17 +11475,27 @@
           "conf": 81.0,
           "x": 310,
           "y": 1365,
-          "w": 461,
+          "w": 182,
           "h": 26
         }
       ],
-      "unsure": [],
+      "unsure": [
+        {
+          "text": "MASH АЛЫ-КЕРАМИК",
+          "score": 84.6,
+          "conf": 72.0,
+          "x": 382,
+          "y": 1367,
+          "w": 389,
+          "h": 17
+        }
+      ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600006/06.jpg",
-      "sha256": "35a6cfd038a2dad0b20cb94736649a21fdfb160029d757923f51b58f0dbb6422",
-      "size_bytes": 320990,
+      "sha256": "c3d8225e975719fa3e9564b9b3c16c9624a6bac68ceeb43ee6616d905b1a2c30",
+      "size_bytes": 321304,
       "thumb": "clean/VHJ600006/06_t.jpg",
       "previous_status": "no_brand"
     },
@@ -11585,17 +11514,27 @@
           "conf": 81.0,
           "x": 310,
           "y": 1365,
-          "w": 461,
+          "w": 182,
           "h": 26
         }
       ],
-      "unsure": [],
+      "unsure": [
+        {
+          "text": "MASH АЛЫ-КЕРАМИК",
+          "score": 84.6,
+          "conf": 72.0,
+          "x": 382,
+          "y": 1367,
+          "w": 389,
+          "h": 17
+        }
+      ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600006/07.jpg",
-      "sha256": "35a6cfd038a2dad0b20cb94736649a21fdfb160029d757923f51b58f0dbb6422",
-      "size_bytes": 320990,
+      "sha256": "c3d8225e975719fa3e9564b9b3c16c9624a6bac68ceeb43ee6616d905b1a2c30",
+      "size_bytes": 321304,
       "thumb": "clean/VHJ600006/07_t.jpg",
       "previous_status": "no_brand"
     },
@@ -11670,9 +11609,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 91.0,
-          "x": 405,
+          "x": 406,
           "y": 1388,
-          "w": 341,
+          "w": 339,
           "h": 16
         }
       ],
@@ -11681,8 +11620,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600006/10.jpg",
-      "sha256": "46ad566467329f58ffc6f4747b3cbb210cb051bec120811ec665aa9e95d36fcb",
-      "size_bytes": 271457,
+      "sha256": "9584982c2bf297289e8f3599dc21098293d063e5b512c363339d4ee291ea52a1",
+      "size_bytes": 271663,
       "thumb": "clean/VHJ600006/10_t.jpg",
       "previous_status": "removed"
     },
@@ -11919,9 +11858,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 91.0,
-          "x": 420,
+          "x": 419,
           "y": 1271,
-          "w": 301,
+          "w": 302,
           "h": 19
         }
       ],
@@ -11930,8 +11869,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600014/01.jpg",
-      "sha256": "c5896358f8050f3b9346a119216c4aa2e67ce6b5d3e9b746b9ee8178357676ca",
-      "size_bytes": 360792,
+      "sha256": "725527789ff50f6020a1389ceb602d7dcd4d5fb4e872e5abac0a4715e2a5b74a",
+      "size_bytes": 360919,
       "thumb": "clean/VHJ600014/01_t.jpg",
       "previous_status": "removed"
     },
@@ -11959,7 +11898,7 @@
           "conf": 89.0,
           "x": 413,
           "y": 1272,
-          "w": 329,
+          "w": 318,
           "h": 21
         }
       ],
@@ -11968,8 +11907,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600014/02.jpg",
-      "sha256": "ed7b7408a36ae6eedd19add7a930eacddfb023561d0d616bafb228880921e69c",
-      "size_bytes": 341985,
+      "sha256": "2331ecccd57f7576eb2b726833123b4dee68c98233601286827cd1cfc24d7f54",
+      "size_bytes": 342040,
       "thumb": "clean/VHJ600014/02_t.jpg",
       "previous_status": "removed"
     },
@@ -11995,9 +11934,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 75.0,
-          "x": 434,
+          "x": 437,
           "y": 1273,
-          "w": 274,
+          "w": 270,
           "h": 19
         }
       ],
@@ -12033,9 +11972,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 86.0,
-          "x": 426,
+          "x": 433,
           "y": 1265,
-          "w": 292,
+          "w": 277,
           "h": 19
         }
       ],
@@ -12044,8 +11983,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600014/04.jpg",
-      "sha256": "5d11a0c4e6b520aba9a78cea875911858cb059ceacac86706a592c9ee5b55fd5",
-      "size_bytes": 281916,
+      "sha256": "42ef88e26a2fc1442002a57558b6fa4940be30ac78306fa0c8907053e2145d2c",
+      "size_bytes": 281863,
       "thumb": "clean/VHJ600014/04_t.jpg",
       "previous_status": "removed"
     },
@@ -12062,18 +12001,18 @@
           "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
           "conf": 92.0,
-          "x": 53,
+          "x": 52,
           "y": 26,
-          "w": 218,
+          "w": 219,
           "h": 13
         },
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 91.0,
-          "x": 427,
+          "x": 435,
           "y": 1272,
-          "w": 279,
+          "w": 278,
           "h": 20
         }
       ],
@@ -12082,8 +12021,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600014/05.jpg",
-      "sha256": "2e2506e5b1905211d5ba0f7a54dc1bc4ce83c6ced96352db3eac76660116c78a",
-      "size_bytes": 397789,
+      "sha256": "959149f5469cb8f49534297be98dbf145039ac703cbd68de6157007853deac45",
+      "size_bytes": 397717,
       "thumb": "clean/VHJ600014/05_t.jpg",
       "previous_status": "removed"
     },
@@ -12102,7 +12041,7 @@
           "conf": 88.0,
           "x": 434,
           "y": 1266,
-          "w": 280,
+          "w": 275,
           "h": 20
         }
       ],
@@ -12111,8 +12050,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600014/06.jpg",
-      "sha256": "0a88d89625bbb7243e3252f6ee85733799388b14482efc4e6af1d3d02a6a6794",
-      "size_bytes": 377601,
+      "sha256": "620c4d7a7d99103f877d14635818305d08ecf2590570a6154cc8a5188f88e476",
+      "size_bytes": 377621,
       "thumb": "clean/VHJ600014/06_t.jpg",
       "previous_status": "removed"
     },
@@ -12128,19 +12067,19 @@
         {
           "text": "АЛМАЛЫ",
           "score": 100.0,
-          "conf": 93.0,
+          "conf": 92.0,
           "x": 63,
           "y": 28,
-          "w": 83,
+          "w": 200,
           "h": 12
         },
         {
           "text": "/АЛМАЛЫ",
           "score": 100.0,
           "conf": 40.0,
-          "x": 424,
+          "x": 437,
           "y": 1285,
-          "w": 610,
+          "w": 270,
           "h": 20
         }
       ],
@@ -12149,8 +12088,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600014/07.jpg",
-      "sha256": "0831715727f18c23981b1b12265c36b2a9d1aeea2e78290469696ce935f5bcdd",
-      "size_bytes": 347144,
+      "sha256": "241a1eb844df1bf065d7a36e69f7bef273a6daeddcb19c603b5c63ee70b0f99a",
+      "size_bytes": 348794,
       "thumb": "clean/VHJ600014/07_t.jpg",
       "previous_status": "removed"
     },
@@ -12176,9 +12115,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 88.0,
-          "x": 422,
+          "x": 434,
           "y": 1277,
-          "w": 298,
+          "w": 228,
           "h": 20
         }
       ],
@@ -12206,8 +12145,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600014/08.jpg",
-      "sha256": "7976b6de6d5f3fc08fc66697a797f0f85ddc90da0bb0b92099431f03cbbfd93c",
-      "size_bytes": 381522,
+      "sha256": "da7413c026661baec6ae33b9e6455c7e5f121ec0eb0ece1894c3ce5d6fde2c27",
+      "size_bytes": 381598,
       "thumb": "clean/VHJ600014/08_t.jpg",
       "previous_status": "removed"
     },
@@ -12273,8 +12212,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600015/02.jpg",
-      "sha256": "6e412ae9b3aa59e47327c64f1aa1395b816a3798c47c6c4187699952394b827b",
-      "size_bytes": 344490,
+      "sha256": "605f114fa458f4c6cc71b49f64d666d6d1b31c54b8b099b928e46bd82eed502a",
+      "size_bytes": 343783,
       "thumb": "clean/VHJ600015/02_t.jpg",
       "previous_status": "removed"
     },
@@ -12293,7 +12232,7 @@
           "conf": 89.0,
           "x": 376,
           "y": 1344,
-          "w": 333,
+          "w": 334,
           "h": 24
         }
       ],
@@ -12312,8 +12251,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600015/03.jpg",
-      "sha256": "9ed8e71529ead27db09d005881845d84cc284d35fbe9a9ecc0c5e4be96ab891a",
-      "size_bytes": 325684,
+      "sha256": "83dbfb4a8fd5fa6c97c3b610ac79288a1ab4a1b9843ddd6210e0444dc5485245",
+      "size_bytes": 325696,
       "thumb": "clean/VHJ600015/03_t.jpg",
       "previous_status": "removed"
     },
@@ -12350,8 +12289,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600015/04.jpg",
-      "sha256": "ca9f2bf3e626762a3060f23a1338a52efa4ff92449e708ad930b62353a08868a",
-      "size_bytes": 286521,
+      "sha256": "6eba817af3a815fa68b788ad6c73b4b7b03548179dfad76f14200afc2bc97543",
+      "size_bytes": 286516,
       "thumb": "clean/VHJ600015/04_t.jpg",
       "previous_status": "removed"
     },
@@ -12370,7 +12309,7 @@
           "conf": 92.0,
           "x": 55,
           "y": 30,
-          "w": 81,
+          "w": 200,
           "h": 10
         },
         {
@@ -12388,8 +12327,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600015/05.jpg",
-      "sha256": "9e53e1b0b89cab3f9082164eccfbca80159c83e70b31b473ccd1fac49d7483ff",
-      "size_bytes": 329611,
+      "sha256": "89c5fbd80598f4553bc194e9e5c895975f45587bf130c9713125639bf2d19e17",
+      "size_bytes": 329645,
       "thumb": "clean/VHJ600015/05_t.jpg",
       "previous_status": "removed"
     },
@@ -12415,7 +12354,7 @@
           "text": "АЛМАЛЫ JEVISAS",
           "score": 100.0,
           "conf": 42.0,
-          "x": 379,
+          "x": 378,
           "y": 1327,
           "w": 325,
           "h": 25
@@ -12426,8 +12365,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600015/06.jpg",
-      "sha256": "081412a0ba36266b91be18f967f33d3df2d3d79da01e998212eb81172e828972",
-      "size_bytes": 410432,
+      "sha256": "ce3074b40dfd117d4d8bb7e13758af3677acb6a4a918cef414a8fd103a6c9ff5",
+      "size_bytes": 410402,
       "thumb": "clean/VHJ600015/06_t.jpg",
       "previous_status": "removed"
     },
@@ -12455,7 +12394,7 @@
           "conf": 90.0,
           "x": 380,
           "y": 1330,
-          "w": 319,
+          "w": 318,
           "h": 25
         }
       ],
@@ -12464,8 +12403,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600015/07.jpg",
-      "sha256": "1a5b1eed7a35c81e66c53040f31b644ed21979ea1ee25963383d7e6d4ae8d6f1",
-      "size_bytes": 328078,
+      "sha256": "310c6ec82280444bb7ec645d24839225be8ba79a58ef4773566d534f4e846cd8",
+      "size_bytes": 328048,
       "thumb": "clean/VHJ600015/07_t.jpg",
       "previous_status": "removed"
     },
@@ -12493,7 +12432,7 @@
           "conf": 91.0,
           "x": 381,
           "y": 1329,
-          "w": 320,
+          "w": 319,
           "h": 24
         }
       ],
@@ -12502,8 +12441,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHJ600015/08.jpg",
-      "sha256": "0cda587895e88ff35f080f3ee2559a5cc82666f10773a381c93158d8393638d9",
-      "size_bytes": 386192,
+      "sha256": "5b22cacdaeaed0f778d3394d2771d8e8d243145f53c6c5ba6f81aa70032439ea",
+      "size_bytes": 386257,
       "thumb": "clean/VHJ600015/08_t.jpg",
       "previous_status": "removed"
     },
@@ -12560,8 +12499,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHM612805/02.jpg",
-      "sha256": "1d8ec3f7d776b6353c8bffa8c975e17a09fd90ad07929719bfe0b6bce6542546",
-      "size_bytes": 334637,
+      "sha256": "beb556957a3319f01964efee3eeef2633d9e826bf4febfec5d86e81a3f07af00",
+      "size_bytes": 334706,
       "thumb": "clean/VHM612805/02_t.jpg",
       "previous_status": "removed"
     },
@@ -12747,9 +12686,9 @@
           "text": "ALMALI",
           "score": 100.0,
           "conf": 91.0,
-          "x": 440,
+          "x": 439,
           "y": 1349,
-          "w": 205,
+          "w": 206,
           "h": 26
         }
       ],
@@ -12815,8 +12754,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600000/02.jpg",
-      "sha256": "4185224f65d2fd858048f8bb7a8d46af02fff5a15b183c09f4fec12ddc327c63",
-      "size_bytes": 249666,
+      "sha256": "976ee4c254e35c57f792ea0b406d69a0870710ee34c111bb50371fd56364a2d4",
+      "size_bytes": 249930,
       "thumb": "clean/VHP600000/02_t.jpg",
       "previous_status": "removed"
     },
@@ -12839,13 +12778,13 @@
           "h": 25
         },
         {
-          "text": "тит лы АЛМАЛЫ-",
+          "text": "'АЛМАЛЫ-КЕРАМИК ИИ",
           "score": 100.0,
           "conf": 31.0,
-          "x": 47,
+          "x": 51,
           "y": 33,
-          "w": 153,
-          "h": 48
+          "w": 149,
+          "h": 56
         }
       ],
       "unsure": [],
@@ -12853,8 +12792,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600000/03.jpg",
-      "sha256": "026433249e5b7e5f9bb46f90abc9d18099281441877b0dc23ab7e40c3123f1a0",
-      "size_bytes": 245506,
+      "sha256": "ffd8de673351125504a9e114403b098bd1befb50a169a3e0be40bfb49db0b35a",
+      "size_bytes": 244649,
       "thumb": "clean/VHP600000/03_t.jpg",
       "previous_status": "removed"
     },
@@ -12871,9 +12810,9 @@
           "text": "ALMALI",
           "score": 100.0,
           "conf": 89.0,
-          "x": 411,
+          "x": 442,
           "y": 1361,
-          "w": 675,
+          "w": 199,
           "h": 24
         }
       ],
@@ -12882,8 +12821,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600000/04.jpg",
-      "sha256": "9cddbe92c114f4f618109855f7bf0ffc4d34e138e4dae410c5a1ce223be5d70f",
-      "size_bytes": 200081,
+      "sha256": "26c96a902eb4f3b4f758c90c971ef77ea084cec2caeb1bb8fca95f56577be778",
+      "size_bytes": 201067,
       "thumb": "clean/VHP600000/04_t.jpg",
       "previous_status": "removed"
     },
@@ -12998,8 +12937,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600000/08.jpg",
-      "sha256": "c66b4d80d419b1ecc5984ff5b33ea396a0eef47678432862f26bc72c615527e3",
-      "size_bytes": 276976,
+      "sha256": "af8e24fa1208828cd55067d9584f49958a091aa222eedecf29d0aed7b47aeb00",
+      "size_bytes": 276975,
       "thumb": "clean/VHP600000/08_t.jpg",
       "previous_status": "removed"
     },
@@ -13027,8 +12966,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600003/01.jpg",
-      "sha256": "6fce2a2cba95df6cb1be6013fb44a2337c6edce1d42e44617af901e4382abe1e",
-      "size_bytes": 40054,
+      "sha256": "fec2599557809aed6aea5e9c8571bcebff60fd16113a692ff7ac651737766947",
+      "size_bytes": 40485,
       "thumb": "clean/VHP600003/01_t.jpg",
       "previous_status": "removed"
     },
@@ -13056,8 +12995,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600003/02.jpg",
-      "sha256": "feb823444f428bc5cd84c2ee5317f2881f508630f6b82fd3f87b0bf6efb79fc2",
-      "size_bytes": 37024,
+      "sha256": "a4241cfaeed90ac6e58797a2376ea9200ada5929c8effa0e4dba82632db68719",
+      "size_bytes": 37415,
       "thumb": "clean/VHP600003/02_t.jpg",
       "previous_status": "removed"
     },
@@ -13085,8 +13024,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600003/03.jpg",
-      "sha256": "1fcfefd94a98feb7fb4632335aef94d156913c5c7352f09b22a3d8b268496e97",
-      "size_bytes": 37471,
+      "sha256": "180b95bba7ecd5238ce5f613dbb2715bfda885a98490a3ee601c440dec50bb30",
+      "size_bytes": 37912,
       "thumb": "clean/VHP600003/03_t.jpg",
       "previous_status": "removed"
     },
@@ -13134,8 +13073,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600003/05.jpg",
-      "sha256": "0592fb3b8ff03a74113356662ef5883b23ebf73b3d21b759daff0d6c7483b20f",
-      "size_bytes": 48584,
+      "sha256": "c8fb6737041c4fb0c1ac8f8a6ae3b23cd50dff3594bbec517f3ba29717386a10",
+      "size_bytes": 48921,
       "thumb": "clean/VHP600003/05_t.jpg",
       "previous_status": "removed"
     },
@@ -13514,63 +13453,17 @@
           "conf": 90.0,
           "x": 177,
           "y": 42,
-          "w": 755,
+          "w": 329,
           "h": 22
         }
       ],
-      "unsure": [
-        {
-          "text": "АЛМАЛЫ-КЕР/ АЛМАЛЫ-КЕР/ АЛЯСКА ЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 84.0,
-          "x": 177,
-          "y": 42,
-          "w": 464,
-          "h": 165
-        },
-        {
-          "text": "АЛМАЛЫ-КЕР/ АЛЯСКА ЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 84.0,
-          "x": 177,
-          "y": 42,
-          "w": 464,
-          "h": 165
-        },
-        {
-          "text": "АЛМАЛЫ-КЕР/ АЛЯСКА ЛМАЛЫ-КЕРАМИК ЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 84.0,
-          "x": 177,
-          "y": 42,
-          "w": 464,
-          "h": 165
-        },
-        {
-          "text": "АЛЯСКА ЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 84.0,
-          "x": 192,
-          "y": 42,
-          "w": 449,
-          "h": 165
-        },
-        {
-          "text": "АЛЯСКА ЛМАЛЫ-КЕРАМИК ЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 84.0,
-          "x": 192,
-          "y": 42,
-          "w": 449,
-          "h": 165
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600157/01.jpg",
-      "sha256": "4596eeb11b605ffaad050028750e01a358072f77897272cbda5fbfd38b503e04",
-      "size_bytes": 289027,
+      "sha256": "4daac8cf7528c2b3118516603aedabb800280fb1b982bbcc28d097bb528c2767",
+      "size_bytes": 291011,
       "thumb": "clean/VHP600157/01_t.jpg",
       "previous_status": "removed"
     },
@@ -13598,8 +13491,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600157/02.jpg",
-      "sha256": "816e0ade615d8c49dbc16e8900a7755f2bcf2a00fbc7b69ed9262de428c29686",
-      "size_bytes": 212780,
+      "sha256": "aff939a7d3e3a9f3f4a87a703879966b425aae357a71376ccd7739414fd7f7cf",
+      "size_bytes": 212234,
       "thumb": "clean/VHP600157/02_t.jpg",
       "previous_status": "removed"
     },
@@ -13627,8 +13520,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600157/03.jpg",
-      "sha256": "521603cc649a611f823ea0702c77372fb2a5826cb33fee0a4361505e0862400f",
-      "size_bytes": 220209,
+      "sha256": "ef2e7f04e5bfa18aa2f989af5e471ca9fbbc3f60ec483b9e998a89ffa3564b0d",
+      "size_bytes": 220635,
       "thumb": "clean/VHP600157/03_t.jpg",
       "previous_status": "removed"
     },
@@ -13854,19 +13747,38 @@
           "text": "ЛМАЛЫ",
           "score": 90.0,
           "conf": 84.0,
-          "x": 41,
+          "x": 93,
           "y": 30,
-          "w": 259,
+          "w": 207,
           "h": 13
         }
       ],
-      "unsure": [],
+      "unsure": [
+        {
+          "text": "if Ay \\ЛМАЛЫ",
+          "score": 90.0,
+          "conf": 44.0,
+          "x": 0,
+          "y": 28,
+          "w": 169,
+          "h": 177
+        },
+        {
+          "text": "Ay \\ЛМАЛЫ",
+          "score": 90.0,
+          "conf": 44.0,
+          "x": 4,
+          "y": 28,
+          "w": 165,
+          "h": 177
+        }
+      ],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/01.jpg",
-      "sha256": "0e4c1883fd20684c720b32f6a1bba7e99f479537a4dff0e0b1f9dd62d52107a5",
-      "size_bytes": 206736,
+      "sha256": "9d4284c9c620e4d386cd954462d38ab739137bb071fb29f7f8675fd0b4ee10d0",
+      "size_bytes": 206877,
       "thumb": "clean/VHP600274/01_t.jpg",
       "previous_status": "removed"
     },
@@ -13885,7 +13797,7 @@
           "conf": 13.0,
           "x": 402,
           "y": 1338,
-          "w": 265,
+          "w": 286,
           "h": 12
         },
         {
@@ -13903,8 +13815,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/02.jpg",
-      "sha256": "a95813619696f343ecd15293ff7f562771658d34408b8b4e04b03acca66d8c55",
-      "size_bytes": 265855,
+      "sha256": "55d7878ba3e57411cc9c4a9169db331977397b578388d9ab2b62ff815ca572c1",
+      "size_bytes": 266468,
       "thumb": "clean/VHP600274/02_t.jpg",
       "previous_status": "removed"
     },
@@ -13930,9 +13842,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 37.0,
-          "x": 389,
+          "x": 401,
           "y": 1304,
-          "w": 307,
+          "w": 287,
           "h": 15
         }
       ],
@@ -13941,8 +13853,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/03.jpg",
-      "sha256": "a7b3f4a3384724402e472164af1215237ee41ee4b11cb1da8247276be423888d",
-      "size_bytes": 233766,
+      "sha256": "3c00a9b330852512bf53b6840a6b45e48b0c70786f36d64683237349153fd3c1",
+      "size_bytes": 233906,
       "thumb": "clean/VHP600274/03_t.jpg",
       "previous_status": "removed"
     },
@@ -13968,9 +13880,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 83.0,
-          "x": 386,
+          "x": 403,
           "y": 1332,
-          "w": 302,
+          "w": 283,
           "h": 16
         }
       ],
@@ -13997,9 +13909,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 46.0,
-          "x": 60,
+          "x": 59,
           "y": 36,
-          "w": 237,
+          "w": 238,
           "h": 12
         },
         {
@@ -14017,8 +13929,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/05.jpg",
-      "sha256": "0f21fbb6d533e2f6e04cde821cacbbf92056268d5caf93d4608a8a6d87558319",
-      "size_bytes": 328929,
+      "sha256": "7f653593e3af3568471e5571532ca4b72f5d8d557aa555ca0c75c5a38250a680",
+      "size_bytes": 329051,
       "thumb": "clean/VHP600274/05_t.jpg",
       "previous_status": "removed"
     },
@@ -14066,7 +13978,7 @@
           "conf": 90.0,
           "x": 101,
           "y": 41,
-          "w": 291,
+          "w": 126,
           "h": 13
         },
         {
@@ -14084,8 +13996,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/07.jpg",
-      "sha256": "49e0441ad0b34141b9b4ca6b36149291b9aced8d8b689002ed3e3aa5741ace40",
-      "size_bytes": 299235,
+      "sha256": "afd674b9ea0b4d6ae4f39d0fcdafa81de8587f6134ef8a7ebc2241e9f1c8167a",
+      "size_bytes": 300393,
       "thumb": "clean/VHP600274/07_t.jpg",
       "previous_status": "removed"
     },
@@ -14102,18 +14014,18 @@
           "text": "АЛМАЛЫ КЕРАМИК",
           "score": 100.0,
           "conf": 70.0,
-          "x": 62,
+          "x": 61,
           "y": 37,
-          "w": 233,
+          "w": 234,
           "h": 12
         },
         {
           "text": "АЛМАЛЫ:",
           "score": 100.0,
           "conf": 22.0,
-          "x": 382,
+          "x": 398,
           "y": 1344,
-          "w": 320,
+          "w": 289,
           "h": 16
         }
       ],
@@ -14331,30 +14243,11 @@
           "conf": 87.0,
           "x": 388,
           "y": 1335,
-          "w": 307,
+          "w": 308,
           "h": 16
         }
       ],
-      "unsure": [
-        {
-          "text": "we ae АЛМАЛЫ-КЕРАМИ",
-          "score": 92.0,
-          "conf": 41.0,
-          "x": 0,
-          "y": 1246,
-          "w": 674,
-          "h": 202
-        },
-        {
-          "text": "we ae АЛМАЛЫ-КЕРАМИ АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 41.0,
-          "x": 0,
-          "y": 1246,
-          "w": 696,
-          "h": 202
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
@@ -14377,9 +14270,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 36.0,
-          "x": 378,
+          "x": 379,
           "y": 1340,
-          "w": 328,
+          "w": 327,
           "h": 18
         }
       ],
@@ -14609,7 +14502,7 @@
           "conf": 92.0,
           "x": 383,
           "y": 1354,
-          "w": 154,
+          "w": 315,
           "h": 17
         }
       ],
@@ -14655,8 +14548,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600289/08.jpg",
-      "sha256": "96a40164015152688bc0f00a91b5169e071df9f88efb3167402bfafc6e2cd762",
-      "size_bytes": 314302,
+      "sha256": "17c12741f2423cb28b7bbc32125b04284514b7f22015cbde21034be70c8a451d",
+      "size_bytes": 314248,
       "thumb": "clean/VHP600289/08_t.jpg",
       "previous_status": "removed"
     },
@@ -14730,8 +14623,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600502/01.jpg",
-      "sha256": "f96ba2819f276976c7c5522a045e824bd19aba14fa72a06009884a471048423b",
-      "size_bytes": 231967,
+      "sha256": "0bc040eabbedaab347f2451df9842aaaf1c7c798a548c35d77181b5d623ca7ce",
+      "size_bytes": 231952,
       "thumb": "clean/VHP600502/01_t.jpg",
       "previous_status": "removed"
     },
@@ -14769,8 +14662,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600502/02.jpg",
-      "sha256": "ba454c6cfbe35774c5bbd908b244047d2ba86fb2c49d4d90c2c3950e461bd757",
-      "size_bytes": 196808,
+      "sha256": "523dab30790c597b48ac931cac12418c90bef4a2e98a80921b1c1571900431a7",
+      "size_bytes": 196814,
       "thumb": "clean/VHP600502/02_t.jpg",
       "previous_status": "removed"
     },
@@ -15024,8 +14917,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600801/02.jpg",
-      "sha256": "1e9757eb60b0dfe4b7144e22535a44d768b13aab86c31fd8a39095fc1aebdea5",
-      "size_bytes": 252131,
+      "sha256": "516843bac18582126fa808f7295f557ccf1c063e8483f04dacae3bab91034102",
+      "size_bytes": 251961,
       "thumb": "clean/VHP600801/02_t.jpg",
       "previous_status": "removed"
     },
@@ -15108,8 +15001,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600801/03.jpg",
-      "sha256": "8051d678d12265a86ad92b8c0aa116bb4c7b4ef7b345f27d76ec51a59b76162a",
-      "size_bytes": 257567,
+      "sha256": "c2209bd2c719b1d301a1099eb3ac34315d3c5b20baf5dce5f0ffc5a84fca86ef",
+      "size_bytes": 257472,
       "thumb": "clean/VHP600801/03_t.jpg",
       "previous_status": "removed"
     },
@@ -15296,7 +15189,7 @@
         {
           "text": "Hh ANMANbI-KEPAMUK АЛМ/ АЛМАЛЫ-КЕРАМИК",
           "score": 92.0,
-          "conf": 35.0,
+          "conf": 27.0,
           "x": 307,
           "y": 71,
           "w": 411,
@@ -15307,8 +15200,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600806/01.jpg",
-      "sha256": "1750118b39b6ebec4bbbdd7ef7ce92330e6e6f27dbd3b94400cb450df502f52e",
-      "size_bytes": 289122,
+      "sha256": "5f6e6fc0dd3920e25df805df9cb8593f044574325538abd9e520aa177e632bf8",
+      "size_bytes": 289076,
       "thumb": "clean/VHP600806/01_t.jpg",
       "previous_status": "removed"
     },
@@ -15333,22 +15226,13 @@
       ],
       "unsure": [
         {
-          "text": "ЛМАЛЫ-КЕРАМИК NN",
+          "text": "ЛМАЛЫ-КЕРАМИК ON",
           "score": 84.6,
-          "conf": 40.0,
+          "conf": 49.0,
           "x": 401,
-          "y": 23,
+          "y": 27,
           "w": 313,
-          "h": 74
-        },
-        {
-          "text": "ЛМАЛЫ-КЕРАМИК NN ON",
-          "score": 84.6,
-          "conf": 40.0,
-          "x": 401,
-          "y": 23,
-          "w": 313,
-          "h": 74
+          "h": 70
         }
       ],
       "status": "removed",
@@ -15384,8 +15268,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600806/03.jpg",
-      "sha256": "a66080af73839cf869d02712273fadcc505784c462107acd520dd23d7421bafc",
-      "size_bytes": 266579,
+      "sha256": "c61827f77e5461ad5298eaa936e3e5632044c0b20d4336c03766dba4c449f341",
+      "size_bytes": 266736,
       "thumb": "clean/VHP600806/03_t.jpg",
       "previous_status": "uncertain"
     },
@@ -15744,8 +15628,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600813/01.jpg",
-      "sha256": "f3a6cd820f2106e3022315e5c207837f65024859847dc998479d6ceab324061b",
-      "size_bytes": 445553,
+      "sha256": "d33190508ca5f6e17b2e0f1295247be12bd8fe46a2886ed8a9b3677d7f48514a",
+      "size_bytes": 445634,
       "thumb": "clean/VHP600813/01_t.jpg",
       "previous_status": "removed"
     },
@@ -15801,8 +15685,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600813/02.jpg",
-      "sha256": "5d855aa924594fa9f23e6f84366f5fc98de1b71cf9fb68db1ce8ffb4f9d84854",
-      "size_bytes": 420504,
+      "sha256": "e18860875a8b0395a9f702eaeac8b41384788bd9ef6941b9a6fedc17b0176fd3",
+      "size_bytes": 420714,
       "thumb": "clean/VHP600813/02_t.jpg",
       "previous_status": "removed"
     },
@@ -15819,22 +15703,13 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 88.0,
-          "x": 69,
+          "x": 54,
           "y": 49,
-          "w": 320,
+          "w": 335,
           "h": 22
         }
       ],
       "unsure": [
-        {
-          "text": "МИНЕРАЛ AAIALIE AAIALIE АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 66.0,
-          "x": 66,
-          "y": 49,
-          "w": 409,
-          "h": 131
-        },
         {
           "text": "AAIALIE AAIALIE АЛМАЛЫ-КЕРАМИК",
           "score": 92.0,
@@ -16034,8 +15909,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600822/01.jpg",
-      "sha256": "2c0f614247aaa3587e9f256dce6008f1ead7f3436f6d1a490f88012a40c5b099",
-      "size_bytes": 233577,
+      "sha256": "9d03fa77eb59186489bf5a2b432f32479d9443bc955b36025efd16aa2a341001",
+      "size_bytes": 233616,
       "thumb": "clean/VHP600822/01_t.jpg",
       "previous_status": "removed"
     },
@@ -16063,8 +15938,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600822/02.jpg",
-      "sha256": "b25ab0ce6e1379a7900d9e7134e9b7aeb2577c981f878753769ccc1ffe9d1f09",
-      "size_bytes": 228385,
+      "sha256": "eadecdfa282c4f42f1e738d749f1d8d042a236611db240a372996776224c34be",
+      "size_bytes": 228443,
       "thumb": "clean/VHP600822/02_t.jpg",
       "previous_status": "removed"
     },
@@ -16092,8 +15967,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600822/03.jpg",
-      "sha256": "bef14a5b06274984b6eeb54e1a476001ffaf94cc4e9fca32b71d8bf7ffa6fb64",
-      "size_bytes": 221900,
+      "sha256": "86d4eebbe8cff4fab9f5d7f1eb08c0d7840230555982df3211f435d0ae524b93",
+      "size_bytes": 221806,
       "thumb": "clean/VHP600822/03_t.jpg",
       "previous_status": "removed"
     },
@@ -16372,12 +16247,12 @@
       "source_sha256": "f7b87625f790303a942031bbbcbcc5718d1b2bc564a65ed865f9ce8474d88e14",
       "hits": [
         {
-          "text": "АЛМАЛЫ АЛ АЛМАЛ",
+          "text": "АЛМАЛЫ ЛЬ Vor -КЕ",
           "score": 100.0,
-          "conf": 36.0,
+          "conf": 24.0,
           "x": 265,
           "y": 1125,
-          "w": 528,
+          "w": 527,
           "h": 19
         }
       ],
@@ -16546,62 +16421,7 @@
           "h": 21
         }
       ],
-      "unsure": [
-        {
-          "text": "УПАКОВКА УПАКОВКА УПАКОВКА `МАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 90.0,
-          "x": 368,
-          "y": 1201,
-          "w": 347,
-          "h": 177
-        },
-        {
-          "text": "УПАКОВКА УПАКОВКА `МАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 90.0,
-          "x": 369,
-          "y": 1202,
-          "w": 346,
-          "h": 176
-        },
-        {
-          "text": "УПАКОВКА УПАКОВКА `МАЛЫ-КЕРАМИК `МАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 63.0,
-          "x": 369,
-          "y": 1202,
-          "w": 346,
-          "h": 176
-        },
-        {
-          "text": "УПАКОВКА `МАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 90.0,
-          "x": 369,
-          "y": 1202,
-          "w": 346,
-          "h": 176
-        },
-        {
-          "text": "УПАКОВКА `МАЛЫ-КЕРАМИК `МАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 63.0,
-          "x": 369,
-          "y": 1202,
-          "w": 346,
-          "h": 176
-        },
-        {
-          "text": "УПАКОВКА `МАЛЫ-КЕРАМИК `МАЛЫ-КЕРАМИК `МАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 63.0,
-          "x": 369,
-          "y": 1202,
-          "w": 346,
-          "h": 176
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
@@ -16684,7 +16504,7 @@
           "conf": 89.0,
           "x": 289,
           "y": 1319,
-          "w": 501,
+          "w": 500,
           "h": 31
         }
       ],
@@ -16740,9 +16560,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 91.0,
-          "x": 269,
+          "x": 268,
           "y": 1304,
-          "w": 542,
+          "w": 543,
           "h": 37
         }
       ],
@@ -16761,8 +16581,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600865/04.jpg",
-      "sha256": "7450f5d176eb7ca4103fb8ec398255ef298693591913d1b955bc3d9ac8dd2687",
-      "size_bytes": 201137,
+      "sha256": "9028266876d86f21751eacd9ec09e003b04616b51235a5f3308ed1276ae81afe",
+      "size_bytes": 200848,
       "thumb": "clean/VHP600865/04_t.jpg",
       "previous_status": "removed"
     },
@@ -16828,8 +16648,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612037/01.jpg",
-      "sha256": "7426cc5e451215e3573a6dd254d080b2f637443fa5882536e955598858453cd3",
-      "size_bytes": 184119,
+      "sha256": "895c492d14256be53a6ba21ec67fba0ca36822c225239a77ebd654fdf640cc87",
+      "size_bytes": 184755,
       "thumb": "clean/VHP612037/01_t.jpg",
       "previous_status": "removed"
     },
@@ -16886,9 +16706,9 @@
           "text": "АЛМАЛЫ-КЕРА",
           "score": 100.0,
           "conf": 91.0,
-          "x": 346,
+          "x": 345,
           "y": 1357,
-          "w": 364,
+          "w": 499,
           "h": 15
         },
         {
@@ -16906,8 +16726,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612037/04.jpg",
-      "sha256": "1dd5f218069ecbda102abd513e634437220b5feeaae475f942c4366aff46121b",
-      "size_bytes": 266140,
+      "sha256": "a9ac7e89f714e28f76944127983e2ecf88309f77455c1fb8391bc5902275676e",
+      "size_bytes": 266438,
       "thumb": "clean/VHP612037/04_t.jpg",
       "previous_status": "removed"
     },
@@ -16926,7 +16746,7 @@
           "conf": 91.0,
           "x": 349,
           "y": 1372,
-          "w": 459,
+          "w": 458,
           "h": 13
         }
       ],
@@ -16935,8 +16755,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612037/05.jpg",
-      "sha256": "cf5636c78598c377ac6fe20adccdfac663825e6c7dc93076ecc272121be836db",
-      "size_bytes": 309777,
+      "sha256": "b997efc4c153e087f6990235b8f35c0ddf128fd9d4b38d12c76b7f5b3b9ec074",
+      "size_bytes": 309916,
       "thumb": "clean/VHP612037/05_t.jpg",
       "previous_status": "removed"
     },
@@ -16984,8 +16804,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612037/07.jpg",
-      "sha256": "4470bed26b6a9c6f6e2c514b13a3226e92f9e85816fa0519b3f3bfe8627f329b",
-      "size_bytes": 256234,
+      "sha256": "60fd2357eb263a2a262fd6074345eff72dc0fd2aca9aa709cb7dc3a60841b0ea",
+      "size_bytes": 256554,
       "thumb": "clean/VHP612037/07_t.jpg",
       "previous_status": "no_brand"
     },
@@ -17043,8 +16863,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612038/01.jpg",
-      "sha256": "8a20b8776191af32ab223015686fb722bd3909bdc7cea367f61b71b2176c6b9b",
-      "size_bytes": 282836,
+      "sha256": "a90b2c57598307ef7673f95000e3043a98ab2b8df15b6d50a19b65d75541aec1",
+      "size_bytes": 282787,
       "thumb": "clean/VHP612038/01_t.jpg",
       "previous_status": "removed"
     },
@@ -17127,9 +16947,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 92.0,
-          "x": 391,
+          "x": 394,
           "y": 69,
-          "w": 312,
+          "w": 309,
           "h": 19
         }
       ],
@@ -17138,8 +16958,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612038/03.jpg",
-      "sha256": "c632782b6720dcea83cf5263022e75581ae8daaf3ce1a6bd4ecd2a64dd7d0989",
-      "size_bytes": 256866,
+      "sha256": "91d20c8366839026299b4dabf744b252f89a29e0db0dd55a82c919a4df11c9ad",
+      "size_bytes": 256974,
       "thumb": "clean/VHP612038/03_t.jpg",
       "previous_status": "removed"
     },
@@ -17428,44 +17248,7 @@
           "h": 25
         }
       ],
-      "unsure": [
-        {
-          "text": "Sie me Be АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 22.0,
-          "x": 114,
-          "y": 1320,
-          "w": 589,
-          "h": 128
-        },
-        {
-          "text": "me Be АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 22.0,
-          "x": 166,
-          "y": 1338,
-          "w": 537,
-          "h": 110
-        },
-        {
-          "text": "Be АЛМАЛЫ-КЕРАМИК",
-          "score": 100.0,
-          "conf": 22.0,
-          "x": 248,
-          "y": 1338,
-          "w": 455,
-          "h": 110
-        },
-        {
-          "text": "Be АЛМАЛЫ-КЕРАМИК АЛМ АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 22.0,
-          "x": 248,
-          "y": 1338,
-          "w": 455,
-          "h": 110
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
@@ -17749,9 +17532,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 56.0,
-          "x": 384,
+          "x": 383,
           "y": 1385,
-          "w": 315,
+          "w": 316,
           "h": 23
         }
       ],
@@ -17832,35 +17615,7 @@
           "h": 14
         }
       ],
-      "unsure": [
-        {
-          "text": "глянца глянца АЛМАЛЫ-КЕРА| АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 77.0,
-          "x": 361,
-          "y": 1218,
-          "w": 310,
-          "h": 181
-        },
-        {
-          "text": "глянца АЛМАЛЫ-КЕРА| АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 77.0,
-          "x": 361,
-          "y": 1218,
-          "w": 310,
-          "h": 181
-        },
-        {
-          "text": "АЛМАЛЫ-КЕРАМИК ца",
-          "score": 100.0,
-          "conf": 91.0,
-          "x": 410,
-          "y": 1218,
-          "w": 262,
-          "h": 181
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
@@ -17885,7 +17640,7 @@
           "conf": 91.0,
           "x": 425,
           "y": 1392,
-          "w": 234,
+          "w": 238,
           "h": 16
         }
       ],
@@ -17923,8 +17678,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612390/07.jpg",
-      "sha256": "a745cf320e9b6f9eeeed274601e8836e4b459cab49f8968fb38b67b6dbd821ce",
-      "size_bytes": 189111,
+      "sha256": "9a70a91a4e3845e6bf9272cf518e535d10db76504676c469c1e03f3055cfdf49",
+      "size_bytes": 189093,
       "thumb": "clean/VHP612390/07_t.jpg",
       "previous_status": "removed"
     },
@@ -18002,8 +17757,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612392/03.jpg",
-      "sha256": "6e95d3234d111ad50b20c09b28d334b41be4682fcb1f51ebbd109d1eaac66cf0",
-      "size_bytes": 179298,
+      "sha256": "eed6d46a0658e9500548d8fcc44672b74c2fbb73889251406604e8c9ff291987",
+      "size_bytes": 179291,
       "thumb": "clean/VHP612392/03_t.jpg",
       "previous_status": "removed"
     },
@@ -18082,7 +17837,7 @@
           "conf": 86.0,
           "x": 600,
           "y": 1493,
-          "w": 361,
+          "w": 400,
           "h": 24
         }
       ],
@@ -18119,8 +17874,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612392/07.jpg",
-      "sha256": "befea9f60f59cba76f1dd6c5c0b25e692599294b21f00d96a5490adfcd8f4fa4",
-      "size_bytes": 357922,
+      "sha256": "c40f8d8e499e8afa71a2c558488a5e79f00bc977c1768e918a8f70b0c663fbec",
+      "size_bytes": 357527,
       "thumb": "clean/VHP612392/07_t.jpg",
       "previous_status": "removed"
     },
@@ -18148,8 +17903,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612392/08.jpg",
-      "sha256": "da5ffe1893b629ae737a169f0b47820a7a2fa0a4fb0aab350a28f7cbd5d327d7",
-      "size_bytes": 156615,
+      "sha256": "5852a7e8534dda86a5b4f0957a4d80a41875bc50eb21ac2631849b9116b15697",
+      "size_bytes": 156622,
       "thumb": "clean/VHP612392/08_t.jpg",
       "previous_status": "removed"
     },
@@ -18217,8 +17972,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612440/01.jpg",
-      "sha256": "42c2675b0210a8f3f0b2b718a5e1fa7d814be768ab60676363f2b0bdb39f2a7b",
-      "size_bytes": 234662,
+      "sha256": "dfcc611aac65137907035118c739d0e403330b009b750c5ba691dc646ab8f870",
+      "size_bytes": 234696,
       "thumb": "clean/VHP612440/01_t.jpg",
       "previous_status": "removed"
     },
@@ -18246,8 +18001,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612440/02.jpg",
-      "sha256": "d3b398d4734bb644465d0f0cf52e7db0716f057444a7da96419b9d3cb5e32f33",
-      "size_bytes": 215633,
+      "sha256": "f5367449232226964fb48a34a58d3309b5906011d52c5e8e85ba1faab87ca25a",
+      "size_bytes": 215736,
       "thumb": "clean/VHP612440/02_t.jpg",
       "previous_status": "removed"
     },
@@ -18275,8 +18030,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612440/03.jpg",
-      "sha256": "ab7bd22f4c0a3514703cb6386dc8b5c67d525572bfc83e5b68fafff8bf61ebeb",
-      "size_bytes": 165358,
+      "sha256": "799743759e59c27e2d6e6d2afd5b52cf3efa639b320a8ec92dce1abe63ea2e18",
+      "size_bytes": 165252,
       "thumb": "clean/VHP612440/03_t.jpg",
       "previous_status": "removed"
     },
@@ -18419,17 +18174,7 @@
           "h": 16
         }
       ],
-      "unsure": [
-        {
-          "text": "АЛМАЛЫ-КЕРАМИК Wa",
-          "score": 100.0,
-          "conf": 48.0,
-          "x": 105,
-          "y": 19,
-          "w": 252,
-          "h": 94
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
@@ -18460,58 +18205,31 @@
       ],
       "unsure": [
         {
-          "text": "le aoe Zt АЛМАЛЫ-КЕРАМИК",
+          "text": "Shh Ма aoe АЛМАЛЫ-КЕРАМИК",
           "score": 92.0,
-          "conf": 30.0,
-          "x": 433,
+          "conf": 34.0,
+          "x": 400,
           "y": 0,
-          "w": 547,
-          "h": 160
-        },
-        {
-          "text": "aoe Zt АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 30.0,
-          "x": 520,
-          "y": 0,
-          "w": 460,
+          "w": 580,
           "h": 149
         },
         {
-          "text": "aoe Zt АЛМАЛЫ-КЕРАМИК АЛМАЛЫ-КЕРАМИК",
+          "text": "Ма aoe АЛМАЛЫ-КЕРАМИК",
           "score": 92.0,
-          "conf": 30.0,
-          "x": 520,
+          "conf": 34.0,
+          "x": 400,
           "y": 0,
-          "w": 460,
+          "w": 580,
           "h": 149
         },
         {
-          "text": "Zt АЛМАЛЫ-КЕРАМИК",
-          "score": 100.0,
-          "conf": 30.0,
-          "x": 633,
-          "y": 0,
-          "w": 347,
-          "h": 117
-        },
-        {
-          "text": "Zt АЛМАЛЫ-КЕРАМИК АЛМАЛЫ-КЕРАМИК",
+          "text": "Ма aoe АЛМАЛЫ-КЕРАМИК АЛМАЛЫ-КЕРАМИК",
           "score": 92.0,
-          "conf": 30.0,
-          "x": 633,
+          "conf": 34.0,
+          "x": 400,
           "y": 0,
-          "w": 347,
-          "h": 117
-        },
-        {
-          "text": "Zt АЛМАЛЫ-КЕРАМИК АЛМАЛЫ-КЕРАМИК АЛМАЛЫ-КЕРАМИК",
-          "score": 92.0,
-          "conf": 30.0,
-          "x": 633,
-          "y": 0,
-          "w": 347,
-          "h": 117
+          "w": 580,
+          "h": 149
         }
       ],
       "status": "removed",
@@ -18542,26 +18260,7 @@
           "h": 20
         }
       ],
-      "unsure": [
-        {
-          "text": "\\ЛМАЛЫ-КЕРАМИК ШВ",
-          "score": 84.6,
-          "conf": 23.0,
-          "x": 400,
-          "y": 82,
-          "w": 293,
-          "h": 78
-        },
-        {
-          "text": "\\ЛМАЛЫ-КЕРАМИК ШВ ШВ",
-          "score": 84.6,
-          "conf": 23.0,
-          "x": 400,
-          "y": 82,
-          "w": 293,
-          "h": 78
-        }
-      ],
+      "unsure": [],
       "status": "removed",
       "detected_status": "removed",
       "review": false,
@@ -18695,8 +18394,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612800/01.jpg",
-      "sha256": "b8f491ad8ba93960eaeee56c327f8992323711e6c76dcb32c1fbbe886f0fb33c",
-      "size_bytes": 162067,
+      "sha256": "14d8c2e2e8170cd8dd7ae07c1bc121ce00664f2e2d3d1e5b26c258a269fcf8ac",
+      "size_bytes": 162429,
       "thumb": "clean/VHP612800/01_t.jpg",
       "previous_status": "removed"
     },
@@ -18722,9 +18421,9 @@
           "text": "МАЛЫ-КЕРАМИ",
           "score": 92.0,
           "conf": 88.0,
-          "x": 337,
+          "x": 344,
           "y": 1364,
-          "w": 506,
+          "w": 499,
           "h": 20
         }
       ],
@@ -18733,8 +18432,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612800/02.jpg",
-      "sha256": "f54eb994701efa9aade749fc85e027e7991186d0a154963c8055002a5f02080a",
-      "size_bytes": 177533,
+      "sha256": "74537259ff488fefaaa6316b0c6761bd5cc6980bc2d0a88854eb55d56e3bc7d5",
+      "size_bytes": 178532,
       "thumb": "clean/VHP612800/02_t.jpg",
       "previous_status": "removed"
     },
@@ -18753,7 +18452,7 @@
           "conf": 90.0,
           "x": 325,
           "y": 1346,
-          "w": 527,
+          "w": 526,
           "h": 21
         }
       ],
@@ -18782,7 +18481,7 @@
           "conf": 30.0,
           "x": 331,
           "y": 1378,
-          "w": 203,
+          "w": 504,
           "h": 19
         }
       ],
@@ -18791,8 +18490,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612800/04.jpg",
-      "sha256": "80410d7e3ff900487d9b9945abb7c4f0f93fdc893d6374d8c8cf1e45ca060ce1",
-      "size_bytes": 173286,
+      "sha256": "d2950cc776ded3e6539431191c9b32cf2211715c5659bbf9a3a5ad83b8380f79",
+      "size_bytes": 173144,
       "thumb": "clean/VHP612800/04_t.jpg",
       "previous_status": "removed"
     },
@@ -18811,7 +18510,7 @@
           "conf": 44.0,
           "x": 342,
           "y": 1366,
-          "w": 479,
+          "w": 195,
           "h": 19
         }
       ],
@@ -18820,8 +18519,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612800/05.jpg",
-      "sha256": "3d9c18f32783712ff8476c433d8ae56f7d07d2df0201b82489021484d6645390",
-      "size_bytes": 162361,
+      "sha256": "1896735a761588faa8cfc1bf315f9d101957e477ae0c5378e19732637621364c",
+      "size_bytes": 163147,
       "thumb": "clean/VHP612800/05_t.jpg",
       "previous_status": "removed"
     },
@@ -18840,16 +18539,16 @@
           "conf": 36.0,
           "x": 340,
           "y": 1339,
-          "w": 490,
+          "w": 489,
           "h": 69
         },
         {
           "text": "МАЛЫ-КЕРАМИ!",
           "score": 92.0,
           "conf": 70.0,
-          "x": 343,
+          "x": 412,
           "y": 1363,
-          "w": 487,
+          "w": 417,
           "h": 19
         }
       ],
@@ -18858,8 +18557,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612800/06.jpg",
-      "sha256": "1e1bbdfd9a52d9245c919da63666fb91d50ea56f359439a60045fe4ce0733ed6",
-      "size_bytes": 149277,
+      "sha256": "dec89e5b690093b5c5b11c1cd1d09b153c14af432af9eb7234077375a1923a17",
+      "size_bytes": 149950,
       "thumb": "clean/VHP612800/06_t.jpg",
       "previous_status": "removed"
     },
@@ -18887,8 +18586,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612800/07.jpg",
-      "sha256": "c507d94479e1cf8a817f5697aa93312e2be7936af0d5b77edff2f7254d79beab",
-      "size_bytes": 144890,
+      "sha256": "78a97a41bccaf2614c2ad54db56bfc7faf967d5dccf2e9707d4cf0dab2fef697",
+      "size_bytes": 145200,
       "thumb": "clean/VHP612800/07_t.jpg",
       "previous_status": "removed"
     },
@@ -18904,7 +18603,7 @@
         {
           "text": "Ал» МАЛЫ-КЕРАМИИ!",
           "score": 100.0,
-          "conf": 41.0,
+          "conf": 49.0,
           "x": 331,
           "y": 1358,
           "w": 500,
@@ -18925,8 +18624,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612800/08.jpg",
-      "sha256": "26d79e3905793f4b1cbe768c7085d541e229f4aef6a638370094f15531731208",
-      "size_bytes": 185261,
+      "sha256": "42c543c28bc3175d38e8887a1bdc2bb395e4650043e8b7c63289548188d3bb63",
+      "size_bytes": 187007,
       "thumb": "clean/VHP612800/08_t.jpg",
       "previous_status": "removed"
     },
@@ -18943,9 +18642,9 @@
           "text": "ЛМАЛЫ",
           "score": 90.0,
           "conf": 88.0,
-          "x": 373,
+          "x": 371,
           "y": 1403,
-          "w": 458,
+          "w": 460,
           "h": 15
         }
       ],
@@ -18982,8 +18681,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHP612808/01.jpg",
-      "sha256": "44cdd6932e03bb7ad045325930d0a5af0f71c92358dc8d572786275fe4b684ab",
-      "size_bytes": 95575,
+      "sha256": "d863550815c112fe30221884ececcd1047d1e23a184264288fc6ca73f195e966",
+      "size_bytes": 96150,
       "thumb": "clean/VHP612808/01_t.jpg",
       "previous_status": "no_brand"
     },
@@ -19060,8 +18759,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612808/04.jpg",
-      "sha256": "b6c82f2151b0889b3dccfe038699a45c04e57ad7dd3bc9cee26db2b11b97affd",
-      "size_bytes": 205819,
+      "sha256": "4d6072c93cf17833bae97613423e2065178a85124267266db00665b035166de8",
+      "size_bytes": 206109,
       "thumb": "clean/VHP612808/04_t.jpg",
       "previous_status": "removed"
     },
@@ -19089,8 +18788,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612808/05.jpg",
-      "sha256": "f1fe2479930eda39e0bfefb1f4248c761f2fc475d7e38ab3dac579b47d32f50a",
-      "size_bytes": 242761,
+      "sha256": "492b168c398288063baf12ffc0db5bcba2f86769da0ade93ac104667f39cfc79",
+      "size_bytes": 242959,
       "thumb": "clean/VHP612808/05_t.jpg",
       "previous_status": "uncertain"
     },
@@ -19149,7 +18848,7 @@
           "conf": 90.0,
           "x": 323,
           "y": 1362,
-          "w": 463,
+          "w": 86,
           "h": 16
         }
       ],
@@ -19158,8 +18857,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHP612808/08.jpg",
-      "sha256": "02f7acf5228446f612e24f962f212e58bda9e3e97855997740e10fe4882c4026",
-      "size_bytes": 228166,
+      "sha256": "160158e0edb1f42d0a2800df5b2e93efa49880d2ab7730fbe06e7b42cb066da8",
+      "size_bytes": 229795,
       "thumb": "clean/VHP612808/08_t.jpg",
       "previous_status": "removed"
     },
@@ -19178,7 +18877,7 @@
           "conf": 76.0,
           "x": 381,
           "y": 1387,
-          "w": 400,
+          "w": 137,
           "h": 14
         }
       ],
@@ -19197,8 +18896,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612826/01.jpg",
-      "sha256": "321a37105fbe9d2b356c77e23a392d3a56e00d1c7cb118047e3e7820a5ee9284",
-      "size_bytes": 330199,
+      "sha256": "f5b93c75ae7b34881e2e851ab6113ac121d6f9e00b7ed194031511743091bb13",
+      "size_bytes": 330485,
       "thumb": "clean/VHP612826/01_t.jpg",
       "previous_status": "removed"
     },
@@ -19214,7 +18913,7 @@
         {
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
-          "conf": 91.0,
+          "conf": 89.0,
           "x": 350,
           "y": 1367,
           "w": 480,
@@ -19226,8 +18925,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612826/02.jpg",
-      "sha256": "9520465dac28ca64138359c90d9e9725ad7d470ede46ceba87b09fd75cf6693d",
-      "size_bytes": 317710,
+      "sha256": "57d935778760df3fa6a1d21f797f0daa10918e02335c8bc7d96293f3c3fa4e3a",
+      "size_bytes": 317973,
       "thumb": "clean/VHP612826/02_t.jpg",
       "previous_status": "removed"
     },
@@ -19255,8 +18954,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612826/03.jpg",
-      "sha256": "895f84bca03a6e1131cd71e393d1f0006ead8ab8f49194d9f17c446b6c210082",
-      "size_bytes": 378488,
+      "sha256": "cdb951bf4ac2c7502dcebe9755b44349335ade328b38558dfa0ce51f19b3ea56",
+      "size_bytes": 378964,
       "thumb": "clean/VHP612826/03_t.jpg",
       "previous_status": "removed"
     },
@@ -19284,8 +18983,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612826/04.jpg",
-      "sha256": "285e89d4b2fc84d76323e4072fb571b3379283f398c0ac048aad3c4ef558a3a4",
-      "size_bytes": 345841,
+      "sha256": "fb47dca9eff122b1ecb8a93f5bc9a20743d237254181efb7111190df26635d0c",
+      "size_bytes": 346184,
       "thumb": "clean/VHP612826/04_t.jpg",
       "previous_status": "removed"
     },
@@ -19313,8 +19012,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612826/05.jpg",
-      "sha256": "ba1915a64167efe49d1bfa91c8513dfcef7265dc086092157b204e834bb8d8f0",
-      "size_bytes": 315569,
+      "sha256": "4b67b8a75463575db914f25e92c0ce38b5b63291f25b5a6b152338200e1ffb36",
+      "size_bytes": 315762,
       "thumb": "clean/VHP612826/05_t.jpg",
       "previous_status": "removed"
     },
@@ -19333,7 +19032,7 @@
           "conf": 42.0,
           "x": 333,
           "y": 1381,
-          "w": 529,
+          "w": 528,
           "h": 21
         }
       ],
@@ -19342,8 +19041,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612826/06.jpg",
-      "sha256": "61eb77d74021d61dee96f5b39bcceb12c5084c1ae3a466dad58add6678cadacd",
-      "size_bytes": 300093,
+      "sha256": "fa004363f480c344b383b11db0d8cc826ba4aa2261817af2bec2e3a34196d273",
+      "size_bytes": 300723,
       "thumb": "clean/VHP612826/06_t.jpg",
       "previous_status": "removed"
     },
@@ -19360,9 +19059,9 @@
           "text": "АЛМАЛЫ-КЕРАМИК",
           "score": 100.0,
           "conf": 91.0,
-          "x": 346,
+          "x": 345,
           "y": 1370,
-          "w": 492,
+          "w": 493,
           "h": 20
         }
       ],
@@ -19390,8 +19089,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612826/07.jpg",
-      "sha256": "b0218aed0ca6cdfc14ce21c220b696c5191decf610c4d37f2917ea16e53220e7",
-      "size_bytes": 281654,
+      "sha256": "0f6c16de71c7012516aeda08ec266006f9bb46144c8ee4428fdefcc685caec2d",
+      "size_bytes": 282011,
       "thumb": "clean/VHP612826/07_t.jpg",
       "previous_status": "removed"
     },
@@ -19419,8 +19118,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612826/08.jpg",
-      "sha256": "3ce54863489eae7769c8c9c2f06d937c5b915ec88c7e6caa346a2f7f3276f38a",
-      "size_bytes": 366941,
+      "sha256": "57527711229846fcd60bf0d4ed2aaf2c8cb46d3b87fb15e132e834da73733f63",
+      "size_bytes": 367717,
       "thumb": "clean/VHP612826/08_t.jpg",
       "previous_status": "removed"
     },
@@ -19448,8 +19147,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/01.jpg",
-      "sha256": "783283258fa9ee4ca82137caca69d123127e6d50d812d679fe2fd7a78dfec453",
-      "size_bytes": 183240,
+      "sha256": "ff8d6aabf84d5a86053a936fb24e53dec63468d4e5347d363c07e68e532d6f6d",
+      "size_bytes": 183912,
       "thumb": "clean/VHP612887/01_t.jpg",
       "previous_status": "removed"
     },
@@ -19466,18 +19165,18 @@
           "text": "МАЛЫ-КЕРАМИК",
           "score": 92.0,
           "conf": 88.0,
-          "x": 347,
+          "x": 328,
           "y": 1361,
-          "w": 472,
+          "w": 491,
           "h": 17
         },
         {
           "text": "^лмалы",
           "score": 90.0,
           "conf": 35.0,
-          "x": 343,
+          "x": 347,
           "y": 1339,
-          "w": 476,
+          "w": 473,
           "h": 64
         }
       ],
@@ -19486,8 +19185,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/02.jpg",
-      "sha256": "582a824276ecd0c5802a0346011139418d34198df8ff06ada6ddc6fedc6d3c81",
-      "size_bytes": 239294,
+      "sha256": "e4bb91c7ce52c378d6a944d919392b098aa1a21ebeb65a44b760c57f2807c35f",
+      "size_bytes": 242052,
       "thumb": "clean/VHP612887/02_t.jpg",
       "previous_status": "no_brand"
     },
@@ -19515,8 +19214,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/03.jpg",
-      "sha256": "cc62d32b9809b7fae0a37cc3d7dad6d29bd897d8b7db16aa0c94619ebef1477a",
-      "size_bytes": 188191,
+      "sha256": "2336363e58e016ed9e3f9374a24cafc408f0adb12321f2334a2f3f8871409263",
+      "size_bytes": 188359,
       "thumb": "clean/VHP612887/03_t.jpg",
       "previous_status": "removed"
     },
@@ -19544,8 +19243,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/04.jpg",
-      "sha256": "603dde7fa8ef73338810529cf37bd01abbadf2be05c8c6eb872014c1ebe22c36",
-      "size_bytes": 235484,
+      "sha256": "5f6f6400da2ee4c62f0d4784ee61fef95524c23e4a96415ddf334176b2d13faa",
+      "size_bytes": 235750,
       "thumb": "clean/VHP612887/04_t.jpg",
       "previous_status": "removed"
     },
@@ -19562,9 +19261,9 @@
           "text": "МАЛЫ-КЕРАМИК",
           "score": 92.0,
           "conf": 80.0,
-          "x": 350,
+          "x": 419,
           "y": 1396,
-          "w": 460,
+          "w": 391,
           "h": 16
         }
       ],
@@ -19573,8 +19272,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/05.jpg",
-      "sha256": "3afea5038a8dc81f928714190be36e0e1e4f01372f9319cebbb4abf65bfe79ac",
-      "size_bytes": 184378,
+      "sha256": "d9909f2f5575fc082a8f7752ec4db6fc2ebff1ad30d90120abb4a42521135d56",
+      "size_bytes": 185423,
       "thumb": "clean/VHP612887/05_t.jpg",
       "previous_status": "no_brand"
     },
@@ -19593,7 +19292,7 @@
           "conf": 90.0,
           "x": 332,
           "y": 1452,
-          "w": 461,
+          "w": 460,
           "h": 16
         }
       ],
@@ -19612,8 +19311,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/06.jpg",
-      "sha256": "a0d8f5d61d6914195c3067df8aae37745e15c8127072475ccd8bdde740ead4f7",
-      "size_bytes": 242776,
+      "sha256": "e3df9e47360c785c64f27079556e4b755f9060afc52d0e7a3c8cd96de791497a",
+      "size_bytes": 243010,
       "thumb": "clean/VHP612887/06_t.jpg",
       "previous_status": "removed"
     },
@@ -19641,8 +19340,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/07.jpg",
-      "sha256": "5262768d74748171ad1cc9c7761f8739b5a40884995d94d40d927234b7e63357",
-      "size_bytes": 290489,
+      "sha256": "52521d3c6000e8dbb211d65c5b2ca6dceaed5dd3f180b0e6586ee98f25a7fce3",
+      "size_bytes": 291135,
       "thumb": "clean/VHP612887/07_t.jpg",
       "previous_status": "removed"
     },
@@ -19661,7 +19360,7 @@
           "conf": 91.0,
           "x": 345,
           "y": 1388,
-          "w": 468,
+          "w": 469,
           "h": 18
         }
       ],
@@ -19670,8 +19369,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP612887/08.jpg",
-      "sha256": "fa6b7c7f8f0941a6cb26f89fb7de63a25310dd14bbea5ae666b080d7166a3d30",
-      "size_bytes": 292635,
+      "sha256": "76c232a42929ffd2ee9663bf76cdeedc2b9627a9a3f0d96dac9f5bca34fac2fa",
+      "size_bytes": 293040,
       "thumb": "clean/VHP612887/08_t.jpg",
       "previous_status": "removed"
     },
@@ -19690,7 +19389,7 @@
           "conf": 81.0,
           "x": 274,
           "y": 1431,
-          "w": 242,
+          "w": 554,
           "h": 16
         }
       ],
@@ -19699,8 +19398,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612002/01.jpg",
-      "sha256": "f335f8c1aa9e3de1cf9b0b50905d509bd85e89ec87bb194f4bf075e0a0cee338",
-      "size_bytes": 277942,
+      "sha256": "7f55ffa869d6971ba1f0cc7496f77772af09784f602c3f1e32424b889d96b5f2",
+      "size_bytes": 276454,
       "thumb": "clean/VHR612002/01_t.jpg",
       "previous_status": "removed"
     },
@@ -19737,9 +19436,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 79.0,
-          "x": 333,
+          "x": 332,
           "y": 1363,
-          "w": 517,
+          "w": 520,
           "h": 13
         }
       ],
@@ -19748,8 +19447,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612002/03.jpg",
-      "sha256": "2424c50e5f2edd5e78d0b5157f781c227da395571148e48b2dff06cd0a73ee71",
-      "size_bytes": 308645,
+      "sha256": "f412b17de5decc2cf0cb3a2e99d965d81483d3295e6aa158317bad039eac0c01",
+      "size_bytes": 308960,
       "thumb": "clean/VHR612002/03_t.jpg",
       "previous_status": "removed"
     },
@@ -19806,9 +19505,9 @@
           "text": "АЛМА ллмллы-к",
           "score": 90.0,
           "conf": 32.0,
-          "x": 332,
+          "x": 331,
           "y": 1360,
-          "w": 521,
+          "w": 523,
           "h": 15
         }
       ],
@@ -19817,8 +19516,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHR612002/06.jpg",
-      "sha256": "4f90e182e3fa32db1013b47a5663affb805c56105a4187fa40d9adcfe6931242",
-      "size_bytes": 278051,
+      "sha256": "ae6a27389afaf23f6d68880ab1a943d74e35f7fe0a58f73a35c268888482444e",
+      "size_bytes": 278246,
       "thumb": "clean/VHR612002/06_t.jpg",
       "previous_status": "no_brand"
     },
@@ -19846,8 +19545,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612002/07.jpg",
-      "sha256": "16c9da156749491956887d85afd7bdb8cffbc2f00382c54855870266801fa140",
-      "size_bytes": 247948,
+      "sha256": "1c3cc0403abc56fe13d9c7034f6af766aeee52cbb844eec257dddbfe9e2ee114",
+      "size_bytes": 248253,
       "thumb": "clean/VHR612002/07_t.jpg",
       "previous_status": "no_brand"
     },
@@ -19864,9 +19563,9 @@
           "text": "МАЛЫ МАЛЫ КЕРАМИ",
           "score": 92.0,
           "conf": 62.0,
-          "x": 337,
+          "x": 329,
           "y": 1366,
-          "w": 517,
+          "w": 525,
           "h": 15
         }
       ],
@@ -19875,8 +19574,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612002/08.jpg",
-      "sha256": "3d691b02664569770a252c502a1ca2199c49fea220560e88038fb8bdd5058fa6",
-      "size_bytes": 237364,
+      "sha256": "059add007755343a2a8ec742daaec82d5c96200aab25aa55f519b244adc0ddfb",
+      "size_bytes": 237593,
       "thumb": "clean/VHR612002/08_t.jpg",
       "previous_status": "no_brand"
     },
@@ -19964,8 +19663,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHR612004/04.jpg",
-      "sha256": "8b65d709e5be3dc53d2b2de1ce7fbfcd7d33929be9200c3036e9347828a993ac",
-      "size_bytes": 202543,
+      "sha256": "2427ca758f42d8432360e3308cd6b7bd25284b6476c9df0322e637a099ebb9f2",
+      "size_bytes": 203046,
       "thumb": "clean/VHR612004/04_t.jpg",
       "previous_status": "no_brand"
     },
@@ -19993,8 +19692,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612004/05.jpg",
-      "sha256": "c44c21725c13abf3a63100595fd6893562599e45edf959452e8ffbde603b85be",
-      "size_bytes": 252341,
+      "sha256": "cf2389f3a8f8a7f12e589d84f5f7edad382c6c54f845dddbacc8836e4fe398c6",
+      "size_bytes": 252645,
       "thumb": "clean/VHR612004/05_t.jpg",
       "previous_status": "no_brand"
     },
@@ -20031,9 +19730,9 @@
           "text": "АЛМАЛЫ",
           "score": 100.0,
           "conf": 90.0,
-          "x": 349,
+          "x": 348,
           "y": 1353,
-          "w": 493,
+          "w": 495,
           "h": 16
         }
       ],
@@ -20042,8 +19741,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHR612004/07.jpg",
-      "sha256": "c7615849b9b1399e927d68bc1c187cced8592e8d15e4f36f646a5ae34a5d566d",
-      "size_bytes": 235495,
+      "sha256": "62d485a448a3aed103405e7fa6be08d17e0a971edabf6e4986df34b7851b5158",
+      "size_bytes": 235863,
       "thumb": "clean/VHR612004/07_t.jpg",
       "previous_status": "removed"
     },
@@ -20062,7 +19761,7 @@
           "conf": 34.0,
           "x": 343,
           "y": 1372,
-          "w": 208,
+          "w": 496,
           "h": 15
         }
       ],
@@ -20071,8 +19770,8 @@
       "detected_status": "removed",
       "review": true,
       "output": "clean/VHR612004/08.jpg",
-      "sha256": "9de90015f8ecb274c02bc138d9d1df525eaceec38374411870936bfe30341179",
-      "size_bytes": 236612,
+      "sha256": "265431e739cf4dc98b50cf4428be02d985fc87e413fdda95d2c1966da002e0cc",
+      "size_bytes": 235517,
       "thumb": "clean/VHR612004/08_t.jpg",
       "previous_status": "no_brand"
     }

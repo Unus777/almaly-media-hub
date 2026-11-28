@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Собрать поток B («Без логотипа») из потока A, стерев название бренда.
+"""Собрать поток B («Без логотипа») по порядку дилерского каталога.
 
-Поток A в seed-catalog.json — исходные карточки дилерского каталога.
-На них написано «Алмалы» / «Алмалы-Керамик» / Almaly / Almaly Ceramic
-(любой регистр). Скрипт находит эту надпись через Tesseract (rus+eng),
-сверяет текст нечётким сравнением и закрашивает только полосу букв:
-ровный фон восстанавливается градиентом соседних строк, фактурный —
-инпейнтингом. Рисунок плитки вне этой полосы не меняется.
+Список и порядок кадров берутся из data.json дилера (img/<арт>/<id>.jpg),
+а не из укороченного потока A. Надпись «Алмалы» / «Алмалы-Керамик» /
+Almaly / Almaly Ceramic ищется по всему кадру: шапка, подвал, середина,
+вытянутый контраст, инверсия и крупный масштаб подвала. Стирается только
+полоса букв. Рисунок плитки вне неё не меняется. Поток A не переписывается.
 
 Запуск:
     python scripts/strip_brand.py
@@ -109,8 +108,10 @@ def _best_against(candidate: str, brands: tuple[str, ...]) -> float:
         # Короткое имя часто читается с хвостом: «АЛМАЛЫ-КЕРА», «АЛМАЛЫ-КЕРАМУ».
         extra = 8 if len(brand) <= 8 else 3
         if len(brand) <= len(candidate) <= len(brand) + extra:
-            best = max(best, ratio(candidate[: len(brand)], brand))
-            best = max(best, ratio(candidate[-len(brand) :], brand))
+            for slice_ in (candidate[: len(brand)], candidate[-len(brand) :]):
+                best = max(best, ratio(slice_, brand))
+                if levenshtein(slice_, brand) <= 1 and len(slice_) >= 5:
+                    best = max(best, 90.0)
         # Одна опечатка, но не обрубок («АЛМАЛ» короче имени и не должен
         # обгонять полную надпись «АЛМАЛЫ-КЕРАМИК»).
         if abs(len(candidate) - len(brand)) <= 1 and levenshtein(candidate, brand) <= 1 and len(candidate) >= 5:
@@ -127,7 +128,7 @@ def score_brand(text: str) -> float:
     folded = normalize(text)
     if "ГРАНИТ" in folded:
         folded = folded.replace("ГРАНИТ", "")
-    best = _best_against(folded, BRANDS)
+    best = max(_best_against(folded, BRANDS), _ceramic_brand_score(text))
     raw = latin_letters(text)
     all_letters = re.sub(r"[^A-ZА-ЯЁ]", "", text.upper())
     if raw and len(raw) >= max(5, len(all_letters) - 1):
@@ -135,6 +136,35 @@ def score_brand(text: str) -> float:
             raw = raw.replace("GRANIT", "")
         best = max(best, _best_against(raw, ("ALMALYCERAMIC", "ALMALICERAMIC", "ALMALY", "ALMALI")))
     return best
+
+
+def _ceramic_brand_score(text: str) -> float:
+    """«МАЛЫ-КЕРАМИК» и «ллмллы-КЕРАМИК»: имя обрезано, хвост «Керамик» на месте."""
+    folded = normalize(text)
+    raw = latin_letters(text)
+    pairs = (
+        (folded, "КЕРАМИК", ("АЛМАЛЫ", "АЛМАЛИ")),
+        (raw, "CERAMIC", ("ALMALY", "ALMALI")),
+    )
+    for src, suffix, brands in pairs:
+        stem = ""
+        matched = False
+        for cut in range(len(suffix), 4, -1):
+            if len(src) < cut + 4:
+                continue
+            tail = src[-cut:]
+            if ratio(tail, suffix[:cut]) >= 80:
+                stem = src[:-cut]
+                matched = True
+                break
+        if not matched:
+            continue
+        for brand in brands:
+            if brand.endswith(stem) or stem.endswith(brand[-4:]):
+                return 92.0
+            if ratio(stem, brand) >= 60:
+                return 92.0
+    return 0.0
 
 
 def is_ceramic_suffix(text: str) -> bool:
@@ -164,8 +194,16 @@ def _ocr_crop(bgr: np.ndarray, origin: tuple[int, int], psm: int) -> list[dict]:
         if not token:
             continue
         conf = float(data["conf"][i])
-        if conf < 20:
+        # «ALMALI» на светлом полу Миррор Вайт читается с уверенностью ~19
+        # и счётом 100. Слабый мусор с «почти брендом» не оставляем.
+        if conf < 8:
             continue
+        if conf < 22:
+            brand_score = score_brand(token)
+            if conf < 15 and brand_score < 96:
+                continue
+            if brand_score < REVIEW_SCORE:
+                continue
         words.append(
             {
                 "x": int(data["left"][i]) + ox,
@@ -204,7 +242,59 @@ def _regions(width: int, height: int) -> list[tuple[int, int, int, int]]:
     return regions
 
 
+def _windows(width: int, y0: int, y1: int, win: int, step: int) -> list[tuple[int, int, int, int]]:
+    boxes = []
+    x = 0
+    while x < width:
+        x1 = min(width, x + win)
+        boxes.append((x, y0, x1, y1))
+        if x1 == width:
+            break
+        x += step
+    return boxes
+
+
+def _prep(bgr: np.ndarray, mode: str) -> np.ndarray:
+    if mode == "raw":
+        return bgr
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    gray = cv2.normalize(gray, None, 0, 255, cv2.NORM_MINMAX)
+    if mode == "invert":
+        gray = 255 - gray
+    return cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
+
+
+def _ocr_prepared(
+    bgr: np.ndarray,
+    boxes: list[tuple[int, int, int, int]],
+    mode: str,
+    psm: int,
+    scale: int = 1,
+) -> list[dict]:
+    words: list[dict] = []
+    for x0, y0, x1, y1 in boxes:
+        crop = bgr[y0:y1, x0:x1]
+        if crop.size == 0:
+            continue
+        prep = _prep(crop, mode)
+        if scale != 1:
+            prep = cv2.resize(prep, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+        for word in _ocr_crop(prep, (0, 0), psm):
+            word["x"] = int(word["x"] / scale) + x0
+            word["y"] = int(word["y"] / scale) + y0
+            word["w"] = max(1, int(word["w"] / scale))
+            word["h"] = max(1, int(word["h"] / scale))
+            words.append(word)
+    return words
+
+
 def ocr_words(bgr: np.ndarray) -> list[dict]:
+    """Весь кадр, шапка, подвал, середина, контраст, инверсия и крупный масштаб.
+
+    Разрядный «ALMALI» на глянцевом полу не виден на высоком окне подвала
+    и приходит с низкой уверенностью. Короткое окно с вытянутым контрастом
+    и psm 11 его собирает. Середина кадра проверяется отдельно от шапки.
+    """
     height, width = bgr.shape[:2]
     words: list[dict] = []
     for x0, y0, x1, y1 in _regions(width, height):
@@ -212,9 +302,24 @@ def ocr_words(bgr: np.ndarray) -> list[dict]:
         if crop.size == 0:
             continue
         words.extend(_ocr_crop(crop, (x0, y0), psm=6))
-        # Редкий разрядный «A L M A L I» в подвале psm 6 не собирает, psm 11 собирает.
         if (x1 - x0) < width or (y1 - y0) < height:
             words.extend(_ocr_crop(crop, (x0, y0), psm=11))
+    top_h = min(height, 120)
+    bot_y = max(0, height - 110)
+    top = _windows(width, 0, top_h, 420, 200)
+    bot = _windows(width, bot_y, height, 420, 200)
+    words.extend(_ocr_prepared(bgr, top + bot, "contrast", 11, scale=1))
+    words.extend(_ocr_prepared(bgr, bot, "contrast", 11, scale=2))
+    words.extend(_ocr_prepared(bgr, top + bot, "invert", 11, scale=1))
+    # Середина: имя бывает не в шапке и не в подвале.
+    y = int(height * 0.16)
+    y_end = int(height * 0.84)
+    while y < y_end:
+        y1 = min(height, y + 340)
+        words.extend(_ocr_prepared(bgr, _windows(width, y, y1, 520, 300), "contrast", 11))
+        if y1 >= y_end or y1 == height:
+            break
+        y += 260
     return words
 
 
@@ -235,14 +340,62 @@ def _lines(words: list[dict]) -> list[list[dict]]:
             lines.append({"cy": cy, "h": word["h"], "words": [word]})
     cleaned = []
     for line in lines:
-        tokens = []
-        for word in sorted(line["words"], key=lambda w: w["x"]):
-            if len(normalize(word["text"])) < 2 and len(latin_letters(word["text"])) < 2:
-                continue
-            tokens.append(word)
+        tokens = _merge_spaced_letters(sorted(line["words"], key=lambda w: w["x"]))
         if tokens:
             cleaned.append(tokens)
     return cleaned
+
+
+def _is_single_letter(word: dict) -> bool:
+    return max(len(normalize(word["text"])), len(latin_letters(word["text"]))) == 1
+
+
+def _merge_spaced_letters(tokens: list[dict]) -> list[dict]:
+    """Склеить «A L M A L I» в одно слово. Одиночные знаки препинания выбросить."""
+    merged: list[dict] = []
+    buf: list[dict] = []
+
+    def flush() -> None:
+        nonlocal buf
+        if not buf:
+            return
+        if len(buf) >= 4:
+            x0 = min(t["x"] for t in buf)
+            y0 = min(t["y"] for t in buf)
+            x1 = max(t["x"] + t["w"] for t in buf)
+            y1 = max(t["y"] + t["h"] for t in buf)
+            merged.append(
+                {
+                    "x": x0,
+                    "y": y0,
+                    "w": x1 - x0,
+                    "h": y1 - y0,
+                    "conf": min(t["conf"] for t in buf),
+                    "text": "".join(t["text"] for t in buf),
+                }
+            )
+        else:
+            for token in buf:
+                if not _is_single_letter(token):
+                    merged.append(token)
+        buf = []
+
+    for token in tokens:
+        if _is_single_letter(token):
+            if buf:
+                prev = buf[-1]
+                gap = token["x"] - (prev["x"] + prev["w"])
+                if gap > max(30, 2.4 * max(token["h"], prev["h"])):
+                    flush()
+            buf.append(token)
+        else:
+            flush()
+            folded = normalize(token["text"])
+            latin = latin_letters(token["text"])
+            if len(folded) >= 2 or len(latin) >= 2:
+                merged.append(token)
+    flush()
+    return merged
 
 
 def find_brand_hits(words: list[dict], width: int, height: int) -> tuple[list[dict], list[dict]]:
@@ -286,6 +439,8 @@ def find_brand_hits(words: list[dict], width: int, height: int) -> tuple[list[di
                         hit["y"] = min(hit["y"], nxt["y"])
                         hit["h"] = max(y1, nxt["y"] + nxt["h"]) - hit["y"]
                         hit["score"] = round(max(score, score_brand(hit["text"])), 1)
+                if hit["w"] < 48 or hit["h"] < 10:
+                    continue
                 if hit["h"] > 88 or hit["w"] > 0.72 * width or hit["h"] > 0.09 * height:
                     hit["note"] = "рамка слишком большая, пропущена"
                     unsure.append(hit)
@@ -303,17 +458,31 @@ def _suppress_overlaps(hits: list[dict]) -> list[dict]:
             return 99
         return min(abs(len(folded) - len(brand)) for brand in BRANDS)
 
-    hits = sorted(hits, key=lambda h: (-h["score"], tightness(h), -len(normalize(h["text"]))))
+    hits = sorted(hits, key=lambda h: (-h["score"], tightness(h), h["h"], -len(normalize(h["text"]))))
     kept: list[dict] = []
     for hit in hits:
         box = (hit["x"], hit["y"], hit["x"] + hit["w"], hit["y"] + hit["h"])
         area = max(1, hit["w"] * hit["h"])
-        if any(_iou(box, (k["x"], k["y"], k["x"] + k["w"], k["y"] + k["h"])) > 0.35 for k in kept):
-            continue
-        # Отсечь почти вложенные дубли с соседних окон OCR.
-        if any(_contains(box, (k["x"], k["y"], k["x"] + k["w"], k["y"] + k["h"]), area) for k in kept):
+        replaced = False
+        skip = False
+        for kept_hit in list(kept):
+            kbox = (kept_hit["x"], kept_hit["y"], kept_hit["x"] + kept_hit["w"], kept_hit["y"] + kept_hit["h"])
+            karea = max(1, kept_hit["w"] * kept_hit["h"])
+            overlaps = _iou(box, kbox) > 0.35 or _contains(box, kbox, area) or _contains(kbox, box, karea)
+            if not overlaps:
+                continue
+            # Высокое окно с мусором вокруг строки не должно съедать саму строку «ALMALY».
+            if hit["h"] <= 40 and hit["h"] <= kept_hit["h"] * 0.55 and hit["score"] >= 90:
+                kept.remove(kept_hit)
+                replaced = True
+                continue
+            skip = True
+            break
+        if skip:
             continue
         kept.append(hit)
+        if replaced:
+            continue
     return kept
 
 
@@ -352,7 +521,9 @@ def expand_spaced_word(gray: np.ndarray, x0: int, y0: int, x1: int, y1: int) -> 
     y1 = min(height, y1)
     if y1 - y0 < 4:
         return x0, y0, x1, y1
-    left_lim = max(0, x0 - 48)
+    # Влево почти не идём: слева от названия часто розетка, а обрезанный
+    # хвост «Керамик» всегда справа. Длинный шаг влево закрашивал сам знак.
+    left_lim = max(0, x0 - 10)
     right_lim = min(width, x1 + 260)
     letters, _need = _ink_columns(gray, y0, y1, left_lim, right_lim)
     if letters.size == 0 or not letters.any():
@@ -390,9 +561,7 @@ def expand_spaced_word(gray: np.ndarray, x0: int, y0: int, x1: int, y1: int) -> 
 def tighten(gray: np.ndarray, hit: dict) -> tuple[int, int, int, int]:
     """Сжать рамку до штрихов и добрать обрезанный разрядный хвост."""
     height, width = gray.shape
-    pad_x = 6
-    if hit["score"] < 99:
-        pad_x += max(8, int(hit["h"] * 0.9))
+    pad_x = 4
     x0 = max(0, hit["x"] - pad_x)
     y0 = max(0, hit["y"] - 3)
     x1 = min(width, hit["x"] + hit["w"] + 6)
@@ -448,6 +617,66 @@ def _textured(image: np.ndarray, x0: int, y0: int, x1: int, y1: int) -> bool:
         return False
     stack = np.concatenate(samples, axis=0).astype(np.float32)
     return float(stack.std(axis=0).mean()) >= 7.0
+
+
+def _hit_contrast(image: np.ndarray, hit: dict) -> float:
+    """Плоский угол без букв (шов плитки) не считаем надписью."""
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    height, width = gray.shape
+    x0 = max(0, int(hit["x"]))
+    y0 = max(0, int(hit["y"]))
+    x1 = min(width, int(hit["x"] + hit["w"]))
+    y1 = min(height, int(hit["y"] + hit["h"]))
+    roi = gray[y0:y1, x0:x1]
+    if roi.size == 0:
+        return 0.0
+    return float(roi.std())
+
+
+def _brandish_token(text: str) -> bool:
+    if score_brand(text) >= 70 or is_ceramic_suffix(text):
+        return True
+    folded = normalize(text)
+    raw = latin_letters(text)
+    pieces = ("МАЛЫ", "МАЛИ", "АЛМА", "ЛМАЛ", "КЕРА", "MALY", "MALI", "ALMA", "CERA")
+    return any(piece in folded or piece in raw for piece in pieces)
+
+
+def extend_hits_along_line(image: np.ndarray, hits: list[dict]) -> list[dict]:
+    """Добрать «-КЕРАМИК», если OCR увидел только «АЛМАЛЫ» на той же строке."""
+    if not hits:
+        return hits
+    height, width = image.shape[:2]
+    extended = []
+    for hit in hits:
+        grown = dict(hit)
+        cy = hit["y"] + hit["h"] / 2
+        y0 = max(0, int(cy - max(46, hit["h"] * 2)))
+        y1 = min(height, int(cy + max(46, hit["h"] * 2)))
+        words = []
+        for psm in (6, 7, 11):
+            words.extend(_ocr_prepared(image, [(0, y0, width, y1)], "contrast", psm, scale=2))
+        span0 = grown["x"]
+        span1 = grown["x"] + grown["w"]
+        changed = True
+        while changed:
+            changed = False
+            for token in words:
+                if not _brandish_token(token["text"]):
+                    continue
+                token_x1 = token["x"] + token["w"]
+                overlaps = not (token_x1 < span0 - 100 or token["x"] > span1 + 100)
+                if not overlaps:
+                    continue
+                new0 = min(span0, token["x"])
+                new1 = max(span1, token_x1)
+                if new0 < span0 or new1 > span1:
+                    span0, span1 = new0, new1
+                    changed = True
+        grown["x"] = span0
+        grown["w"] = max(1, span1 - span0)
+        extended.append(grown)
+    return extended
 
 
 def erase_hits(image: np.ndarray, hits: list[dict]) -> np.ndarray:
@@ -558,6 +787,8 @@ def process_file(path: Path) -> dict:
     image = read_image(path)
     words = ocr_words(image)
     hits, unsure = find_brand_hits(words, image.shape[1], image.shape[0])
+    hits = [hit for hit in hits if _hit_contrast(image, hit) >= 12]
+    hits = extend_hits_along_line(image, hits)
     result = {
         "width": int(image.shape[1]),
         "height": int(image.shape[0]),
@@ -621,12 +852,57 @@ def _photo_record(art: str, source: dict, position: int, filename: str, rel: str
     }
 
 
+DEALER_DATA_URL = "https://almaliceramicc.github.io/almaly-dealers/data.json"
+DEALER_IMG = "https://almaliceramicc.github.io/almaly-dealers/img/{art}/{photo}.jpg"
+
+
+def load_dealer_tiles(cache: Path) -> dict[str, dict]:
+    """Порядок кадров — как в дилерском каталоге. Живой data.json, иначе снимок в кэше."""
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / "dealer-data.json"
+    raw = None
+    try:
+        req = urllib.request.Request(DEALER_DATA_URL, headers={"User-Agent": "almaly-brand-clean/1.0"})
+        with urllib.request.urlopen(req, timeout=40) as resp:
+            raw = resp.read()
+        path.write_bytes(raw)
+    except Exception as exc:  # noqa: BLE001 — сеть, берём прошлый снимок
+        print(f"дилерский data.json не скачался ({exc}), беру кэш", flush=True)
+        if not path.exists():
+            raise
+        raw = path.read_bytes()
+    payload = json.loads(raw)
+    tiles = payload.get("tiles") if isinstance(payload, dict) else payload
+    return {tile["art"]: tile for tile in tiles}
+
+
+def _attach_existing_clean(record: dict, out_dir: Path, art: str, photo_id: str) -> bool:
+    """Если новый проход бренда не нашёл, не возвращать исходник с надписью."""
+    full_name = f"{photo_id}.jpg"
+    thumb_name = f"{photo_id}_t.jpg"
+    full_path = out_dir / art / full_name
+    thumb_path = out_dir / art / thumb_name
+    if not full_path.exists() or not thumb_path.exists():
+        return False
+    blob = full_path.read_bytes()
+    record["status"] = "removed"
+    record["kept_previous"] = True
+    record["output"] = _public_path(art, full_name)
+    record["sha256"] = sha256_bytes(blob)
+    record["size_bytes"] = len(blob)
+    record["thumb"] = _public_path(art, thumb_name)
+    note = "повторный проход надпись не подтвердил, оставлен ранее очищенный кадр"
+    record["note"] = f"{record['note']}. {note}" if record.get("note") else note
+    return True
+
+
 def process_task(task: dict) -> dict:
     """Обработать один кадр. Вызывается и из пула процессов."""
     os.environ["OMP_THREAD_LIMIT"] = "1"
     cv2.setNumThreads(1)
     art = task["art"]
     position = task["position"]
+    photo_id = task.get("photo_id") or f"{position:02d}"
     source = task["source"]
     out_dir = Path(task["out_dir"])
     cache = Path(task["cache"])
@@ -635,6 +911,7 @@ def process_task(task: dict) -> dict:
         "art": art,
         "name": task["name"],
         "position": position,
+        "photo_id": photo_id,
         "tag": source.get("tag") or ("cover" if position == 1 else "interior"),
         "source_url": source.get("url"),
         "source_sha256": source.get("sha256") or "",
@@ -659,13 +936,14 @@ def process_task(task: dict) -> dict:
         record["hits"] = hits
         record["unsure"] = processed["unsure"]
         record["status"] = processed["status"]
+        record["detected_status"] = processed["status"]
         record["review"] = bool(processed.get("review"))
         if processed.get("note"):
             record["note"] = processed["note"]
         if processed.get("changed") and processed["status"] in {"removed", "uncertain"}:
             image = processed["image"]
-            full_name = f"{position:02d}.jpg"
-            thumb_name = f"{position:02d}_t.jpg"
+            full_name = f"{photo_id}.jpg"
+            thumb_name = f"{photo_id}_t.jpg"
             full_path = out_dir / art / full_name
             thumb_path = out_dir / art / thumb_name
             write_jpeg(full_path, image, 92)
@@ -676,12 +954,20 @@ def process_task(task: dict) -> dict:
             record["sha256"] = sha256_bytes(blob)
             record["size_bytes"] = len(blob)
             record["thumb"] = _public_path(art, thumb_name)
+        elif task.get("prior_status") == "removed" and _attach_existing_clean(record, out_dir, art, photo_id):
+            pass
         else:
             record["output"] = source.get("url")
             record["sha256"] = source.get("sha256") or ""
             record["size_bytes"] = source.get("size_bytes") or 0
             record["thumb"] = source.get("thumb_url") or source.get("url")
             record["reused_source"] = True
+            # Кадр прошлого прогона этой ветки мог стереть ложное срабатывание.
+            if task.get("prior_status") != "removed":
+                for name in (f"{photo_id}.jpg", f"{photo_id}_t.jpg"):
+                    stale = out_dir / art / name
+                    if stale.exists():
+                        stale.unlink()
     except Exception as exc:  # noqa: BLE001 — один кадр не должен ронять весь прогон
         record["status"] = "error"
         record["review"] = True
@@ -694,7 +980,7 @@ def process_task(task: dict) -> dict:
 def build_clean_photo(record: dict, source: dict) -> dict:
     position = record["position"]
     photo = {
-        "id": f"clean-{record['art']}-{position:02d}",
+        "id": f"clean-{record['art']}-{record.get('photo_id') or f'{position:02d}'}",
         "position": position,
         "is_cover": position == 1,
         "tag": record.get("tag") or source.get("tag") or "interior",
@@ -729,9 +1015,39 @@ def write_report(path: Path, payload: dict) -> None:
         "",
         payload["summary_ru"],
         "",
-        "| Артикул | Кадр | Статус | Что нашёл OCR | Проверка |",
-        "|---|---|---|---|---|",
     ]
+    missed = payload.get("previously_missed") or []
+    lines.append(f"Ранее пропущены, теперь стёрты: {len(missed)}.")
+    if missed:
+        lines.append("")
+        for rec in missed:
+            found = "; ".join(f"{h['text']} ({h['score']})" for h in rec.get("hits") or []) or "—"
+            lines.append(
+                f"- {rec['art']} {rec.get('name','')} кадр {rec['position']:02d}: "
+                f"было «{rec.get('previous_status')}», теперь стёрто ({found})"
+            )
+    unsure = payload.get("still_uncertain") or []
+    lines.append("")
+    lines.append(f"Всё ещё неуверенно, не стёрто: {len(unsure)}.")
+    if unsure:
+        lines.append("")
+        for rec in unsure:
+            found = "; ".join(f"{h['text']} ({h['score']})" for h in rec.get("unsure") or rec.get("hits") or []) or "—"
+            lines.append(f"- {rec['art']} {rec.get('name','')} кадр {rec['position']:02d}: {found}. {rec.get('note') or ''}")
+    order = payload.get("order_check") or {}
+    if order:
+        lines.append("")
+        lines.append(
+            f"Порядок потока B против каталога дилера: моделей {order.get('models', 0)}, "
+            f"расхождений {order.get('mismatches', 0)}."
+        )
+    lines.extend(
+        [
+            "",
+            "| Артикул | Кадр | Статус | Что нашёл OCR | Проверка |",
+            "|---|---|---|---|---|",
+        ]
+    )
     status_ru = {
         "removed": "стёрто",
         "would_remove": "будет стёрто",
@@ -764,7 +1080,28 @@ def save_examples(records: list[dict], cache: Path, dest: Path, arts: list[str])
             by_art.setdefault(rec["art"], []).append(rec)
     for art, group in by_art.items():
         group.sort(key=lambda r: r["position"])
-        for rec in group[:3]:
+        picked = []
+        seen = set()
+
+        def take(rec: dict) -> None:
+            if rec["position"] in seen:
+                return
+            if not rec.get("source_url"):
+                return
+            if not rec.get("output") or str(rec.get("output")).startswith("http"):
+                return
+            seen.add(rec["position"])
+            picked.append(rec)
+
+        for rec in group:
+            if rec.get("previous_status") in {"no_brand", "uncertain"} and rec.get("detected_status") == "removed":
+                take(rec)
+        for rec in group:
+            if rec["position"] in {1, 7}:
+                take(rec)
+        for rec in group[:2]:
+            take(rec)
+        for rec in picked[:6]:
             if not rec.get("source_url"):
                 continue
             src = read_image(download(rec["source_url"], cache))
@@ -805,36 +1142,80 @@ def main() -> int:
     parser.add_argument("--catalog", type=Path, default=ROOT / "seed-catalog.json")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "clean")
     parser.add_argument("--report", type=Path, default=ROOT / "reports" / "brand-removal.json")
+    parser.add_argument(
+        "--prior",
+        type=Path,
+        default=None,
+        help="Прошлый отчёт для списка «раньше пропущено». По умолчанию --report.",
+    )
     parser.add_argument("--arts", default="", help="Список артикулов через запятую. Пусто — все модели.")
     parser.add_argument("--workers", type=int, default=max(1, min(4, os.cpu_count() or 2)))
     parser.add_argument("--detect-only", action="store_true", help="Только отчёт OCR, файлы и каталог не менять")
-    parser.add_argument("--examples", default="VHFZ612810,VHP612038,VHF612133,VHF600080", help="Артикулы для пар до/после")
+    parser.add_argument("--examples", default="VHFZ612810,VHP600000,VHP612038,VHF612133", help="Артикулы для пар до/после")
     parser.add_argument("--cache", type=Path, default=Path(tempfile.gettempdir()) / "almaly-brand-cache")
     args = parser.parse_args()
 
     catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
+    dealer = load_dealer_tiles(args.cache)
     wanted = {a.strip() for a in args.arts.split(",") if a.strip()}
+    prior: dict[tuple[str, int], str] = {}
+    prior_path = args.prior or (ROOT / "reports" / "brand-round1-status.json")
+    if not prior_path.exists():
+        prior_path = args.report
+    if prior_path.exists():
+        old = json.loads(prior_path.read_text(encoding="utf-8"))
+        if isinstance(old, dict) and "images" in old:
+            for image in old.get("images") or []:
+                prior[(image["art"], int(image["position"]))] = image.get("status") or ""
+        elif isinstance(old, dict):
+            for art, positions in old.items():
+                if not isinstance(positions, dict):
+                    continue
+                for position, status in positions.items():
+                    prior[(art, int(position))] = status or ""
     tasks = []
+    order_plan: dict[str, list[str]] = {}
     for model in catalog.get("models") or []:
         art = model["art"]
         if wanted and art not in wanted:
             continue
-        for index, photo in enumerate(model.get("branded_photos") or [], start=1):
-            if not photo.get("url"):
-                continue
+        tile = dealer.get(art)
+        if tile is None:
+            print(f"нет артикула {art} в каталоге дилера", file=sys.stderr)
+            return 1
+        photos = [str(photo) for photo in (tile.get("photos") or [])]
+        order_plan[art] = photos
+        branded_by_id = {}
+        for photo in model.get("branded_photos") or []:
+            url = photo.get("url") or ""
+            stem = url.rstrip("/").split("/")[-1].replace("_t.jpg", "").replace(".jpg", "")
+            if stem:
+                branded_by_id[stem] = photo
+        for index, photo_id in enumerate(photos, start=1):
+            known = branded_by_id.get(photo_id) or {}
+            url = DEALER_IMG.format(art=art, photo=photo_id)
+            source = {
+                "url": url,
+                "thumb_url": DEALER_IMG.format(art=art, photo=f"{photo_id}_t"),
+                "tag": known.get("tag") or ("cover" if index == 1 else "interior"),
+                "sha256": known.get("sha256") or "",
+                "size_bytes": known.get("size_bytes") or 0,
+            }
             tasks.append(
                 {
                     "art": art,
-                    "name": model.get("name") or "",
-                    "position": photo.get("position") or index,
-                    "source": photo,
+                    "name": model.get("name") or tile.get("name") or "",
+                    "position": index,
+                    "photo_id": photo_id,
+                    "source": source,
                     "out_dir": str(args.out_dir),
                     "cache": str(args.cache),
                     "detect_only": args.detect_only,
+                    "prior_status": prior.get((art, index)),
                 }
             )
-    if not tasks:
-        print("Нет кадров потока A", file=sys.stderr)
+    if not tasks and any(order_plan.values()):
+        print("Нет кадров в каталоге дилера", file=sys.stderr)
         return 1
 
     started = time.time()
@@ -857,42 +1238,85 @@ def main() -> int:
                     print(f"  {done}/{len(tasks)}", flush=True)
     records.sort(key=lambda r: (r["art"], r["position"]))
 
+    for rec in records:
+        rec["previous_status"] = prior.get((rec["art"], rec["position"]))
+    previously_missed = [
+        rec
+        for rec in records
+        if rec.get("previous_status") in {"no_brand", "uncertain"} and rec.get("detected_status") == "removed"
+    ]
+    still_uncertain = [
+        rec
+        for rec in records
+        if rec.get("detected_status") == "uncertain" and not rec.get("kept_previous")
+    ]
+    added = [
+        rec
+        for rec in records
+        if rec.get("previous_status") is None and rec.get("status") != "error"
+    ]
+
     if not args.detect_only:
         by_key = {(r["art"], r["position"]): r for r in records}
+        mismatches = []
         for model in catalog.get("models") or []:
             art = model["art"]
             if wanted and art not in wanted:
                 continue
-            branded = model.get("branded_photos") or []
-            if not branded:
-                continue
+            photos = order_plan.get(art, [])
             clean = []
-            for index, photo in enumerate(branded, start=1):
-                position = photo.get("position") or index
-                rec = by_key.get((art, position))
-                if rec is None:
+            for index, photo_id in enumerate(photos, start=1):
+                rec = by_key.get((art, index))
+                if rec is None or rec.get("status") == "error" or not rec.get("output"):
+                    mismatches.append(f"{art}#{photo_id}: нет кадра")
                     continue
-                clean.append(build_clean_photo(rec, photo))
+                clean.append(build_clean_photo(rec, rec.get("source") or {}))
+            if len(clean) != len(photos):
+                mismatches.append(f"{art}: в потоке B {len(clean)}, у дилера {len(photos)}")
             model["clean_photos"] = clean
+        if mismatches:
+            print("Порядок потока B не совпал с каталогом дилера:", file=sys.stderr)
+            for item in mismatches:
+                print(f"  {item}", file=sys.stderr)
+            return 1
         catalog["brand_clean_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         args.catalog.write_text(
             json.dumps(catalog, ensure_ascii=False, separators=(", ", ": ")) + "\n",
             encoding="utf-8",
         )
+    else:
+        mismatches = []
 
     summary = summarize(records)
+    summary["detected_now"] = sum(1 for r in records if r.get("detected_status") == "removed")
+    summary["kept_previous"] = sum(1 for r in records if r.get("kept_previous"))
+    summary["previously_missed"] = len(previously_missed)
+    summary["still_uncertain"] = len(still_uncertain)
+    summary["added_from_dealer"] = len(added)
     summary_ru = (
-        f"Моделей: {summary['models']}. Кадров потока A: {summary['images']}. "
-        f"Название бренда стёрто: {summary['removed']}. "
+        f"Моделей: {summary['models']}. Кадров по каталогу дилера: {summary['images']}. "
+        f"В потоке B без названия бренда: {summary['removed']}. "
+        f"Из них заново найдено и стёрто в этом проходе: {summary['detected_now']}, "
+        f"оставлен прошлый очищенный кадр: {summary['kept_previous']}. "
         f"Надписи не было: {summary['no_brand']}. "
+        f"Ранее пропущены и теперь стёрты: {summary['previously_missed']}. "
+        f"Новые кадры каталога дилера: {summary['added_from_dealer']}. "
+        f"Всё ещё неуверенно и не стёрто: {summary['still_uncertain']}. "
         f"Нужна ручная проверка: {summary['needs_review']}. "
         f"Ошибок скачивания/OCR: {summary['errors']}."
     )
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "pipeline": "tesseract rus+eng + нечёткое совпадение Алмалы/Almaly + заливка фона",
+        "pipeline": "tesseract rus+eng, весь кадр, контраст и инверсия, порядок data.json дилера",
         "summary": summary,
         "summary_ru": summary_ru,
+        "previously_missed": previously_missed,
+        "still_uncertain": still_uncertain,
+        "order_check": {
+            "models": len(order_plan),
+            "mismatches": len(mismatches),
+            "dealer": "https://almaliceramicc.github.io/almaly-dealers/data.json",
+        },
         "images": records,
     }
     # В отчёт не кладём массивы пикселей — их там нет. На всякий случай уберём несериализуемое.

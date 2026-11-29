@@ -48,13 +48,31 @@ jobs:
       - name: Зависимости
         run: pip install -r scripts/requirements.txt
 
+      - name: Кэш нейросети LaMa ONNX
+        uses: actions/cache@v4
+        with:
+          path: .cache/lama_fp32.onnx
+          key: lama-onnx-v1
+
+      - name: Скачать модель LaMa ONNX (если нет в кэше)
+        run: |
+          mkdir -p .cache
+          if [ ! -s .cache/lama_fp32.onnx ]; then
+            curl -fL --retry 3 --connect-timeout 20 -o .cache/lama_fp32.onnx.part \
+              "https://huggingface.co/Carve/LaMa-ONNX/resolve/main/lama_fp32.onnx" \
+              && mv .cache/lama_fp32.onnx.part .cache/lama_fp32.onnx \
+              || rm -f .cache/lama_fp32.onnx.part
+          fi
+          ls -lh .cache/ || true
+
       - name: Проверка сопоставления
         run: python scripts/test_strip_brand.py
 
       - name: Очистить поток B
         env:
           BRAND_ARTS: ${{ inputs.arts }}
-        run: python scripts/strip_brand.py --workers 4 --arts "$BRAND_ARTS"
+          LAMA_MODEL_PATH: .cache/lama_fp32.onnx
+        run: python scripts/strip_brand.py --workers 2 --arts "$BRAND_ARTS"
 
       - name: Закоммитить очищенные кадры
         run: |

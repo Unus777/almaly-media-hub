@@ -680,6 +680,96 @@ def extend_hits_along_line(image: np.ndarray, hits: list[dict]) -> list[dict]:
     return extended
 
 
+_LAMA_LOCK = None
+_LAMA_SESSION = None
+_LAMA_INIT_DONE = False
+
+
+def _get_lama_session():
+    global _LAMA_LOCK, _LAMA_SESSION, _LAMA_INIT_DONE
+    if _LAMA_INIT_DONE:
+        return _LAMA_SESSION
+    import threading
+
+    if _LAMA_LOCK is None:
+        _LAMA_LOCK = threading.Lock()
+    with _LAMA_LOCK:
+        if _LAMA_INIT_DONE:
+            return _LAMA_SESSION
+        _LAMA_INIT_DONE = True
+        model_path = Path(os.environ.get("LAMA_MODEL_PATH", ".cache/lama_fp32.onnx"))
+        if not (model_path.exists() and model_path.stat().st_size > 10_000_000):
+            return None
+        try:
+            import onnxruntime as ort
+
+            opts = ort.SessionOptions()
+            opts.intra_op_num_threads = 2
+            _LAMA_SESSION = ort.InferenceSession(
+                str(model_path),
+                sess_options=opts,
+                providers=["CPUExecutionProvider"],
+            )
+        except Exception:
+            _LAMA_SESSION = None
+        return _LAMA_SESSION
+
+
+def _inpaint_textured_lama_or_telea(bgr: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    """Нейросетевой ROI-инпейнтинг LaMa ONNX (512×512 вокруг маски) с фоллбэком на OpenCV Telea."""
+    sess = _get_lama_session()
+    if sess is None:
+        return cv2.inpaint(bgr, mask, 3, cv2.INPAINT_TELEA)
+
+    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+    h, w = rgb.shape[:2]
+    num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    result_rgb = rgb.copy()
+
+    for lbl in range(1, num_labels):
+        x0 = int(stats[lbl, cv2.CC_STAT_LEFT])
+        y0 = int(stats[lbl, cv2.CC_STAT_TOP])
+        bw = int(stats[lbl, cv2.CC_STAT_WIDTH])
+        bh = int(stats[lbl, cv2.CC_STAT_HEIGHT])
+        if bw < 2 or bh < 2:
+            continue
+
+        comp_mask = np.where(labels == lbl, 255, 0).astype(np.uint8)
+        side = min(max(h, w), max(512, int(max(bw, bh) * 2.4)))
+        cx = x0 + bw // 2
+        cy = y0 + bh // 2
+        rx0 = max(0, min(w - side, cx - side // 2)) if w >= side else 0
+        ry0 = max(0, min(h - side, cy - side // 2)) if h >= side else 0
+        rx1 = min(w, rx0 + side)
+        ry1 = min(h, ry0 + side)
+
+        crop_rgb = result_rgb[ry0:ry1, rx0:rx1]
+        crop_m = comp_mask[ry0:ry1, rx0:rx1]
+        ch, cw = crop_rgb.shape[:2]
+        if ch < 8 or cw < 8:
+            continue
+
+        dil_m = cv2.dilate(crop_m, np.ones((5, 5), np.uint8), iterations=1)
+        in_img = cv2.resize(crop_rgb, (512, 512), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+        in_msk = (cv2.resize(dil_m, (512, 512), interpolation=cv2.INTER_NEAREST) > 127).astype(np.float32)
+
+        img_tensor = np.transpose(in_img, (2, 0, 1))[None, ...]
+        msk_tensor = in_msk[None, None, ...]
+        inputs = sess.get_inputs()
+        pred = sess.run(None, {inputs[0].name: img_tensor, inputs[1].name: msk_tensor})[0][0]
+        if pred.max() <= 1.5:
+            pred = pred * 255.0
+        pred_rgb = np.clip(np.transpose(pred, (1, 2, 0)), 0, 255).astype(np.uint8)
+        pred_resized = cv2.resize(pred_rgb, (cw, ch), interpolation=cv2.INTER_CUBIC)
+
+        sel = crop_m > 0
+        crop_out = crop_rgb.copy()
+        crop_out[sel] = pred_resized[sel]
+        result_rgb[ry0:ry1, rx0:rx1] = crop_out
+
+    return cv2.cvtColor(result_rgb, cv2.COLOR_RGB2BGR)
+
+
 def erase_hits(image: np.ndarray, hits: list[dict]) -> np.ndarray:
     """Стереть надписи. Пиксели вне рамок возвращаются без изменений."""
     if not hits:
@@ -702,7 +792,7 @@ def erase_hits(image: np.ndarray, hits: list[dict]) -> np.ndarray:
         else:
             _gradient_fill(out, x0, y0, x1, y1)
     if mask.max() > 0:
-        painted = cv2.inpaint(out, mask, 3, cv2.INPAINT_TELEA)
+        painted = _inpaint_textured_lama_or_telea(out, mask)
         sel = mask > 0
         out[sel] = painted[sel]
     # Жёсткая гарантия: вне рамок кадр совпадает с исходником, включая рисунок плитки.

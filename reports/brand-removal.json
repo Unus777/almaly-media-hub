@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T22:49:48Z",
+  "generated_at": "2026-11-29T22:52:38Z",
   "pipeline": "tesseract rus+eng, весь кадр, контраст и инверсия, порядок data.json дилера",
   "summary": {
     "images": 640,

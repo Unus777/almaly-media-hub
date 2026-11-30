@@ -1,0 +1,58 @@
+{
+  "art": "VHFZ600837",
+  "name": "Графит Блек",
+  "format": "60×60",
+  "surface": "Матовая",
+  "source": "branded",
+  "request_id": "auto-mx3f857e",
+  "photos": [
+    {
+      "position": 1,
+      "photo_id": "01",
+      "file": "inbox/VHFZ600837/01.jpg",
+      "tag": "cover"
+    },
+    {
+      "position": 2,
+      "photo_id": "02",
+      "file": "inbox/VHFZ600837/02.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 3,
+      "photo_id": "03",
+      "file": "inbox/VHFZ600837/03.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 4,
+      "photo_id": "04",
+      "file": "inbox/VHFZ600837/04.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 5,
+      "photo_id": "05",
+      "file": "inbox/VHFZ600837/05.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 6,
+      "photo_id": "06",
+      "file": "inbox/VHFZ600837/06.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 7,
+      "photo_id": "07",
+      "file": "inbox/VHFZ600837/07.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 8,
+      "photo_id": "08",
+      "file": "inbox/VHFZ600837/08.jpg",
+      "tag": "interior"
+    }
+  ]
+}

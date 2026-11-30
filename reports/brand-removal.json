@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T15:39:12Z",
+  "generated_at": "2026-11-30T15:50:49Z",
   "pipeline": "tesseract rus+eng, весь кадр, контраст и инверсия, порядок data.json дилера",
   "summary": {
     "images": 640,
@@ -9,13 +9,13 @@
     "errors": 0,
     "needs_review": 6,
     "models": 75,
-    "detected_now": 3,
+    "detected_now": 8,
     "kept_previous": 0,
     "previously_missed": 18,
     "still_uncertain": 0,
     "added_from_dealer": 0
   },
-  "summary_ru": "Моделей: 75. Кадров по каталогу дилера: 640. В потоке B без названия бренда: 401. Из них заново найдено и стёрто в этом проходе: 3, оставлен прошлый очищенный кадр: 0. Надписи не было: 239. Ранее пропущены и теперь стёрты: 18. Новые кадры каталога дилера: 0. Всё ещё неуверенно и не стёрто: 0. Нужна ручная проверка: 6. Ошибок скачивания/OCR: 0.",
+  "summary_ru": "Моделей: 75. Кадров по каталогу дилера: 640. В потоке B без названия бренда: 401. Из них заново найдено и стёрто в этом проходе: 8, оставлен прошлый очищенный кадр: 0. Надписи не было: 239. Ранее пропущены и теперь стёрты: 18. Новые кадры каталога дилера: 0. Всё ещё неуверенно и не стёрто: 0. Нужна ручная проверка: 6. Ошибок скачивания/OCR: 0.",
   "previously_missed": [
     {
       "art": "VHF600818",
@@ -13808,7 +13808,8 @@
       "photo_id": "01",
       "tag": "cover",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHP600274/01.jpg",
-      "source_sha256": "73fd840d3e139220d73c6d5fac00c84ca6028332229780d17ef555819a3f07a5",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ-КЕРАМИК",
@@ -13853,8 +13854,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/01.jpg",
-      "sha256": "9d4284c9c620e4d386cd954462d38ab739137bb071fb29f7f8675fd0b4ee10d0",
-      "size_bytes": 206877,
+      "sha256": "decd8e10fafa4302eaeb426a1863eba750263925270ae98dba352bd1eb7008c3",
+      "size_bytes": 207252,
       "thumb": "clean/VHP600274/01_t.jpg",
       "previous_status": "removed"
     },
@@ -13865,7 +13866,8 @@
       "photo_id": "02",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHP600274/02.jpg",
-      "source_sha256": "8c1034c152144c275fa800225bb8678c9a3f429d98f5c92f8d73bc6d579fd575",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ-КВЕРАМИ",
@@ -13891,8 +13893,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/02.jpg",
-      "sha256": "55d7878ba3e57411cc9c4a9169db331977397b578388d9ab2b62ff815ca572c1",
-      "size_bytes": 266468,
+      "sha256": "720a926122d996b58cf6533878359d78bff15274996cabf5a3ea215d2faebc21",
+      "size_bytes": 267240,
       "thumb": "clean/VHP600274/02_t.jpg",
       "previous_status": "removed"
     },
@@ -13903,7 +13905,8 @@
       "photo_id": "03",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHP600274/03.jpg",
-      "source_sha256": "60190562b9ec6555d4a95996a670aa311371ec2e3626c1a2f9eb5658fe31ac75",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ КЕРАМИК",
@@ -13929,8 +13932,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/03.jpg",
-      "sha256": "3c00a9b330852512bf53b6840a6b45e48b0c70786f36d64683237349153fd3c1",
-      "size_bytes": 233906,
+      "sha256": "95e0e19b525654150e67ab6f6885631dfce71eeb6b3962582e2091fbd2293f1b",
+      "size_bytes": 234324,
       "thumb": "clean/VHP600274/03_t.jpg",
       "previous_status": "removed"
     },
@@ -13941,7 +13944,8 @@
       "photo_id": "04",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHP600274/04.jpg",
-      "source_sha256": "bce98bc9ce444f637f9874fbaab9fa548d4e36772e0539fce2840a8322eedea0",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ",
@@ -13967,8 +13971,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/04.jpg",
-      "sha256": "28bab047cf7483ec077a40a743ffb27fd41726563e84ce9472fcdb9172d44f09",
-      "size_bytes": 256876,
+      "sha256": "b3a92575fb80415adee6b555990dbcbebbae455d576682a59746d173505ae372",
+      "size_bytes": 257037,
       "thumb": "clean/VHP600274/04_t.jpg",
       "previous_status": "removed"
     },
@@ -13979,7 +13983,8 @@
       "photo_id": "05",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHP600274/05.jpg",
-      "source_sha256": "ba9a08476a61879a62e1d7ddaff6d5325da2fdc8c653dd7bae61b5a31165819f",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ",
@@ -14005,8 +14010,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/05.jpg",
-      "sha256": "7f653593e3af3568471e5571532ca4b72f5d8d557aa555ca0c75c5a38250a680",
-      "size_bytes": 329051,
+      "sha256": "408b472962d36fecbad42e4ddb16a1b0c07002048e35e435a8a4b8f0de5ea911",
+      "size_bytes": 329490,
       "thumb": "clean/VHP600274/05_t.jpg",
       "previous_status": "removed"
     },
@@ -14017,7 +14022,8 @@
       "photo_id": "06",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHP600274/06.jpg",
-      "source_sha256": "cf4cfead7c29f622bce56d363b056e2554b8d96fae47c356ee8386a77b0243cb",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ.КЕРАМИК",
@@ -14046,7 +14052,8 @@
       "photo_id": "07",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHP600274/07.jpg",
-      "source_sha256": "288595b1f8d9dc544d9e41d7e365a47a73cd732e42136e4cc0f50898ad74e151",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ",
@@ -14072,8 +14079,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/07.jpg",
-      "sha256": "afd674b9ea0b4d6ae4f39d0fcdafa81de8587f6134ef8a7ebc2241e9f1c8167a",
-      "size_bytes": 300393,
+      "sha256": "6aeac62b4d2d7fc75ca4e682d8baccc9f7dabe9b7afb65ded84284ecdf2ff733",
+      "size_bytes": 301881,
       "thumb": "clean/VHP600274/07_t.jpg",
       "previous_status": "removed"
     },
@@ -14084,7 +14091,8 @@
       "photo_id": "08",
       "tag": "interior",
       "source_url": "https://almaliceramicc.github.io/almaly-dealers/img/VHP600274/08.jpg",
-      "source_sha256": "a8bad0ad1f5d83cf008c4a06abb4cf2aa5605dc8c631e6c26157c7e961660b2e",
+      "source_path": "",
+      "source_sha256": "",
       "hits": [
         {
           "text": "АЛМАЛЫ КЕРАМИК",
@@ -14110,8 +14118,8 @@
       "detected_status": "removed",
       "review": false,
       "output": "clean/VHP600274/08.jpg",
-      "sha256": "3a9050315d23445360e4a859d38708a0d02d852ad2d7509f404883c1b7e72a20",
-      "size_bytes": 335675,
+      "sha256": "f322c3f30d48c717d8250fdab57be5d10a07ab662342e7b6e2545f5cec254c82",
+      "size_bytes": 335903,
       "thumb": "clean/VHP600274/08_t.jpg",
       "previous_status": "removed"
     },

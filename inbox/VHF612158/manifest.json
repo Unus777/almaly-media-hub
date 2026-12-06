@@ -1,0 +1,34 @@
+{
+  "art": "VHF612158",
+  "name": "Вуд Невада",
+  "format": "60×120",
+  "surface": "Матовая",
+  "source": "branded",
+  "request_id": "auto-mxbupvs8",
+  "photos": [
+    {
+      "position": 1,
+      "photo_id": "01",
+      "file": "inbox/VHF612158/01.jpg",
+      "tag": "cover"
+    },
+    {
+      "position": 2,
+      "photo_id": "02",
+      "file": "inbox/VHF612158/02.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 3,
+      "photo_id": "03",
+      "file": "inbox/VHF612158/03.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 4,
+      "photo_id": "04",
+      "file": "inbox/VHF612158/04.jpg",
+      "tag": "interior"
+    }
+  ]
+}

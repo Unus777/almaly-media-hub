@@ -1,0 +1,40 @@
+{
+  "art": "VHF612134",
+  "name": "Вуд Флорида",
+  "format": "60×120",
+  "surface": "Матовая",
+  "source": "branded",
+  "request_id": "auto-mxg3rl7d",
+  "photos": [
+    {
+      "position": 1,
+      "photo_id": "01",
+      "file": "inbox/VHF612134/01.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 2,
+      "photo_id": "02",
+      "file": "inbox/VHF612134/02.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 3,
+      "photo_id": "03",
+      "file": "inbox/VHF612134/03.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 4,
+      "photo_id": "04",
+      "file": "inbox/VHF612134/04.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 5,
+      "photo_id": "05",
+      "file": "inbox/VHF612134/05.jpg",
+      "tag": "interior"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "art": "VHP612439",
+  "name": "Кристал Оникс",
+  "format": "60×120",
+  "surface": "Глянец",
+  "source": "branded",
+  "request_id": "auto-mxl3bo56",
+  "photos": [
+    {
+      "position": 1,
+      "photo_id": "01",
+      "file": "inbox/VHP612439/01.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 2,
+      "photo_id": "02",
+      "file": "inbox/VHP612439/02.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 3,
+      "photo_id": "03",
+      "file": "inbox/VHP612439/03.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 4,
+      "photo_id": "04",
+      "file": "inbox/VHP612439/04.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 5,
+      "photo_id": "05",
+      "file": "inbox/VHP612439/05.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 6,
+      "photo_id": "06",
+      "file": "inbox/VHP612439/06.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 7,
+      "photo_id": "07",
+      "file": "inbox/VHP612439/07.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 8,
+      "photo_id": "08",
+      "file": "inbox/VHP612439/08.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 9,
+      "photo_id": "09",
+      "file": "inbox/VHP612439/09.jpg",
+      "tag": "interior"
+    },
+    {
+      "position": 10,
+      "photo_id": "10",
+      "file": "inbox/VHP612439/10.jpg",
+      "tag": "interior"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+/* Mobile layer for the GitHub Pages build. Desktop styles are untouched. */
+@media (max-width: 767px), (max-width: 980px) and (pointer: coarse) {
+  #root, #root main { min-width: 0; }
+  #root header[class~="h-[68px]"] {
+    position: relative; height: auto; padding-top: env(safe-area-inset-top);
+  }
+  #root header[class~="h-[68px]"] > div {
+    height: auto; padding: 8px 12px 0; flex-direction: column;
+    align-items: stretch; gap: 5px;
+  }
+  #root header[class~="h-[68px]"] > div > button { align-self: flex-start; min-height: 44px; }
+  #root header[class~="h-[68px]"] > div > button > div:first-child { flex: 0 0 36px; height: 36px; }
+  #root header[class~="h-[68px]"] > div > div {
+    min-width: 0; width: 100%; gap: 6px; padding: 2px 2px 8px;
+    overflow-x: auto; overscroll-behavior-inline: contain;
+    scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+  }
+  #root header[class~="h-[68px]"] > div > div > button {
+    flex: none; min-height: 44px; min-width: 44px; white-space: nowrap;
+  }
+
+  #root main > div[class~="max-w-[1520px]"] { padding: 12px 12px 24px; }
+  #root main > div > div.rounded-3xl:has(h1),
+  #root main > div > section.rounded-3xl { padding: 12px; gap: 8px; }
+  #root main > div > div.rounded-3xl:has(h1) > div:first-child {
+    min-width: 0; width: 100%; align-items: flex-start; flex-wrap: wrap; gap: 8px;
+  }
+  #root main > div > div.rounded-3xl:has(h1) > div:first-child > div {
+    min-width: 0; flex: 1 1 155px; overflow-wrap: anywhere;
+  }
+  #root main > div > div.rounded-3xl:has(h1) h1 { line-height: 1.15; }
+  #root main > div > div.rounded-3xl:has(h1) button { min-height: 44px; }
+  #root main > div > div.rounded-3xl:has(h1) [class~="font-mono"] { min-height: 34px; }
+  #root main > div > section.rounded-3xl > div { min-width: 0; gap: 6px; }
+  #root main > div > section.rounded-3xl label { min-height: 30px; }
+  #root main > div > section.rounded-3xl button { min-height: 44px; max-width: 100%; }
+
+  #root main [class~="grid"][class~="items-start"] > section { min-width: 0; }
+  #root main [class~="grid"][class~="items-start"] > section > [class~="px-5"],
+  #root main [class~="grid"][class~="items-start"] > section > [class~="p-5"] {
+    padding: 10px 12px; gap: 8px;
+  }
+  #root main [class~="grid"][class~="items-start"] > section [class~="min-h-[280px]"] {
+    min-height: 104px; padding: 12px;
+  }
+  #root main [class~="grid"][class~="items-start"] > section [class~="border-dashed"] { padding: 8px; }
+  #root main [class~="grid"][class~="items-start"] > section [class~="border-dashed"] svg { flex-shrink: 0; }
+  #root main [class~="grid"][class~="items-start"] > section > [class~="px-5"] button {
+    min-height: 44px; max-width: 100%;
+  }
+  /* Keep the ZIP menu on screen regardless of which row its trigger occupies. */
+  #root main [class~="grid"][class~="items-start"] > section div:has(> button[title^="Скачать ZIP"]) {
+    width: 100%; flex: 1 0 100%;
+  }
+  #root main [class~="grid"][class~="items-start"] > section [class~="w-52"][class~="right-0"] {
+    left: 0; right: auto; max-width: calc(100vw - 48px);
+  }
+  #root main [class~="grid"][class~="items-start"] > section [class~="gap-3.5"][class~="grid-cols-2"] { gap: 8px; }
+  #root main [class~="grid"][class~="items-start"] > section select { min-width: 0; max-width: 100%; }
+  #root main [class~="grid"][class~="items-start"] > section .group > div:last-child { flex-wrap: wrap; }
+  #root main [class~="grid"][class~="items-start"] > section .group > div:last-child :is(select,button) {
+    min-height: 32px;
+  }
+
+  /* Catalog: search gets its own line. Keep filters and table reachable. */
+  #root main [class~="top-[68px]"] { position: static; padding: 8px; gap: 6px; }
+  #root main [class~="top-[68px]"] [class~="min-w-[240px]"] { min-width: 0; flex: 1 1 100%; }
+  #root main [class~="top-[68px]"] :is(button,select,input) { min-height: 42px; }
+  #root main :is(input[type="text"], input[type="search"], input[type="password"]) {
+    font-size: 16px; max-width: 100%;
+  }
+  #root main [class~="overflow-x-auto"] { max-width: 100%; }
+
+  /* Photo viewer: keep the header and thumbnail strip scrollable; constrain the photo, not the page. */
+  #root [class~="bg-zinc-950/92"] { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  #root [class~="bg-zinc-950/92"] > div:first-child { padding: 8px; gap: 4px; flex-wrap: wrap; }
+  #root [class~="bg-zinc-950/92"] > div:first-child > div:first-child { min-width: 0; flex-wrap: wrap; gap: 5px; }
+  #root [class~="bg-zinc-950/92"] > div:first-child > div:nth-child(2) { width: 100%; gap: 4px; flex-wrap: wrap; }
+  #root [class~="bg-zinc-950/92"] button { min-width: 42px; min-height: 42px; }
+  #root [class~="bg-zinc-950/92"] > [class~="flex-1"] { padding: 6px; min-height: 0; }
+  #root [class~="bg-zinc-950/92"] > [class~="flex-1"] > img { max-height: 100%; max-width: 100%; }
+  #root [class~="bg-zinc-950/92"] [class~="max-w-7xl"] { min-height: 0; gap: 4px; grid-template-rows: minmax(0, 1fr); }
+  #root [class~="bg-zinc-950/92"] [class~="max-w-7xl"] img { min-height: 0; max-height: 100%; }
+  #root [class~="bg-zinc-950/92"] [class~="left-5"] { left: 4px; padding: 8px; }
+  #root [class~="bg-zinc-950/92"] [class~="right-5"] { right: 4px; padding: 8px; }
+  #root [class~="bg-zinc-950/92"] > [class~="overflow-x-auto"] { padding: 6px 8px; }
+
+  /* Editor: tools above the image, settings below it. Each keeps its native handlers. */
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] {
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] > div:first-child {
+    height: auto; min-width: 0; padding: 8px; align-items: flex-start; flex-wrap: wrap; gap: 5px;
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] > div:first-child > div {
+    min-width: 0; flex-wrap: wrap; gap: 5px;
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] > div:first-child button {
+    min-width: 42px; min-height: 42px;
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] > div:nth-child(2) {
+    display: flex; flex-direction: column; flex: 0 0 auto; overflow: visible;
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] [class~="w-24"] {
+    width: 100%; flex-direction: row; overflow: auto hidden; padding: 6px 8px;
+    border-right: 0; border-bottom: 1px solid #27272a; gap: 5px;
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] [class~="w-24"] > button {
+    min-width: 64px; flex: none;
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] [class~="bg-[#111114]"] {
+    flex: none; height: clamp(260px, 48dvh, 480px); padding: 8px;
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] canvas[class~="block"] {
+    max-width: calc(100vw - 24px); max-height: clamp(244px, calc(48dvh - 16px), 464px);
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] canvas[class~="absolute"] {
+    touch-action: none;
+  }
+  #root [class~="bg-zinc-950"][class~="inset-0"][class~="select-none"] aside {
+    width: 100%; padding: 12px; border-left: 0; gap: 14px; overflow: visible;
+  }
+}
